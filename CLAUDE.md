@@ -15,11 +15,12 @@ Many students are IT diploma or mixed business/IT cohorts, often with low engage
 
 | Path | What it holds |
 |---|---|
-| `index.html` | Page shell. Loads the scripts in order: utils, content, questions, app. |
+| `index.html` | Page shell. Loads the scripts in order: utils, content, questions, xp, app. |
 | `css/styles.css` | All styling. Design tokens are at the top (`:root`, then the dark theme). |
 | `js/utils.js` | Small shared helpers: `esc`, `R`, `pick`, `shuf`, `nf`, `$$`, `pct`, `mk` (builds a shuffled multiple-choice question). |
 | `js/content.js` | **All teaching content**: `SUBJ`, `BQ`, `T` (topics), `TH` (timeline of thinkers and events), `NEWS`, `LIVE`, `DECKS`, `FLASH`, `FLASHM` and `FLASHF` (macro, micro and finance flashcards), `FLASHM2`, `FLASH2`, `FLASHF2`, `FLASHA2` and `FLASHE2` (quick-fire micro, macro, finance, accounting and ethics), `FLASHA` and `FLASHE` (accounting and business ethics flashcards), `FLASHJ` (worked journal entries) and `FLASHEC` (ethics cases). Most edits happen here. |
 | `js/questions.js` | Randomised question generators `G` and the scenario banks they draw from. |
+| `js/xp.js` | Study XP (`StudyXP`): XP, levels, badges, streak and check codes, stored on the device under `study-xp-v1`. Shared with other apps on woeman.github.io; see `docs/study-xp.md`. |
 | `js/app.js` | Everything else: engraved SVG artwork, state, views, graphs, practical labs, hash router. |
 | `tests/smoke.js` | Playwright smoke test. |
 | `brand/`, `icons/` | Logo mark, app icons and favicon (see `brand/README.md`). |
@@ -33,6 +34,7 @@ The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, 
 - **Topic page** tabs: Notes, Graph (if any), Tutorial, Practice, Try it, History, Recall (A5 sheet).
 - **TL;DR mode** (`#crash`): one card per topic for stressed exam revision.
 - **Flashcards** (`#cards` macro, `#cards-micro` micro, `#cards-fin` finance, `#cards-micro2`, `#cards-macro2` and `#cards-fin2` quick-fire micro, macro and finance, `#cards-acct2` and `#cards-ethics2` quick-fire accounting and ethics (answers only, no example line), `#cards-acct` accounting, `#cards-ethics` business ethics, `#cards-je` worked journal entries (`FLASHJ`), `#cards-cases` ethics cases (`FLASHEC`, case text in the seventh field shown above the question)): question-and-answer decks filtered by topic, with extension cards off by default. Macro, micro and finance are linked from the Economics and Finance pages; accounting and ethics are extra subjects outside WUCB160 and WUCB105, linked from "More flashcards" on home, and name their own topics (`FLASHA_T`, `FLASHE_T`).
+- **Profile** (`#me`): level, XP, check code for class competitions, study stats, badges and how XP is earned. Home shows a level strip that opens it. XP rules live in `js/xp.js` and `docs/study-xp.md`.
 - **Timeline** (`#timeline`), **News** (`#news`), **Join** (`#join`, simulated QR join and live class quiz).
 - Routes are hash based: `#econ`, `#fin`, `#t-e3-graph`, `#n-petrol`, and so on.
 
