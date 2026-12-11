@@ -591,7 +591,7 @@ const FLASH=[
 [37,"e10","What is crowding out?","When government borrowing raises interest rates and reduces private investment.","Economists debate how much large Australian budget deficits push up interest rates and crowd out private investment."],
 [38,"e8","What is the Phillips curve?","The short-run trade-off between inflation and unemployment.","In 2022 Australian unemployment fell to about 3.5 per cent, its lowest in nearly 50 years, while CPI inflation rose to 7.8 per cent."],
 [39,"e8","What is the NAIRU?","The non-accelerating inflation rate of unemployment: the lowest unemployment rate that does not push inflation up.","Estimates of Australia’s NAIRU have fallen over recent decades."],
-[40,"e10","What is quantitative easing?","Central bank purchases of long-term securities to lower longer-term interest rates.","The RBA bought government bonds for the first time as policy during the pandemic, from 2020 to early 2022."],
+[40,"e10","What is quantitative easing?","Central bank purchases of long-term securities to lower longer-term interest rates.","The RBA’s first quantitative easing was its bond purchase program during the pandemic, which ran from 2020 to early 2022."],
 [41,"e10","What is forward guidance?","Central bank statements about the likely future path of interest rates.","In 2020–21 the RBA said it did not expect to raise the cash rate for some years."],
 [42,"e10","What is a liquidity trap?","A situation where interest rates are near zero and monetary policy loses power.","Australia avoided a liquidity trap but rates were very low in 2020."],
 [43,"e8","What is stagflation?","High inflation combined with stagnant growth and high unemployment.","Australia experienced stagflation in the 1970s."],

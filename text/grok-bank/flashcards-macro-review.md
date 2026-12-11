@@ -101,7 +101,7 @@ Overlap with the quiz bank: about 20 cards define a term that a quiz question al
 - Answer (wording). Was: “The non-accelerating inflation rate of unemployment.”. Now: “The non-accelerating inflation rate of unemployment: the lowest unemployment rate that does not push inflation up.”.
 
 ### Card 40
-- Example (wording). Was: “The RBA conducted QE for the first time during the pandemic.”. Now: “The RBA bought government bonds for the first time as policy during the pandemic, from 2020 to early 2022.”.
+- Example (wording). Was: “The RBA conducted QE for the first time during the pandemic.”. Now: “The RBA’s first quantitative easing was its bond purchase program during the pandemic, which ran from 2020 to early 2022.”.
 
 ### Card 41
 - Example (wording). Was: “The RBA used forward guidance heavily in 2020–21.”. Now: “In 2020–21 the RBA said it did not expect to raise the cash rate for some years.”.

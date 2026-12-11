@@ -240,7 +240,7 @@ Topic: e8
 Topic: e10
 **Q:** What is quantitative easing?
 **A:** Central bank purchases of long-term securities to lower longer-term interest rates.
-**Example:** The RBA bought government bonds for the first time as policy during the pandemic, from 2020 to early 2022.
+**Example:** The RBA’s first quantitative easing was its bond purchase program during the pandemic, which ran from 2020 to early 2022.
 
 ## 41
 Topic: e10
