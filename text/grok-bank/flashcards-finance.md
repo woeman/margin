@@ -1,6 +1,6 @@
 # Australian Finance Flashcards — Margin
 
-80 first-year finance flashcards for an Australian course. Each has a question, a short plain answer, and a simple everyday example. Cards marked Extension go a little deeper. No real company names, brands, current rates or dated figures. Australian rules described in general terms.
+80 first-year finance flashcards for an Australian course. Each has a question, a short plain answer, and a simple everyday example. Cards marked Extension go beyond the course and are off by default in the app. Checked for Margin on 11 December 2026; see flashcards-finance-review.md. No real company names, brands, current rates or dated figures. Australian rules described in general terms.
 
 ## The financial system and its participants
 
@@ -78,31 +78,31 @@ Topic: time-value
 Topic: time-value
 **Q:** What is simple interest?
 **A:** Interest calculated only on the original amount.
-**Example:** $100 at 5 percent simple interest earns $5 each year.
+**Example:** $100 at 5 per cent simple interest earns $5 each year.
 
 ## 13
 Topic: time-value
 **Q:** What is compound interest?
 **A:** Interest calculated on the original amount plus previously earned interest.
-**Example:** $100 at 5 percent compounded yearly becomes $105 after one year and about $110.25 after two years.
+**Example:** $100 at 5 per cent compounded yearly becomes $105 after one year and $110.25 after two years.
 
 ## 14
 Topic: time-value
 **Q:** What is present value?
 **A:** The value today of a future amount of money, discounted at an interest rate.
-**Example:** $110 received in one year is worth about $100 today if the interest rate is 10 percent.
+**Example:** $110 received in one year is worth $100 today if the interest rate is 10 per cent a year.
 
 ## 15
 Topic: time-value
 **Q:** What is future value?
 **A:** The value of a current amount after it has earned interest for a period.
-**Example:** $100 today grows to more than $100 in the future if it earns interest.
+**Example:** At 10 per cent simple interest a year, $100 today has a future value of $120 in two years.
 
 ## 16 · Extension
 Topic: time-value
 **Q:** What is an annuity?
 **A:** A series of equal payments made at regular intervals.
-**Example:** Monthly rent or a regular superannuation contribution is an annuity.
+**Example:** Equal monthly repayments on a car loan are an annuity.
 
 ## 17 · Extension
 Topic: time-value
@@ -128,7 +128,7 @@ Topic: bonds
 Topic: bonds
 **Q:** What is the coupon rate?
 **A:** The fixed interest rate the bond pays on its face value.
-**Example:** A 4 percent coupon on a $1,000 bond pays $40 a year.
+**Example:** A 4 per cent coupon on a $1,000 bond pays $40 a year.
 
 ## 21
 Topic: bonds
@@ -140,7 +140,7 @@ Topic: bonds
 Topic: bonds
 **Q:** What happens to bond prices when interest rates rise?
 **A:** Existing bond prices fall, because new bonds offer higher rates.
-**Example:** A bond paying 3 percent becomes less attractive when new bonds pay 5 percent, so its price drops.
+**Example:** A bond paying 3 per cent becomes less attractive when new bonds pay 5 per cent, so its price drops.
 
 ## 23 · Extension
 Topic: bonds
@@ -164,7 +164,7 @@ Topic: shares
 
 ## 26
 Topic: shares
-**Q:** What is capital gain?
+**Q:** What is a capital gain?
 **A:** The profit made when a share is sold for more than it cost.
 **Example:** Buying a share for $10 and selling it for $15 gives a $5 capital gain.
 
@@ -184,7 +184,7 @@ Topic: shares
 Topic: shares
 **Q:** What is dividend yield?
 **A:** The annual dividend divided by the current share price, expressed as a percentage.
-**Example:** A $2 dividend on a $40 share gives a 5 percent dividend yield.
+**Example:** A $2 dividend on a $40 share gives a 5 per cent dividend yield.
 
 ## Risk and return
 
@@ -229,8 +229,8 @@ Topic: risk
 ## 36
 Topic: rba
 **Q:** What is the Reserve Bank of Australia?
-**A:** Australia’s central bank, which sets monetary policy and issues currency.
-**Example:** The RBA decides the cash rate that influences other interest rates.
+**A:** Australia’s central bank. It sets monetary policy and issues Australia’s banknotes.
+**Example:** The RBA’s Monetary Policy Board sets the cash rate target, which influences other interest rates.
 
 ## 37
 Topic: rba
@@ -247,7 +247,7 @@ Topic: rba
 ## 39
 Topic: rba
 **Q:** Why does the RBA change interest rates?
-**A:** Mainly to keep inflation low and stable and to support sustainable growth and employment.
+**A:** To keep inflation within its 2–3 per cent target and to support full employment.
 **Example:** If prices are rising too fast, the RBA may raise rates to cool demand.
 
 ## 40 · Extension
@@ -300,7 +300,7 @@ Topic: super
 Topic: super
 **Q:** What is the superannuation guarantee?
 **A:** The minimum percentage of ordinary earnings that employers must contribute to an employee’s super.
-**Example:** Employers add a set percentage of wages into super on top of ordinary pay.
+**Example:** Employers pay a set percentage of ordinary time earnings into super on top of pay. The ATO publishes the current rate.
 
 ## 48
 Topic: super
@@ -381,7 +381,7 @@ Topic: time-value
 ## 60
 Topic: bonds
 **Q:** Who issues government bonds in Australia?
-**A:** The Australian government and state governments.
+**A:** The Australian Government, through the Australian Office of Financial Management, and the state governments, through their treasury corporations.
 **Example:** The federal government issues bonds to finance spending when revenue is less than outlays.
 
 ## 61
@@ -400,7 +400,7 @@ Topic: risk
 Topic: rba
 **Q:** What is inflation targeting?
 **A:** A policy where the central bank aims to keep inflation within a set range.
-**Example:** The RBA aims for consumer price inflation of 2 to 3 percent on average.
+**Example:** The RBA aims to keep consumer price inflation between 2 and 3 per cent, aiming for the 2.5 per cent midpoint.
 
 ## 64
 Topic: banks
@@ -435,7 +435,7 @@ Topic: markets
 ## 69 · Extension
 Topic: time-value
 **Q:** What is net present value?
-**A:** The present value of future cash inflows minus the present value of cash outflows.
+**A:** The present value of future cash inflows minus the present value of cash outflows. Not assessed in WUCB105.
 **Example:** A project with a positive net present value is expected to add value.
 
 ## 70 · Extension
@@ -456,7 +456,7 @@ Topic: risk
 **A:** The idea that share prices already reflect available information, so it is hard to consistently beat the market.
 **Example:** News about a company is quickly reflected in its share price.
 
-## 73
+## 73 · Extension
 Topic: rba
 **Q:** What is the exchange settlement account?
 **A:** An account banks hold at the RBA to settle payments between themselves.
@@ -502,4 +502,18 @@ Topic: markets
 Topic: time-value
 **Q:** What is the rule of 72?
 **A:** A rough way to estimate how long it takes money to double: divide 72 by the interest rate.
-**Example:** At 6 percent interest, money roughly doubles in 12 years.
+**Example:** At 6 per cent interest, money roughly doubles in 12 years.
+
+## Added for WUCB105 (compounding frequency, APR and EAR)
+
+## 81
+Topic: time-value
+**Q:** What is compounding frequency?
+**A:** How often interest is added to the balance in a year: yearly, quarterly, monthly or daily. More frequent compounding means a slightly larger balance.
+**Example:** $1,000 at 12 per cent a year grows to $1,120 in a year if compounded yearly, but to about $1,126.83 if compounded monthly.
+
+## 82
+Topic: time-value
+**Q:** What is the difference between an APR and an EAR?
+**A:** The APR (annual percentage rate) is the quoted yearly rate before compounding. The EAR (effective annual rate) is what you really earn or pay in a year once compounding is counted.
+**Example:** An APR of 12 per cent compounded monthly is 1 per cent a month, so the EAR is (1.01)¹² − 1, about 12.68 per cent.
