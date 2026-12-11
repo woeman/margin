@@ -60,13 +60,14 @@ e3: {
   tl: "...",         // one or two sentence TL;DR
   must: ["..."],     // exactly five must-know points (used by Notes, Recall and TL;DR mode)
   f: ["..."],        // formulas (optional)
+  ex: [["Title", ["Given…", "Step 1…", "Step 2…"], "Watch out…"], ...], // worked examples shown in Notes (optional; week 8 has them)
   read: [["Heading", "Paragraph"], ...],  // plain-English notes
   terms: [["Term", "Definition"], ...],
   g: "rev",          // graph widget key in WG (app.js) or null
   tut: [["Question", "Model answer"], ...], // tutorial questions
   mcq: [["Question", ["A","B","C","D"], correctIndex, "Explanation"], ...], // first one is the TL;DR check
   gen: ["ped", "tr"],   // generator keys in G (questions.js)
-  prac: { lab: "pricing" } or { steps: ["...", "..."] },  // Try it tab
+  prac: { lab: "pricing" } or { steps: ["...", "..."] },  // Try it tab (week 8's lab "abs" is a 14-step phone mission, one decision per screen)
   who: ["marshall"],     // thinker ids in TH
   lens: ["Incentives ...", "Institutions ...", "Power ..."] // political economy lens
 }
