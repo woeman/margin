@@ -1,10 +1,20 @@
 {
-  "name": "Margin",
+  "id": "./",
+  "name": "Margin: economics and finance study companion",
   "short_name": "Margin",
-  "description": "Economics and finance study companion",
+  "description": "A phone-first study companion for first-year economics and finance.",
+  "lang": "en-AU",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "portrait",
   "background_color": "#f2ead2",
   "theme_color": "#2b4533",
-  "icons": [{ "src": "icons/seal.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+  "categories": ["education"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" },
+    { "src": "icons/favicon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }
+  ]
 }

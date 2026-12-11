@@ -25,6 +25,7 @@ Many students are IT diploma or mixed business/IT cohorts, often with low engage
 | `js/sam-ui.js` | Sim Hub and Sam's screens (`SAMUI`): artwork drawn in code (Sam, the two dining rooms), live and replayed service, the books. |
 | `js/sam-modes.js` | Learn lessons, the Daily Special and Read the Room (`SAMM`). |
 | `tests/smoke.js` | Playwright smoke test. |
+| `brand/`, `icons/` | Logo mark, app icons and favicon (see `brand/README.md`). |
 
 The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, `content.js` and `questions.js` are shared globals; `app.js` wraps its own code in a block.
 
@@ -94,6 +95,7 @@ The look is an old engraved banknote: aged cream rag paper, faded regal green in
 - Display: IM Fell English. Engraved capitals, labels, buttons and numbers: Cinzel. Body text: EB Garamond (17.5px+).
 - Colour tokens live at the top of `styles.css`. Economics leans olive green (`--econ`), finance leans teal green (`--fin`), exam mode is antique gold (`--gh`). Dark mode is the same idea on green-black.
 - Artwork is generated in code in `app.js`: an SVG sprite with `#ros` (guilloche rosette), `#wav` (lathe waves), `#frame` (note border) and `#sealb` (seal), and `bankNote()` for the home notes.
+- Logo and app icons live in `brand/` and `icons/` (see `brand/README.md` for every file, size and where it shows). `index.html` and `manifest.webmanifest` make Margin installable on a phone's home screen. Swap art in under the same file names.
 - **Do not copy real currency.** No portraits, Treasury or Federal Reserve seals, government wording, real serial numbers or real denominations. The seals say "Margin · think at the margin".
 - Panels use a hairline double rule (`outline` with a negative offset). Keep tap targets 44px or more and text 13px or more.
 
