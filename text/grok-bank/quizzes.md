@@ -12,7 +12,7 @@ D. No change
 Correct: B
 Explanation: Tea is a substitute, so cheaper tea means people buy less coffee.
 
-2. A heatwave in Queensland raises the price of bananas. This is mainly a change in:
+2. A heatwave in Queensland damages banana crops, and the price of bananas rises. The heatwave mainly changes:
 A. Demand
 B. Supply
 C. Both equally
@@ -86,7 +86,7 @@ Explanation: At a low price, buyers want more than sellers are willing to provid
 
 ## Elasticity
 
-1. If the price of petrol rises 10% and quantity demanded falls 5%, the price elasticity of demand is:
+1. If the price of petrol rises 10% and quantity demanded falls 5%, the price elasticity of demand is (ignore the minus sign):
 A. 0.5
 B. 2
 C. 1
@@ -150,13 +150,13 @@ D. Always unit elastic
 Correct: B
 Explanation: It takes a long time to build new apartments, so quantity supplied cannot rise quickly when price rises.
 
-9. If the price of electricity rises and households cut use a lot, demand is:
+9. The price of electricity rises 10% and households cut their use by 20%. Demand is:
 A. Inelastic
 B. Elastic
 C. Perfectly inelastic
 D. Negative
 Correct: B
-Explanation: A large cut in quantity for a given price rise means elastic demand.
+Explanation: Quantity falls by more (20%) than price rises (10%). Elasticity is 20/10 = 2, which is elastic.
 
 10. Unit elastic demand means that a price change leaves total revenue:
 A. Higher
@@ -192,13 +192,13 @@ D. Highest for the most expensive good
 Correct: B
 Explanation: Spending the next dollar on any good should give the same extra satisfaction.
 
-4. If the price of a good falls, the consumer can:
-A. Buy less of it
-B. Reach a higher indifference curve
-C. Only buy inferior goods
-D. Lose all utility
+4. The price of a good falls and income stays the same. The consumer's best choice is now on:
+A. A lower indifference curve
+B. A higher indifference curve
+C. The same indifference curve
+D. No indifference curve
 Correct: B
-Explanation: A lower price expands the budget, allowing more satisfaction.
+Explanation: A lower price lets the consumer afford more, so they can reach a higher level of satisfaction.
 
 5. An indifference curve shows combinations of two goods that give:
 A. Different levels of utility
@@ -209,12 +209,12 @@ Correct: B
 Explanation: Every point on one indifference curve gives the consumer equal satisfaction.
 
 6. The budget line shows:
-A. All combinations a consumer can afford
+A. The combinations a consumer can buy when spending all their income
 B. Only the best combinations
 C. Production costs
 D. Government spending
 Correct: A
-Explanation: It is the limit of what income can buy at current prices.
+Explanation: It shows the limit of what income can buy at current prices.
 
 7. If income rises, the budget line:
 A. Shifts inward
@@ -304,7 +304,7 @@ B. Eventually lowers the extra output from each extra input
 C. Removes all costs
 D. Makes supply perfectly elastic
 Correct: B
-Explanation: After a point, extra workers in a fixed kitchen produce less and less extra meals.
+Explanation: After a point, extra workers in a fixed kitchen produce fewer and fewer extra meals.
 
 8. A firm should shut down in the short run if price is below:
 A. Average total cost
@@ -394,7 +394,7 @@ B. Monopoly
 C. Oligopoly
 D. Monopolistic competition
 Correct: C
-Explanation: Two large firms dominate the market.
+Explanation: A few large firms (Coles and Woolworths, plus Aldi) sell most of the groceries.
 
 9. In perfect competition, the demand curve for one firm is:
 A. Downward sloping
@@ -497,12 +497,12 @@ Explanation: Pollution costs fall on people outside the mining company and its c
 ## GDP
 
 1. GDP measures the:
-A. Total value of all goods and services produced in a country in a period
+A. Total value of all final goods and services produced in a country in a period
 B. Only exports
 C. Government spending only
 D. Number of people employed
 Correct: A
-Explanation: Gross Domestic Product is the market value of all final goods and services made inside Australia in a year.
+Explanation: Gross Domestic Product is the market value of all final goods and services made inside Australia in a period, such as a year.
 
 2. Which is included in Australian GDP?
 A. A second-hand car sold in Melbourne
@@ -534,7 +534,7 @@ B. Fall
 C. Stay the same
 D. Double
 Correct: B
-Explanation: Imports are subtracted in the net exports part of the formula.
+Explanation: If total spending stays the same but more of it goes on imported goods, less is spent on goods made in Australia, so Australian output falls.
 
 6. Nominal GDP can rise because of:
 A. More output only
@@ -574,7 +574,7 @@ B. Exports of resources
 C. Government pensions
 D. Second-hand car sales
 Correct: B
-Explanation: Strong exports of iron ore and coal raised net exports and measured GDP.
+Explanation: Strong demand for iron ore and coal raised exports (and investment in new mines), adding to GDP.
 
 ## Unemployment and Inflation
 
@@ -632,7 +632,7 @@ B. 2 to 3 percent
 C. 4 to 5 percent
 D. Exactly zero
 Correct: B
-Explanation: The RBA aims to keep inflation between 2 and 3 percent on average over time.
+Explanation: The target is 2 to 3 percent, and the RBA aims for the middle of the range, 2.5 percent.
 
 8. Demand-pull inflation happens when:
 A. Costs of production rise
@@ -666,15 +666,15 @@ B. The cash rate
 C. Company tax
 D. The minimum wage
 Correct: B
-Explanation: The RBA sets the cash rate, which affects other interest rates.
+Explanation: The RBA sets a target for the cash rate, which affects other interest rates.
 
-2. The RBA’s inflation target is:
-A. 0–1%
-B. 2–3%
-C. 5–6%
-D. Exactly 10%
+2. Who decides the cash rate in Australia?
+A. The Treasurer
+B. The RBA's Monetary Policy Board
+C. The big four banks
+D. The ABS
 Correct: B
-Explanation: The RBA aims for inflation between 2 and 3 percent on average.
+Explanation: Since 2025 the RBA's Monetary Policy Board makes interest rate decisions. It is independent of the government.
 
 3. If the RBA raises the cash rate, borrowing usually becomes:
 A. Cheaper
@@ -706,15 +706,15 @@ B. Lower interest rates
 C. Increase taxes
 D. Reduce the money supply
 Correct: B
-Explanation: Buying bonds puts money into the economy and tends to lower rates.
+Explanation: Buying bonds pushes bond prices up and their yields down, and adds money to the banking system.
 
-7. The main goal of the RBA’s monetary policy is to keep:
+7. Which of these is a goal of the RBA’s monetary policy?
 A. Unemployment at zero
-B. Inflation low and stable
-C. The dollar always strong
-D. Government spending high
+B. Low and stable inflation
+C. A strong dollar at all times
+D. High government spending
 Correct: B
-Explanation: Low and stable inflation supports growth and employment.
+Explanation: The RBA's goals are price stability (low and stable inflation) and full employment. Zero unemployment is not possible, because some people are always between jobs.
 
 8. If people hold more cash and less in banks, the money supply can:
 A. Grow faster
@@ -874,7 +874,7 @@ Explanation: Higher demand for Australian exports increases demand for the AUD.
 
 7. A depreciation of the AUD can raise:
 A. Import prices
-B. Export prices in AUD
+B. The price of Australian exports for foreign buyers
 C. The cash rate automatically
 D. Government revenue only
 Correct: A
@@ -897,12 +897,12 @@ Correct: B
 Explanation: Their AUD buys more foreign currency.
 
 10. A current account deficit means Australia:
-A. Exports more than it imports
-B. Imports more goods and services than it exports
+A. Receives more from the rest of the world than it pays
+B. Pays more to the rest of the world than it receives, for trade and income together
 C. Has a budget surplus
 D. Has zero inflation
 Correct: B
-Explanation: The current account includes trade in goods and services plus income flows.
+Explanation: The current account adds trade in goods and services to income flows, such as interest and dividends paid to foreign investors. Australia can have a trade surplus and still have a current account deficit.
 
 ## Interest Rates and Bonds
 
@@ -960,7 +960,7 @@ B. Low risk
 C. The same risk as shares
 D. Illegal
 Correct: B
-Explanation: The government is very unlikely to default, so the bonds are safe.
+Explanation: The government is very unlikely to fail to pay, so the risk is low. The bond's price can still change.
 
 8. When bond yields rise, the cost of government borrowing:
 A. Falls
