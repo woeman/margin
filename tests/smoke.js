@@ -1,11 +1,13 @@
 // Smoke test for Margin. Run: npm install && npx playwright install chromium && npm test
-// Checks: every question generator returns valid questions, every screen renders,
-// nothing scrolls sideways at phone width (390px), and the page logs no script errors.
+// Checks Margin (index.html) and Mise, the restaurant sim on its own page (mise/index.html):
+// every question generator returns valid questions, the sim's books balance, every screen renders,
+// nothing scrolls sideways at phone width (390px), and neither page logs script errors.
 const path = require('path');
 const { chromium } = require('playwright');
 
 (async () => {
   const url = 'file://' + path.resolve(__dirname, '..', 'index.html');
+  const miseUrl = 'file://' + path.resolve(__dirname, '..', 'mise', 'index.html');
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
@@ -32,7 +34,35 @@ const { chromium } = require('playwright');
     return out;
   });
 
-  // 2. Sam's restaurants: five weeks of trading from a fresh start, then the books must balance,
+  // 3. Every route renders without sideways scroll.
+  const ids = await page.evaluate(() => Object.keys(T));
+  const news = await page.evaluate(() => NEWS.map(n => n.id));
+  const tabs = ['notes', 'graph', 'tut', 'practice', 'try', 'history', 'recall'];
+  const routes = ['home', 'econ', 'fin', 'news', 'timeline', 'join', 'crash',
+    ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`)];
+  const overflow = [];
+  for (const r of routes) {
+    await page.evaluate(h => { location.hash = h; }, r);
+    await page.waitForTimeout(60);
+    const w = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (w > 390) overflow.push(`${r} (${w}px)`);
+  }
+
+  // 3b. Margin no longer holds the sim: old #play and #sam links move to Mise, and home links to it.
+  const moved = [];
+  if (!(await page.evaluate(() => typeof SAM === 'undefined' && typeof SAMUI === 'undefined'))) moved.push('the sim scripts still load on Margin');
+  await page.evaluate(() => { location.hash = 'home'; });
+  await page.waitForTimeout(60);
+  if (!(await page.$('a.misecard[href="mise/#sam"]'))) moved.push('no Mise card on home');
+  if (!(await page.$('.tabbar a[href="mise/#play"]'))) moved.push('the Play tab does not open Mise');
+  await page.evaluate(() => { location.hash = 'sam-books-week'; });
+  await page.waitForURL(/mise\/index\.html#sam-books-week$/, { timeout: 5000 }).catch(() => moved.push('#sam-books-week did not move to Mise'));
+
+  // 4. Mise, on its own page: the engine, then every screen.
+  await page.goto(miseUrl);
+  await page.waitForTimeout(500);
+
+  //    Five weeks of trading from a fresh start, then the books must balance,
   //    figures must be numbers, and the Excel and Xero files must build.
   const simProblems = await page.evaluate(() => {
     const out = [], now = Date.now(), st = SAM.fresh(now - 35 * SAM.DAY);
@@ -50,28 +80,22 @@ const { chromium } = require('playwright');
     for (let i = 0; i < 200; i++) { const d = SAM.daily(now + i * SAM.DAY); if (!(d.best.profit > 0)) { out.push(`daily special ${d.ymd} has no profitable answer`); break } }
     return out;
   });
-
-  // 3. Every route renders without sideways scroll.
-  const ids = await page.evaluate(() => Object.keys(T));
-  const news = await page.evaluate(() => NEWS.map(n => n.id));
-  const tabs = ['notes', 'graph', 'tut', 'practice', 'try', 'history', 'recall'];
   const lessons = await page.evaluate(() => SAMM.LESSONS.length);
   const sims = ['play', 'sam', 'sam-fine', 'sam-pizza', 'sam-books', 'sam-books-week', 'sam-books-nights', 'sam-books-tb', 'sam-books-xl', 'sam-books-xero',
     'sam-learn', ...Array.from({ length: lessons }, (_, i) => `sam-learn-${i + 1}`), 'sam-daily', 'sam-room'];
-  const routes = ['home', 'econ', 'fin', 'news', 'timeline', 'join', 'crash',
-    ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`), ...sims];
-  const overflow = [];
-  for (const r of routes) {
+  for (const r of sims) {
     await page.evaluate(h => { location.hash = h; }, r);
     await page.waitForTimeout(60);
     const w = await page.evaluate(() => document.documentElement.scrollWidth);
-    if (w > 390) overflow.push(`${r} (${w}px)`);
+    if (w > 390) overflow.push(`mise ${r} (${w}px)`);
   }
+  if (!(await page.$('a.w-back[href="../"]'))) { await page.evaluate(() => { location.hash = 'play'; }); await page.waitForTimeout(60); if (!(await page.$('a.w-back[href="../"]'))) moved.push('the Sim Hub has no way back to Margin'); }
 
   await browser.close();
   const report = [
     ['Generators', genProblems],
-    ['Sam\'s restaurants engine', simProblems],
+    ['Mise engine (Blake\'s restaurants)', simProblems],
+    ['Sim moved to Mise', moved],
     ['Sideways overflow', overflow],
     ['Script errors', errors],
   ];
@@ -80,6 +104,6 @@ const { chromium } = require('playwright');
     console.log(`${list.length ? '✗' : '✓'} ${name}${list.length ? ':\n  ' + list.join('\n  ') : ''}`);
     if (list.length) failed = true;
   }
-  console.log(`Checked ${routes.length} screens.`);
+  console.log(`Checked ${routes.length} Margin screens and ${sims.length} Mise screens.`);
   process.exit(failed ? 1 : 0);
 })();

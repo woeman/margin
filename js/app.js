@@ -38,7 +38,7 @@ const scv=s=>s=="e"?"--sc:var(--econ);--sct:var(--econT);--sg:var(--ge)":"--sc:v
 const subOf=s=>s=="e"?"econ":"fin";
 function weekItems(s,w){const r=SUBJ[s].weeks.find(x=>x[0]===w);return r?r.slice(1):[]}
 let obs=[],timers=[];
-function cleanup(){obs.forEach(o=>o.disconnect());obs=[];timers.forEach(clearTimeout);timers=[];if(typeof SAMUI!="undefined")SAMUI.stop()}
+function cleanup(){obs.forEach(o=>o.disconnect());obs=[];timers.forEach(clearTimeout);timers=[]}
 const later=(f,ms)=>timers.push(setTimeout(f,ms));
 function fig(el,draw){const ro=new ResizeObserver(()=>{if(el.clientWidth)draw()});ro.observe(el);obs.push(ro)}
 const bankQ=m=>{const o=m[1].map((x,i)=>[x,i]);shuf(o);return{q:m[0],o:o.map(x=>x[0]),a:o.findIndex(x=>x[1]===m[2]),x:m[3]}};
@@ -50,7 +50,7 @@ function ctl(id,label,min,max,step,val,fmt){return`<div class="ctl"><label for="
 function bind(el,id,fmt,cb){const i=el.querySelector("#c-"+id),o=el.querySelector("#o-"+id);i.oninput=()=>{const v=+i.value;i.style.setProperty("--p",(v-i.min)/(i.max-i.min)*100+"%");o.textContent=fmt(v);cb(v)}}
 
 /* ---------- VIEWS ---------- */
-function renderTabs(){const t=[["study","#home","Study"],["play","#play","Play"],["qr","#join","Join"],["time","#timeline","Timeline"]];if(S.news)t.push(["news","#news","News"]);tabbar.style.setProperty("--n",t.length);
+function renderTabs(){const t=[["study","#home","Study"],["play","mise/#play","Play"],["qr","#join","Join"],["time","#timeline","Timeline"]];if(S.news)t.push(["news","#news","News"]);tabbar.style.setProperty("--n",t.length);
  tabbar.innerHTML=t.map(([k,h,l])=>`<a class="tab${k=="qr"?" join":""}" data-k="${k}" href="${h}">${k=="qr"?`<span class="ib">${ic(k)}</span>`:ic(k)}${l}</a>`).join("")}
 function setTab(h){const k=/^(news|n-)/.test(h)?"news":h=="timeline"?"time":h=="join"?"qr":/^(play|sam)/.test(h)?"play":"study";tabbar.querySelectorAll(".tab").forEach(a=>{a.classList.toggle("on",a.dataset.k===k);a.setAttribute("aria-current",a.dataset.k===k?"page":"false")})}
 
@@ -64,7 +64,7 @@ function home(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Go
  <div class="hello"><p>${gr}</p><h1>What are we studying?</h1></div>
  <div class="notes"><a class="note face" href="#econ" aria-label="Economics, WUCB160, ${cnt("e")} topics">${bankNote("e",cnt("e"))}</a><a class="note back" href="#fin" aria-label="Finance, WUCB105, ${cnt("f")} topics">${bankNote("f",cnt("f"))}</a></div>
  <div class="cert"><div class="cseal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealb"/><text x="50" y="${d>99?58:61}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${d>99?21:29}" fill="currentColor">${d}</text></svg></div><div><b>${d===1?"Day":"Days"} to your exam</b><p>Short on time? TL;DR mode walks you through only what matters.</p></div><a class="btn full" href="#crash">${ic("bolt")} Start TL;DR mode</a></div>
- ${samCard()}
+ ${miseCard()}
  <section class="sec"><div class="sec-h"><h2>This week · ${w}</h2><button class="link" id="wkb">Change</button></div><div class="list">${rows}</div></section>
  <section class="sec"><h2>Concept of the day</h2><a class="card concept" href="#t-${cd[0]}-notes" style="margin-top:12px;--c:var(--${T[cd[0]].s=="e"?"econT":"finT"})"><span class="tag">${SUBJ[T[cd[0]].s].name} · ${T[cd[0]].t}</span><h3>${cd[1]}</h3><p>${cd[2]}</p></a></section>
  <section class="sec"><h2>Daily question</h2><p class="mute small" style="margin-top:4px">From ${T[dq[0]].t}</p><div class="card" id="dq" style="margin-top:12px"></div></section>
@@ -72,9 +72,8 @@ function home(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Go
  quiz(document.getElementById("dq"),bankQ(dq[1]));
  document.getElementById("setb").onclick=openSettings;document.getElementById("wkb").onclick=openSettings}
 
-/* a warm card on home that leads into the Sim Hub, with Sam's live status */
-function samCard(){if(typeof SAMUI=="undefined")return"";let st;try{st=SAMUI.sync()}catch(e){return""}const open=SAM.RIDS.filter(r=>SAM.status(st,r).open).length;
- return`<a class="samcard" href="#sam"><div class="samart">${SAMUI.samFace("happy")}</div><div><span>Sim Hub · new</span><b>Sam's restaurants</b><p>${open?`<i class="w-dot"></i>In service right now. Come and watch.`:"Two restaurants you own. See the economics happen."}</p></div>${ic("go")}</a>`}
+/* a warm card on home that opens Mise, the restaurant sim. Mise lives on its own page (mise/) */
+function miseCard(){return`<a class="misecard" href="mise/#sam"><div class="miseart">${ic("play")}</div><div><span>Restaurant sim · own page</span><b>Mise</b><p>Two restaurants you own. See the economics happen.</p></div>${ic("go")}</a>`}
 
 function subject(s){const sb=SUBJ[s],mode=S.mode[s]||"big";
  view.innerHTML=`<div style="${scv(s)}"><header class="band plate ${s=="e"?"pe":"pf"} pad">${WAVES}${ROS}<a class="back" href="#home">${ic("back")}Home</a><p class="code">${sb.code} · ${sb.sub}</p><h1>${sb.name}</h1><div class="seg"><button data-m="big" class="${mode=="big"?"on":""}">Big picture</button><button data-m="week" class="${mode=="week"?"on":""}">By week</button></div></header><div class="pad" id="sb"></div></div>`;
@@ -302,7 +301,7 @@ function route(){cleanup();document.body.classList.remove("dk","warm");const h=l
  if(h=="econ"||h=="fin")subject(h=="econ"?"e":"f");
  else if((m=h.match(/^t-([a-z0-9]+?)(?:-(notes|graph|tut|practice|try|history|recall))?$/))&&T[m[1]])topic(m[1],m[2]||"notes");
  else if(h=="news")news();else if((m=h.match(/^n-([a-z]+)$/)))newsItem(m[1]);
- else if(/^(play|sam)(-[a-z0-9-]+)?$/.test(h)&&typeof SAMUI!="undefined")SAMUI.route(h);
+ else if(/^(play|sam)(-[a-z0-9-]+)?$/.test(h)){location.replace("mise/#"+h);return}
  else if(h=="timeline")timeline();else if(h=="join")join();else if(h=="crash")crash();else home();
  setTab(h);window.scrollTo(0,0)}
 renderTabs();addEventListener("hashchange",route);route();

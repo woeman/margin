@@ -12,6 +12,7 @@ A phone-first study companion for first-year **economics** (WUCB160) and **finan
 - **News, decoded**: stories linked to the concept behind them (sample stories for now).
 - **Timeline** of economic and financial thought, with the context each idea came from.
 - **Join**: a QR join screen and a live class quiz (simulated in this prototype).
+- **Mise**: a restaurant sim on its own page (`mise/`, opened from the Play tab or the home card). Two made-up Italian restaurants trade on Sydney time; watch a service, read the books, and learn what moves the numbers.
 
 The course content is sample material written for the prototype.
 
