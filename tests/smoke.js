@@ -1,11 +1,13 @@
 // Smoke test for Margin. Run: npm install && npx playwright install chromium && npm test
 // Checks: every question generator returns valid questions, every screen renders,
-// nothing scrolls sideways at phone width (390px), and the page logs no script errors.
+// nothing scrolls sideways at phone width (390px), the page logs no script errors,
+// and the restaurant sim (Mise, now its own site) is only linked, not loaded.
 const path = require('path');
 const { chromium } = require('playwright');
 
 (async () => {
   const url = 'file://' + path.resolve(__dirname, '..', 'index.html');
+  const MISE = 'https://woeman.github.io/mise/';
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
@@ -32,34 +34,12 @@ const { chromium } = require('playwright');
     return out;
   });
 
-  // 2. Sam's restaurants: five weeks of trading from a fresh start, then the books must balance,
-  //    figures must be numbers, and the Excel and Xero files must build.
-  const simProblems = await page.evaluate(() => {
-    const out = [], now = Date.now(), st = SAM.fresh(now - 35 * SAM.DAY);
-    SAM.advance(st, now);
-    const tb = SAM.tb(st);
-    if (Math.abs(tb.dr - tb.cr) > 0.01) out.push(`trial balance out by ${tb.dr - tb.cr}`);
-    if (!st.weeks.length) out.push('no weekly summary after five weeks');
-    if (/NaN|undefined|Infinity/.test(JSON.stringify(st))) out.push('a NaN or undefined crept into the sim state');
-    for (const d of st.days) if (d.dow === 1 && (d.fine.open || d.pizza.open)) out.push(`traded on a Monday (${d.ymd})`);
-    const x = SAM.xlsx(st);
-    if (x[0] !== 0x50 || x[1] !== 0x4b) out.push('xlsx is not a zip');
-    const csv = SAM.xeroCsv(st).split('\r\n');
-    if (csv[0] !== SAM.XERO_HEAD.join(',')) out.push('xero header changed');
-    const byNarr = {}; for (const line of csv.slice(1)) { const m = line.match(/,(-?\d+\.\d\d),/); if (!m) out.push('xero line without amount: ' + line); }
-    for (let i = 0; i < 200; i++) { const d = SAM.daily(now + i * SAM.DAY); if (!(d.best.profit > 0)) { out.push(`daily special ${d.ymd} has no profitable answer`); break } }
-    return out;
-  });
-
   // 3. Every route renders without sideways scroll.
   const ids = await page.evaluate(() => Object.keys(T));
   const news = await page.evaluate(() => NEWS.map(n => n.id));
   const tabs = ['notes', 'graph', 'tut', 'practice', 'try', 'history', 'recall'];
-  const lessons = await page.evaluate(() => SAMM.LESSONS.length);
-  const sims = ['play', 'sam', 'sam-fine', 'sam-pizza', 'sam-books', 'sam-books-week', 'sam-books-nights', 'sam-books-tb', 'sam-books-xl', 'sam-books-xero',
-    'sam-learn', ...Array.from({ length: lessons }, (_, i) => `sam-learn-${i + 1}`), 'sam-daily', 'sam-room'];
   const routes = ['home', 'econ', 'fin', 'news', 'timeline', 'join', 'crash',
-    ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`), ...sims];
+    ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`)];
   const overflow = [];
   for (const r of routes) {
     await page.evaluate(h => { location.hash = h; }, r);
@@ -68,10 +48,22 @@ const { chromium } = require('playwright');
     if (w > 390) overflow.push(`${r} (${w}px)`);
   }
 
+  // 4. Margin no longer holds the sim. Home and the Play tab link to Mise, and old #play and #sam links move there.
+  const moved = [];
+  if (!(await page.evaluate(() => typeof SAM === 'undefined' && typeof SAMUI === 'undefined'))) moved.push('the sim scripts still load on Margin');
+  await page.evaluate(() => { location.hash = 'home'; });
+  await page.waitForTimeout(60);
+  if (!(await page.$(`a.misecard[href="${MISE}#sam"]`))) moved.push('no Mise card on home');
+  if (!(await page.$(`.tabbar a[href="${MISE}#play"]`))) moved.push('the Play tab does not open Mise');
+  // Stand in for the Mise site so the redirect can be checked offline.
+  await page.route(/^https:\/\/woeman\.github\.io\/mise\//, r => r.fulfill({ contentType: 'text/html', body: '<p>Mise</p>' }));
+  await page.evaluate(() => { location.hash = 'sam-books-week'; });
+  await page.waitForURL(MISE + '#sam-books-week', { timeout: 5000 }).catch(() => moved.push('#sam-books-week did not move to Mise'));
+
   await browser.close();
   const report = [
     ['Generators', genProblems],
-    ['Sam\'s restaurants engine', simProblems],
+    ['Sim linked, not loaded', moved],
     ['Sideways overflow', overflow],
     ['Script errors', errors],
   ];
