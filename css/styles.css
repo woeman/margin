@@ -314,7 +314,7 @@ details[open] summary{color:var(--mute);border-color:var(--line)}
 .sw::after{content:"";position:absolute;top:2px;left:2px;width:26px;height:26px;border-radius:50%;background:#f7f1dd;box-shadow:0 1px 3px rgba(0,0,0,.3);transition:left .15s}
 .sw:checked{background:var(--econ)}.sw:checked::after{left:22px}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-/* ---------- the home card that opens Mise, the restaurant sim (its own page: mise/) ---------- */
+/* ---------- the home card that opens Mise, the restaurant sim (a separate site: woeman.github.io/mise) ---------- */
 .misecard{display:flex;align-items:center;gap:12px;margin-top:30px;padding:12px 14px;border-radius:16px;color:#fff6e6;background:repeating-linear-gradient(90deg,#b4532d 0 18px,#c4623a 18px 36px);box-shadow:var(--shadow)}
 .misecard .miseart{width:54px;height:54px;flex:none;display:grid;place-items:center;border-radius:50%;background:rgba(255,246,230,.16)}.misecard .miseart .i{width:30px;height:30px}
 .misecard span{font:700 12px/1.3 var(--cap);letter-spacing:.07em;text-transform:uppercase;color:#ffe2bd}

@@ -9,7 +9,7 @@ Many students are IT diploma or mixed business/IT cohorts, often with low engage
 - Static site: plain HTML, CSS and vanilla JavaScript. No framework, no build step, no bundler.
 - Hosted on GitHub Pages from the `main` branch root.
 - Fonts come from Google Fonts (Cinzel, EB Garamond, IM Fell English). Nothing else is loaded from outside.
-- State lives in `localStorage` under the key `margin-v1`: practice scores, current week, exam date, news toggle, nickname. Mise (the restaurant sim) keeps its own state under `margin-sam-v1` (books, settings, scores). Mise is a separate page on the same site, so it shares this storage; the key keeps its old name so existing saves carry over. Wrap every storage access in try/catch (it already is).
+- State lives in `localStorage` under the key `margin-v1`: practice scores, current week, exam date, news toggle, nickname. Wrap every storage access in try/catch (it already is).
 
 ## Files
 
@@ -21,13 +21,7 @@ Many students are IT diploma or mixed business/IT cohorts, often with low engage
 | `js/content.js` | **All teaching content**: `SUBJ`, `BQ`, `T` (topics), `TH` (timeline of thinkers and events), `NEWS`, `LIVE`, `DECKS`. Most edits happen here. |
 | `js/questions.js` | Randomised question generators `G` and the scenario banks they draw from. |
 | `js/app.js` | Everything else: engraved SVG artwork, state, views, graphs, practical labs, hash router. |
-| `mise/index.html` | **Mise**, the restaurant sim, on its own page (`/margin/mise/`). Loads Margin's `css/styles.css`, `js/utils.js` and `js/content.js` (for links back to the notes), then its own files below. |
-| `mise/css/mise.css` | Mise's warmer trattoria look (`body.warm`). |
-| `mise/js/engine.js` | The engine (`SAM`): the two restaurants, the quarter-hour clock on Sydney time, catch-up while away, the double-entry journal, Monday consolidation, the .xlsx writer and the Xero CSV. No screen code. |
-| `mise/js/screens.js` | Sim Hub and Blake's screens (`SAMUI`): artwork drawn in code (Blake, the two dining rooms), live and replayed service, the books. |
-| `mise/js/modes.js` | Learn lessons, the Daily Special and Read the Room (`SAMM`). |
-| `mise/js/main.js` | Mise's hash router. |
-| `tests/smoke.js` | Playwright smoke test for both pages. |
+| `tests/smoke.js` | Playwright smoke test. |
 
 The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, `content.js` and `questions.js` are shared globals; `app.js` wraps its own code in a block.
 
@@ -40,19 +34,11 @@ The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, 
 - **Timeline** (`#timeline`), **News** (`#news`), **Join** (`#join`, simulated QR join and live class quiz).
 - Routes are hash based: `#econ`, `#fin`, `#t-e3-graph`, `#n-petrol`, and so on.
 
-## Mise: the Sim Hub and Blake's restaurants
+## Mise (the restaurant sim) is a separate project
 
-- Mise lives on its own page, `mise/index.html`, so it can grow without weighing down the study app. Margin links to it from the home card and the Play tab. Margin's old `#play` and `#sam…` links redirect to the same route on the Mise page.
-- Routes on the Mise page: `#play` (Sim Hub), `#sam` (the default), `#sam-fine`, `#sam-pizza`, `#sam-books-{journal,week,nights,tb,xl,xero}`, `#sam-learn`, `#sam-learn-N`, `#sam-daily`, `#sam-room`. Code names (`SAM`, `SAMUI`, `samFace`, the `sam-` routes) kept their old names; only the text the player sees changed.
-- Don't use real restaurant names. The restaurants and characters are made up.
-- Will's spec: you and Frank co-own two Italian restaurants that Blake (bald, operations manager, $150k) runs. **Il Margine**: fine dining, 60 seats, 5 BOH and 10 FOH. **Trattoria Pronto**: high volume, 90 seats, 10 BOH and 20 FOH. Both open Tue–Sun, three 2-hour sittings from 5 pm; about 100/200 guests on Fri and Sat, 50/150 on other nights. Head chefs $120k, managers $90k, each owner draws about $200k a year. Tips: fine dining about $150 quiet and $300–500 busy; high volume about $100 quiet and $300–500 busy.
-- **Monday is books day**: both restaurants are closed, takings from each restaurant's own till account are banked into the one business account (consolidation), the supplier, casual wages and tips are paid, salaries, rent and drawings go out, and the weekly summary is written.
-- The engine runs in 15-minute ticks with seeded randomness, so watching live and coming back later give the same figures. It catches up at most 35 days. Never punish absence.
-- Accounting rules shown to students: tips are a liability (held for staff), not revenue; casual wages and food are accrued at the service and paid on Monday; drawings reduce equity and never appear in the P&L.
-- Every price, cost and demand setting is a made-up game number. Keep saying so in the UI. Real pay rates: point to the Fair Work Ombudsman's Pay Guide, don't quote them.
-- The Xero export follows the manual journal import layout as we understand it (`*Narration, *Date, Description, *AccountCode, *TaxRate, *Amount, TrackingName1, TrackingOption1`). It hasn't been checked against Xero's own template, so the in-app guide tells students to compare headings first.
-- Menu items (`REST[rid].menu`: name, price, food cost, share of guests who order it) drive the order ticker only. They are the hook for Will's opt-in menu designer later.
-- Art style is warmer than the banknote look (`body.warm` in `styles.css`): terracotta awning, cream, basil and candlelight. Keep fonts the same.
+- Margin is the study tool only. Mise, the restaurant sim that used to live here (Sim Hub, Blake's restaurants), is its own site and repository: [woeman/mise](https://github.com/woeman/mise), served at https://woeman.github.io/mise/.
+- Margin only links to it: the Play tab and a card on the home screen. Margin's old `#play` and `#sam…` links redirect to the same route on Mise.
+- Don't add sim code back into Margin. Work on the sim happens in woeman/mise.
 
 ## Topic schema (`T` in `js/content.js`)
 

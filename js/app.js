@@ -50,7 +50,7 @@ function ctl(id,label,min,max,step,val,fmt){return`<div class="ctl"><label for="
 function bind(el,id,fmt,cb){const i=el.querySelector("#c-"+id),o=el.querySelector("#o-"+id);i.oninput=()=>{const v=+i.value;i.style.setProperty("--p",(v-i.min)/(i.max-i.min)*100+"%");o.textContent=fmt(v);cb(v)}}
 
 /* ---------- VIEWS ---------- */
-function renderTabs(){const t=[["study","#home","Study"],["play","mise/#play","Play"],["qr","#join","Join"],["time","#timeline","Timeline"]];if(S.news)t.push(["news","#news","News"]);tabbar.style.setProperty("--n",t.length);
+function renderTabs(){const t=[["study","#home","Study"],["play","https://woeman.github.io/mise/#play","Play"],["qr","#join","Join"],["time","#timeline","Timeline"]];if(S.news)t.push(["news","#news","News"]);tabbar.style.setProperty("--n",t.length);
  tabbar.innerHTML=t.map(([k,h,l])=>`<a class="tab${k=="qr"?" join":""}" data-k="${k}" href="${h}">${k=="qr"?`<span class="ib">${ic(k)}</span>`:ic(k)}${l}</a>`).join("")}
 function setTab(h){const k=/^(news|n-)/.test(h)?"news":h=="timeline"?"time":h=="join"?"qr":/^(play|sam)/.test(h)?"play":"study";tabbar.querySelectorAll(".tab").forEach(a=>{a.classList.toggle("on",a.dataset.k===k);a.setAttribute("aria-current",a.dataset.k===k?"page":"false")})}
 
@@ -72,8 +72,8 @@ function home(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Go
  quiz(document.getElementById("dq"),bankQ(dq[1]));
  document.getElementById("setb").onclick=openSettings;document.getElementById("wkb").onclick=openSettings}
 
-/* a warm card on home that opens Mise, the restaurant sim. Mise lives on its own page (mise/) */
-function miseCard(){return`<a class="misecard" href="mise/#sam"><div class="miseart">${ic("play")}</div><div><span>Restaurant sim · own page</span><b>Mise</b><p>Two restaurants you own. See the economics happen.</p></div>${ic("go")}</a>`}
+/* a warm card on home that opens Mise, the restaurant sim. Mise is a separate site (woeman/mise); Margin only links to it */
+function miseCard(){return`<a class="misecard" href="https://woeman.github.io/mise/#sam"><div class="miseart">${ic("play")}</div><div><span>Restaurant sim · optional extra</span><b>Mise</b><p>Two restaurants you own. See the economics happen.</p></div>${ic("go")}</a>`}
 
 function subject(s){const sb=SUBJ[s],mode=S.mode[s]||"big";
  view.innerHTML=`<div style="${scv(s)}"><header class="band plate ${s=="e"?"pe":"pf"} pad">${WAVES}${ROS}<a class="back" href="#home">${ic("back")}Home</a><p class="code">${sb.code} · ${sb.sub}</p><h1>${sb.name}</h1><div class="seg"><button data-m="big" class="${mode=="big"?"on":""}">Big picture</button><button data-m="week" class="${mode=="week"?"on":""}">By week</button></div></header><div class="pad" id="sb"></div></div>`;
@@ -301,7 +301,7 @@ function route(){cleanup();document.body.classList.remove("dk","warm");const h=l
  if(h=="econ"||h=="fin")subject(h=="econ"?"e":"f");
  else if((m=h.match(/^t-([a-z0-9]+?)(?:-(notes|graph|tut|practice|try|history|recall))?$/))&&T[m[1]])topic(m[1],m[2]||"notes");
  else if(h=="news")news();else if((m=h.match(/^n-([a-z]+)$/)))newsItem(m[1]);
- else if(/^(play|sam)(-[a-z0-9-]+)?$/.test(h)){location.replace("mise/#"+h);return}
+ else if(/^(play|sam)(-[a-z0-9-]+)?$/.test(h)){location.replace("https://woeman.github.io/mise/#"+h);return}
  else if(h=="timeline")timeline();else if(h=="join")join();else if(h=="crash")crash();else home();
  setTab(h);window.scrollTo(0,0)}
 renderTabs();addEventListener("hashchange",route);route();
