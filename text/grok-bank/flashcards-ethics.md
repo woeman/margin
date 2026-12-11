@@ -1,6 +1,6 @@
 # Business Ethics Flashcards — Margin
 
-60 first-year business ethics flashcards. Each has a question, a short plain answer, and a short made-up workplace example. Cards marked Extension go a little deeper. No real people, companies or brands.
+60 first-year business ethics flashcards. Each has a question, a short plain answer, and a short made-up workplace example. Cards marked Extension go a little deeper and are off by default in the app. Checked for Margin on 11 December 2026; see flashcards-ethics-review.md. No real people, companies or brands.
 
 ## Consequentialism
 
@@ -84,7 +84,7 @@ Topic: deontology
 Topic: virtue
 **Q:** What is virtue ethics?
 **A:** The view that ethics is about developing good character traits and acting as a virtuous person would.
-**Example:** A long-serving supervisor is trusted because colleagues know she is consistently honest and fair in allocating shifts.
+**Example:** A long-serving supervisor is trusted because colleagues know they are consistently honest and fair in allocating shifts.
 
 ## 14
 Topic: virtue
@@ -227,7 +227,7 @@ Topic: conflict
 ## 36 · Extension
 Topic: conflict
 **Q:** What is the difference between a conflict of interest and a conflict of duty?
-**A:** A conflict of interest involves personal gain; a conflict of duty involves two legitimate roles pulling in different directions.
+**A:** A conflict of interest involves a personal interest; a conflict of duty involves two legitimate roles pulling in different directions.
 **Example:** A board member of two related non-profit groups must decide which organisation’s interest to prioritise in a joint project.
 
 ## Whistleblowing
@@ -253,12 +253,12 @@ Topic: whistleblowing
 ## 40
 Topic: whistleblowing
 **Q:** Why do organisations sometimes protect whistleblowers?
-**A:** To encourage early reporting of problems before they become larger scandals or legal issues.
+**A:** To encourage early reporting of problems before they become larger scandals or legal issues. In Australia, public companies and large private companies must also have a whistleblower policy by law.
 **Example:** A firm sets up an anonymous hotline so staff can report concerns without fear of being identified.
 
 ## 41
 Topic: whistleblowing
-**Q:** What is the difference between whistleblowing and ordinary complaint?
+**Q:** What is the difference between whistleblowing and an ordinary complaint?
 **A:** Whistleblowing usually concerns serious misconduct or risk that affects others, not just personal grievances.
 **Example:** Reporting that test results are being fabricated is whistleblowing; complaining about a disliked roster is not.
 
@@ -273,7 +273,7 @@ Topic: whistleblowing
 ## 43
 Topic: insider
 **Q:** What is insider trading?
-**A:** Buying or selling shares (or other securities) while possessing important non-public information about the company.
+**A:** Buying or selling shares (or other financial products) while holding inside information: information that is not public and would be likely to move the price. It is a crime in Australia.
 **Example:** An employee who knows about an unannounced large contract buys shares before the news is released.
 
 ## 44
@@ -317,7 +317,7 @@ Topic: greenwashing
 ## 50
 Topic: greenwashing
 **Q:** Why is greenwashing a problem?
-**A:** It misleads customers and investors and can undermine genuine environmental efforts.
+**A:** It misleads customers and investors and can undermine genuine environmental efforts. In Australia, misleading green claims can break consumer law.
 **Example:** Shoppers choose a product because of a green claim that turns out to be exaggerated, so real improvements get less support.
 
 ## 51
@@ -342,7 +342,7 @@ Topic: greenwashing
 Topic: greenwashing
 **Q:** What is the difference between greenwashing and aspirational environmental goals?
 **A:** Aspirational goals are honest about current performance and the steps still needed; greenwashing overstates what has already been achieved.
-**Example:** Stating “we aim to cut emissions 30 percent by 2030 and have achieved 8 percent so far” is different from claiming the cut has already happened.
+**Example:** Stating “we aim to cut emissions 30 per cent by 2030 and have achieved 8 per cent so far” is different from claiming the cut has already happened.
 
 ## Codes of conduct
 
