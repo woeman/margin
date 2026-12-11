@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Margin study app</title>
+<meta name="description" content="A phone-first study companion for first-year economics and finance: big-question maps, plain-English notes, live graphs, endless practice, TL;DR exam mode, news decoded, a timeline of ideas and a QR class quiz.">
+<meta name="theme-color" content="#2b4533">
+<link rel="icon" href="icons/seal.svg" type="image/svg+xml">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=EB+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="app"><main id="view"><div class="pad" style="padding-top:40px"><h1>Margin</h1><p class="mute">Loading your course…</p></div></main><nav class="tabbar" id="tabbar" aria-label="Main"></nav></div>
+<div id="sheet" hidden></div>
+<!-- Load order matters: helpers, then content, then questions, then the app. -->
+<script src="js/utils.js"></script>
+<script src="js/content.js"></script>
+<script src="js/questions.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

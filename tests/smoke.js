@@ -1,0 +1,62 @@
+// Smoke test for Margin. Run: npm install && npx playwright install chromium && npm test
+// Checks: every question generator returns valid questions, every screen renders,
+// nothing scrolls sideways at phone width (390px), and the page logs no script errors.
+const path = require('path');
+const { chromium } = require('playwright');
+
+(async () => {
+  const url = 'file://' + path.resolve(__dirname, '..', 'index.html');
+  const browser = await chromium.launch();
+  const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
+  const errors = [];
+  page.on('pageerror', e => errors.push('page error: ' + e.message));
+  // Web fonts may be blocked offline or in CI; any other failed request counts.
+  page.on('requestfailed', r => { if (!/fonts\.(googleapis|gstatic)\.com/.test(r.url())) errors.push('failed request: ' + r.url()); });
+  page.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()); });
+  await page.goto(url);
+  await page.waitForTimeout(500);
+
+  // 1. Generators: 300 runs each, no NaN/undefined, answer index valid.
+  const genProblems = await page.evaluate(() => {
+    const out = [];
+    for (const k of Object.keys(G)) {
+      for (let i = 0; i < 300; i++) {
+        let q;
+        try { q = G[k](); } catch (e) { out.push(`${k} threw: ${e.message}`); break; }
+        const text = q.q + q.o.join('|') + q.x;
+        if (q.a < 0 || q.o.length < 2 || /NaN|undefined|Infinity/.test(text)) { out.push(`${k} bad: ${JSON.stringify(q).slice(0, 200)}`); break; }
+      }
+    }
+    // every generator named by a topic must exist
+    for (const t of Object.values(T)) for (const g of t.gen) if (!G[g]) out.push(`topic ${t.id} names missing generator ${g}`);
+    return out;
+  });
+
+  // 2. Every route renders without sideways scroll.
+  const ids = await page.evaluate(() => Object.keys(T));
+  const news = await page.evaluate(() => NEWS.map(n => n.id));
+  const tabs = ['notes', 'graph', 'tut', 'practice', 'try', 'history', 'recall'];
+  const routes = ['home', 'econ', 'fin', 'news', 'timeline', 'join', 'crash',
+    ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`)];
+  const overflow = [];
+  for (const r of routes) {
+    await page.evaluate(h => { location.hash = h; }, r);
+    await page.waitForTimeout(60);
+    const w = await page.evaluate(() => document.documentElement.scrollWidth);
+    if (w > 390) overflow.push(`${r} (${w}px)`);
+  }
+
+  await browser.close();
+  const report = [
+    ['Generators', genProblems],
+    ['Sideways overflow', overflow],
+    ['Script errors', errors],
+  ];
+  let failed = false;
+  for (const [name, list] of report) {
+    console.log(`${list.length ? '✗' : '✓'} ${name}${list.length ? ':\n  ' + list.join('\n  ') : ''}`);
+    if (list.length) failed = true;
+  }
+  console.log(`Checked ${routes.length} screens.`);
+  process.exit(failed ? 1 : 0);
+})();

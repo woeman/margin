@@ -1,0 +1,10 @@
+{
+  "name": "Margin",
+  "short_name": "Margin",
+  "description": "Economics and finance study companion",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f2ead2",
+  "theme_color": "#2b4533",
+  "icons": [{ "src": "icons/seal.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any" }]
+}
