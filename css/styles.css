@@ -344,3 +344,11 @@ details[open] summary{color:var(--mute);border-color:var(--line)}
 .misecard b{display:block;font:400 25px/1.1 var(--serif)}
 .misecard p{font-size:15px;line-height:1.35;color:#ffeed7;display:flex;align-items:center;gap:6px;margin-top:3px}
 .misecard>.i{margin-left:auto}
+
+/* flashcards */
+.fchip.on{background:var(--econ);color:var(--cream);border-color:var(--econ)}
+.fchip.on i{background:var(--cream);color:var(--econ)}
+.fext{display:flex;align-items:center;gap:10px;margin-top:16px;min-height:44px;font-size:16.5px}
+.fext input{width:22px;height:22px;accent-color:var(--econ)}
+.cband .fq{margin-top:6px;font-size:clamp(30px,8.5vw,40px);line-height:1.15}
+.fbtn{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}

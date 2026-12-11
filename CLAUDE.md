@@ -18,7 +18,7 @@ Many students are IT diploma or mixed business/IT cohorts, often with low engage
 | `index.html` | Page shell. Loads the scripts in order: utils, content, questions, app. |
 | `css/styles.css` | All styling. Design tokens are at the top (`:root`, then the dark theme). |
 | `js/utils.js` | Small shared helpers: `esc`, `R`, `pick`, `shuf`, `nf`, `$$`, `pct`, `mk` (builds a shuffled multiple-choice question). |
-| `js/content.js` | **All teaching content**: `SUBJ`, `BQ`, `T` (topics), `TH` (timeline of thinkers and events), `NEWS`, `LIVE`, `DECKS`. Most edits happen here. |
+| `js/content.js` | **All teaching content**: `SUBJ`, `BQ`, `T` (topics), `TH` (timeline of thinkers and events), `NEWS`, `LIVE`, `DECKS`, `FLASH` (macro flashcards). Most edits happen here. |
 | `js/questions.js` | Randomised question generators `G` and the scenario banks they draw from. |
 | `js/app.js` | Everything else: engraved SVG artwork, state, views, graphs, practical labs, hash router. |
 | `tests/smoke.js` | Playwright smoke test. |
@@ -31,6 +31,7 @@ The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, 
 - **Subject page**: "Big picture" (the course as a route of big questions) or "By week".
 - **Topic page** tabs: Notes, Graph (if any), Tutorial, Practice, Try it, History, Recall (A5 sheet).
 - **TL;DR mode** (`#crash`): one card per topic for stressed exam revision.
+- **Macro flashcards** (`#cards`): 80 question-and-answer cards for the final exam, filtered by topic, with extension cards off by default. Linked from the Economics page.
 - **Timeline** (`#timeline`), **News** (`#news`), **Join** (`#join`, simulated QR join and live class quiz).
 - Routes are hash based: `#econ`, `#fin`, `#t-e3-graph`, `#n-petrol`, and so on.
 

@@ -79,7 +79,7 @@ function miseCard(){return`<a class="misecard" href="https://woeman.github.io/mi
 function subject(s){const sb=SUBJ[s],mode=S.mode[s]||"big";
  view.innerHTML=`<div style="${scv(s)}"><header class="band plate ${s=="e"?"pe":"pf"} pad">${WAVES}${ROS}<a class="back" href="#home">${ic("back")}Home</a><p class="code">${sb.code} · ${sb.sub}</p><h1>${sb.name}</h1><div class="seg"><button data-m="big" class="${mode=="big"?"on":""}">Big picture</button><button data-m="week" class="${mode=="week"?"on":""}">By week</button></div></header><div class="pad" id="sb"></div></div>`;
  const body=m=>{const el=document.getElementById("sb");
-  if(m=="big")el.innerHTML=`<p class="story">${sb.story}</p><div class="route">${sb.lines.map(([lab,qs])=>`<div class="line-h">${lab}</div>${qs.map(q=>{const b=BQ[q];return`<div class="stn"><div class="dot">${b.n}</div><h3>${b.t}</h3><p>${b.a}</p><div class="chips">${b.ts.map(id=>`<a class="tchip" href="#t-${id}"><i>Wk ${T[id].w}</i>${T[id].t}</a>`).join("")}</div></div>`}).join("")}`).join("")}</div><a class="btn ghost full" href="#crash" style="margin-top:14px">${ic("bolt")} Exam soon? TL;DR mode</a>`;
+  if(m=="big")el.innerHTML=`<p class="story">${sb.story}</p><div class="route">${sb.lines.map(([lab,qs])=>`<div class="line-h">${lab}</div>${qs.map(q=>{const b=BQ[q];return`<div class="stn"><div class="dot">${b.n}</div><h3>${b.t}</h3><p>${b.a}</p><div class="chips">${b.ts.map(id=>`<a class="tchip" href="#t-${id}"><i>Wk ${T[id].w}</i>${T[id].t}</a>`).join("")}</div></div>`}).join("")}`).join("")}</div><a class="btn ghost full" href="#crash" style="margin-top:14px">${ic("bolt")} Exam soon? TL;DR mode</a>${s=="e"?`<a class="btn ghost full" href="#cards" style="margin-top:10px">Macro flashcards · ${FLASH.length} cards</a>`:""}`;
   else el.innerHTML=`<div style="margin-top:10px">${sb.weeks.map(([w,...its])=>its.map(it=>it[0]=="!"?`<a class="wk exam" href="#crash"><span class="n">${w}</span><div><b>${it.slice(1)}</b><span>Revise with TL;DR mode</span></div>${ic("go")}</a>`:`<a class="wk${w==S.week?" now":""}" href="#t-${it}"><span class="n">${w}</span><div><b>${T[it].t}</b><span>${BQ[T[it].q].t}</span></div>${ic("go")}</a>`).join("")).join("")}</div><p class="mute small" style="margin-top:14px">Week ${S.week} is highlighted. Change the current week in settings on the home screen.</p>`};
  view.querySelectorAll(".seg button").forEach(b=>b.onclick=()=>{S.mode[s]=b.dataset.m;save();view.querySelectorAll(".seg button").forEach(x=>x.classList.toggle("on",x===b));body(b.dataset.m)});
  body(mode)}
@@ -147,6 +147,27 @@ function liveRes(i,j,pts){const Q=LIVE[i],d=Q.d.slice();if(j>=0)d[j]++;const tot
 function board(){let s=11;const rnd=()=>(s=s*16807%2147483647)/2147483647;const names=["Jade","Minh","Arjun","Sophie","Leo","Wei","Priya","Omar","Hana","Tom","Aisha","Ben"];
  const rows=names.map(n=>({n,p:Math.round(rnd()*1900/10)*10})).concat([{n:L0.me,p:L0.score,me:1}]).sort((a,b)=>b.p-a.p),rank=rows.findIndex(r=>r.me)+1;
  view.innerHTML=`<div class="pad live"><div class="lhead"><span class="pill"><i></i>Room ${esc(L0.code)}</span><span>Final scores</span></div><h1 style="margin-top:22px">You came ${rank}${["th","st","nd","rd"][rank%10>3||[11,12,13].includes(rank%100)?0:rank%10]} of ${rows.length}</h1><p class="mute" style="margin-top:6px">${L0.score} points. Your lecturer sees the class results too.</p><div style="margin-top:16px">${rows.slice(0,8).map((r,k)=>`<div class="lb${r.me?" me":""}"><span class="r">${k+1}</span><span class="nm">${esc(r.n)}</span><span class="pt">${loc(r.p)}</span></div>`).join("")}${rank>8?`<div class="lb me"><span class="r">${rank}</span><span class="nm">${esc(L0.me)}</span><span class="pt">${loc(L0.score)}</span></div>`:""}</div><a class="btn full" href="#t-e3-practice" style="margin-top:20px">Keep practising elasticity</a><a class="btn ghost full" href="#home" style="margin-top:10px">Leave the session</a></div>`}
+
+/* ---------- FLASHCARDS ---------- */
+let FC=null;
+function flash(){const f=FC&&FC.f||{tp:"all",ext:false};const tps=[...new Set(FLASH.map(c=>c[1]))];
+ const pool=FLASH.filter(c=>(f.tp=="all"||c[1]==f.tp)&&(f.ext||!c[5]));
+ view.innerHTML=`<header class="cband plate ph pad">${WAVES}<a class="back" href="#econ">${ic("back")}Economics</a><h1 style="margin-top:4px">Macro flashcards</h1><p>Read the question, say your answer out loud, then flip the card. Cards you miss come back at the end.</p></header><div class="pad" style="${scv("e")};padding-top:8px">
+ <h2>Topic</h2><div class="chips"><button class="tchip fchip${f.tp=="all"?" on":""}" data-tp="all">All macro</button>${tps.map(id=>`<button class="tchip fchip${f.tp==id?" on":""}" data-tp="${id}"><i>W${T[id].w}</i>${esc(T[id].t)}</button>`).join("")}</div>
+ <label class="fext"><input type="checkbox" id="fx"${f.ext?" checked":""}> Include extension cards (beyond the course)</label>
+ <button class="btn full" id="fgo" style="margin-top:18px">Start ${pool.length} cards</button></div>`;
+ view.querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{FC={f:{...f,tp:b.dataset.tp}};flash()});
+ document.getElementById("fx").onchange=e=>{FC={f:{...f,ext:e.target.checked}};flash()};
+ document.getElementById("fgo").onclick=()=>{FC={f,deck:shuf(pool.slice()),i:0,first:0,seen:new Set()};fcard();window.scrollTo(0,0)}}
+function fcard(){const c=FC.deck[FC.i],t=T[c[1]],n=FC.deck.length;
+ view.innerHTML=`<header class="cband plate ph pad">${WAVES}<button class="back" id="fb">${ic("back")}Flashcards</button><p class="small" style="margin-top:12px;font-weight:800">Card ${FC.i+1} of ${n} · Week ${t.w}, ${esc(t.t)}${c[5]?" · Extension":""}</p><h1 class="fq">${esc(c[2])}</h1></header><div class="pad" style="${scv("e")};padding-top:18px">
+ <div class="card fans" id="fa" hidden><span class="tag">Answer</span><p class="bigt" style="margin-top:6px">${esc(c[3])}</p><span class="tag" style="display:block;margin-top:16px">In Australia</span><p style="margin-top:6px">${esc(c[4])}</p></div>
+ <button class="btn full" id="fs" style="margin-top:14px">Show the answer</button>
+ <div class="fbtn" id="fr" hidden><button class="btn ghost" id="fn">Not yet</button><button class="btn" id="fy">Got it</button></div></div>`;
+ const next=ok=>{if(ok&&!FC.seen.has(c[0]))FC.first++;if(!ok)FC.deck.push(c);FC.seen.add(c[0]);FC.i++;FC.i<FC.deck.length?fcard():fend();window.scrollTo(0,0)};
+ document.getElementById("fs").onclick=()=>{document.getElementById("fa").hidden=false;document.getElementById("fr").hidden=false;document.getElementById("fs").hidden=true};
+ document.getElementById("fy").onclick=()=>next(true);document.getElementById("fn").onclick=()=>next(false);document.getElementById("fb").onclick=flash}
+function fend(){const n=FC.seen.size;view.innerHTML=`<header class="cband plate ph pad">${WAVES}<a class="back" href="#econ">${ic("back")}Economics</a><h1 style="margin-top:4px">Done. ${FC.first} of ${n} first time.</h1><p>${FC.first==n?"Every card, first try. Try the practice questions next.":"The ones you missed came round again until you had them."}</p></header><div class="pad" style="padding-top:8px"><button class="btn full" id="fa2">Go again</button><a class="btn ghost full" href="#crash" style="margin-top:12px">${ic("bolt")} TL;DR mode</a></div>`;document.getElementById("fa2").onclick=flash}
 
 /* ---------- TL;DR MODE ---------- */
 let CR=null;
@@ -341,7 +362,7 @@ function route(){cleanup();document.body.classList.remove("dk","warm");const h=l
  else if((m=h.match(/^t-([a-z0-9]+?)(?:-(notes|graph|tut|practice|try|history|recall))?$/))&&T[m[1]])topic(m[1],m[2]||"notes");
  else if(h=="news")news();else if((m=h.match(/^n-([a-z]+)$/)))newsItem(m[1]);
  else if(/^(play|sam)(-[a-z0-9-]+)?$/.test(h)){location.replace("https://woeman.github.io/mise/#"+h);return}
- else if(h=="timeline")timeline();else if(h=="join")join();else if(h=="crash")crash();else home();
+ else if(h=="timeline")timeline();else if(h=="join")join();else if(h=="crash")crash();else if(h=="cards")flash();else home();
  setTab(h);window.scrollTo(0,0)}
 renderTabs();addEventListener("hashchange",route);route();
 }
