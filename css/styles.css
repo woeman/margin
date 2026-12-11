@@ -145,6 +145,11 @@ a{color:inherit;text-decoration:none}
 .ttabs::-webkit-scrollbar{display:none}
 .ttabs button{flex:none;padding:0 14px;border-radius:6px;font:700 13px/1 var(--cap);letter-spacing:.06em;color:var(--mute);min-height:42px}
 .ttabs button.on{color:var(--btnT);background:var(--btn)}
+.ttabs button{display:inline-flex;align-items:center;gap:7px}
+.tico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
+.tico img{width:20px;height:20px;display:block}
+.tart{margin:0 0 18px;border-radius:8px;overflow:hidden;outline:1px solid var(--line);outline-offset:-4px;background:#f3ecdc}
+.tart img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
 .tbody{padding-top:20px}
 .five{list-style:none;counter-reset:f;padding:6px 20px;background:var(--surf);border-radius:10px}
 .five li{counter-increment:f;display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:13px 0;border-bottom:1px solid var(--line);font-weight:500;line-height:1.45}
