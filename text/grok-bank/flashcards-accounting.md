@@ -1,6 +1,6 @@
 # Australian Accounting Flashcards — Margin
 
-80 first-year accounting flashcards for Australian students. Same format as the macro and micro sets. Answers short, accurate and plain, with simple examples using Australian terms and dollar amounts. No real companies or brands. About 15 harder cards marked Extension.
+80 first-year accounting flashcards for Australian students. Same format as the macro and micro sets. Answers short, accurate and plain, with simple examples using Australian terms and dollar amounts. No real companies or brands. Cards marked Extension go beyond the course and are off by default in the app. Checked for Margin on 11 December 2026; see flashcards-accounting-review.md.
 
 ## Accounting Equation
 
@@ -26,10 +26,10 @@
 
 ## 5
 **Q:** How does profit affect the accounting equation?
-**A:** Profit increases equity (via retained earnings).
+**A:** Profit increases equity: the owner’s capital in a sole trader, or retained earnings in a company.
 **Example:** Earning $2,000 profit raises equity by $2,000 if no drawings occur.
 
-## 6 (Extension)
+## 6
 **Q:** What happens to the equation when the owner withdraws cash for personal use?
 **A:** Assets decrease and equity decreases (drawings).
 **Example:** Owner takes $500 cash: cash falls $500, equity falls $500.
@@ -66,7 +66,7 @@
 **A:** Credit.
 **Example:** Capital and retained earnings normally have credit balances.
 
-## 13 (Extension)
+## 13
 **Q:** Why must total debits equal total credits?
 **A:** Because every transaction is recorded with equal debit and credit amounts, preserving the accounting equation.
 **Example:** A $1,000 sale on credit: debit accounts receivable $1,000, credit sales $1,000.
@@ -113,7 +113,7 @@
 ## 21
 **Q:** What is the statement of changes in equity?
 **A:** A report explaining movements in equity during a period.
-**Example:** Opening equity + profit – drawings = closing equity.
+**Example:** Opening equity + new capital + profit − drawings = closing equity.
 
 ## 22
 **Q:** What is the statement of cash flows?
@@ -172,14 +172,14 @@
 ## 32
 **Q:** What is the diminishing-balance (reducing-balance) method?
 **A:** A fixed percentage is applied to the carrying amount each year, so expense is higher early on.
-**Example:** 30 percent of carrying amount; year 1 expense is larger than year 2.
+**Example:** 30 per cent of carrying amount; year 1 expense is larger than year 2.
 
 ## 33
 **Q:** What is residual value?
 **A:** The estimated amount the entity expects to obtain from disposal of the asset at the end of its useful life.
 **Example:** Expecting to sell the van for $6,000 after four years.
 
-## 34 (Extension)
+## 34
 **Q:** How is the carrying amount of an asset calculated?
 **A:** Cost less accumulated depreciation.
 **Example:** Van cost $30,000, accumulated depreciation $12,000: carrying amount $18,000.
@@ -225,7 +225,7 @@
 
 ## 42
 **Q:** What is GST?
-**A:** A broad-based tax of 10 percent on most goods and services in Australia.
+**A:** A broad-based tax of 10 per cent on most goods and services in Australia.
 **Example:** A $110 tax invoice includes $10 GST.
 
 ## 43
@@ -245,8 +245,8 @@
 
 ## 46 (Extension)
 **Q:** What is a tax invoice?
-**A:** A document that meets ATO requirements and is needed to claim input tax credits for purchases of $82.50 or more.
-**Example:** Must show the supplier’s ABN, the GST amount, and other required details.
+**A:** A document that meets ATO requirements. You need one to claim a GST credit on a purchase that costs more than $82.50 (including GST).
+**Example:** It shows the supplier’s ABN, the GST amount and other required details. The ATO website gives the current rules.
 
 ## 47
 **Q:** How is GST recorded on a cash sale of $110?
@@ -266,9 +266,9 @@
 **Example:** Cash banked on the last day of the month that the bank processes next day.
 
 ## 50
-**Q:** What are unpresented cheques?
-**A:** Cheques written and recorded by the business but not yet cleared by the bank.
-**Example:** A cheque posted to a supplier that has not yet been presented.
+**Q:** What are unpresented cheques (outstanding payments)?
+**A:** Cheques or other payments the business has recorded that the bank has not yet processed.
+**Example:** A cheque posted to a supplier on 30 June that the bank clears in July.
 
 ## 51
 **Q:** What is a dishonoured cheque?
@@ -277,8 +277,8 @@
 
 ## 52 (Extension)
 **Q:** How do bank charges appear in a reconciliation?
-**A:** They are on the bank statement but not yet in the business records, so they are deducted to reach the correct cash balance.
-**Example:** $15 monthly account fee needs to be recorded as an expense.
+**A:** They are on the bank statement but not yet in the business’s cash records. The business records them in its cash records, which lowers its cash balance, before it reconciles.
+**Example:** A $15 monthly account fee is recorded as Bank Charges Expense and reduces Cash.
 
 ## Key Ratios
 
@@ -295,12 +295,12 @@
 ## 55
 **Q:** What is the gross profit margin?
 **A:** Gross profit ÷ sales.
-**Example:** Gross profit $40,000 on sales $100,000: margin = 40 percent.
+**Example:** Gross profit $40,000 on sales $100,000: margin = 40 per cent.
 
 ## 56
 **Q:** What is the net profit margin?
 **A:** Net profit ÷ sales.
-**Example:** Net profit $15,000 on sales $100,000: margin = 15 percent.
+**Example:** Net profit $15,000 on sales $100,000: margin = 15 per cent.
 
 ## 57
 **Q:** What is the debt-to-equity ratio?
@@ -342,7 +342,7 @@
 ## 64
 **Q:** What is the difference between cash and accrual accounting?
 **A:** Cash accounting records when cash moves; accrual accounting records when earned or incurred.
-**Example:** Most businesses above a certain size must use accrual.
+**Example:** A sole trader may track only cash in and out, but most businesses prepare their financial statements on an accrual basis.
 
 ## 65
 **Q:** What is a contra account?
@@ -360,9 +360,9 @@
 **Example:** Debited to Drawings (or directly to equity) and credited to Cash.
 
 ## 68
-**Q:** What is retained earnings?
-**A:** Cumulative profits kept in the business rather than distributed.
-**Example:** Increased by profit, decreased by losses and dividends/drawings.
+**Q:** What are retained earnings?
+**A:** Profits a company has kept in the business rather than paid out as dividends.
+**Example:** Increased by profit and decreased by losses and dividends.
 
 ## 69
 **Q:** What is a chart of accounts?
@@ -382,7 +382,7 @@
 ## 72
 **Q:** What is materiality?
 **A:** Information is material if omitting or misstating it could influence users’ decisions.
-**Example:** A $50 error in a small business may be material; the same amount in a large one may not.
+**Example:** A $5,000 error could matter a lot to a small business but very little to a large company.
 
 ## 73
 **Q:** What is the historical-cost principle?
@@ -407,7 +407,7 @@
 ## 77 (Extension)
 **Q:** How do you calculate diminishing-balance depreciation?
 **A:** Depreciation rate × carrying amount at the start of the year.
-**Example:** Rate 25 percent, carrying amount $20,000: depreciation $5,000.
+**Example:** Rate 25 per cent, carrying amount $20,000: depreciation $5,000.
 
 ## 78
 **Q:** What is a bank overdraft?
