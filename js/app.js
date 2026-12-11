@@ -67,7 +67,7 @@ function home(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Go
  <div class="top"><div class="word">${LOGO}Margin</div><button class="iconbtn" id="setb" aria-label="Settings">${ic("sliders")}</button></div>
  <div class="hello"><p>${gr}</p><h1>What are we studying?</h1></div>
  <figure class="hban"><img src="art/home/banner.webp" alt="" width="1200" height="525"></figure>
- ${xpStrip()}
+ ${xpStrip()}${weekCard()}
  <div class="notes"><a class="note face" href="#econ" aria-label="Economics, WUCB160, ${cnt("e")} topics">${bankNote("e",cnt("e"))}</a><a class="note back" href="#fin" aria-label="Finance, WUCB105, ${cnt("f")} topics">${bankNote("f",cnt("f"))}</a></div>
  <div class="cert"><div class="cseal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealb"/><text x="50" y="${d>99?58:61}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${d>99?21:29}" fill="currentColor">${d}</text></svg></div><div><b>${d===1?"Day":"Days"} to your exam</b><p>Short on time? TL;DR mode walks you through only what matters.</p></div><a class="btn full" href="#crash">${ic("bolt")} Start TL;DR mode</a><a class="btn ghost full" href="#mock" style="margin-top:10px">Sit a practice exam</a></div>
  ${focusCard()}
@@ -216,6 +216,11 @@ function mockEnd(){const{d,qs,res}=MK,ok=res.filter(Boolean).length,p=Math.round
 
 /* ---------- STUDY PROFILE AND XP ---------- */
 function xpStrip(){const g=StudyXP.get();return`<a class="xpstrip" href="#me" aria-label="Your profile: level ${g.level}, ${loc(g.xp)} XP"><span class="xplv"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealb"/><text x="50" y="${g.level>9?59:61}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${g.level>9?24:30}" fill="currentColor">${g.level}</text></svg></span><div><span>Level ${g.level} · ${g.title}</span><b>${loc(g.xp)} XP</b><i class="bar5"><i style="width:${Math.round(g.frac*100)}%"></i></i></div>${ic("go")}</a>`}
+/* the weekly target: three bars that fill as you study, reset each Monday (Sydney time) */
+function weekCard(){const w=StudyXP.week(),n=w.goals.filter(g=>g.have>=g.need).length,link={q:"#econ",fc:"#cards",tldr:"#crash"};
+ return`<section class="wkcard${w.done?" done":""}" id="wkcard"><div class="wkh"><h2>This week's target</h2><span>${w.done?"Done":w.left<=1?"Resets tonight":`${w.left} days left`}</span></div>
+ <p class="small mute">${w.done?`Nice work. That's ${w.count} ${w.count==1?"week":"weeks"} done. A new target starts on Monday.`:`Finish all three by Sunday for ${w.bonus} bonus XP. ${n} of 3 done.`}</p>
+ <div class="wkgoals">${w.goals.map(g=>`<a class="wkg${g.have>=g.need?" ok":""}" href="${link[g.id]}"><span>${g.label}</span><b>${g.have} / ${g.need}</b><i class="bar5"><i style="width:${Math.round(g.have/g.need*100)}%"></i></i></a>`).join("")}</div></section>`}
 function seal(mark,cls){const n=String(mark).length;return`<svg class="${cls||""}" viewBox="0 0 100 100" aria-hidden="true"><use href="#sealb"/><text x="50" y="${n>2?58:n>1?60:62}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${n>2?19:n>1?25:31}" fill="currentColor">${esc(String(mark))}</text></svg>`}
 function profile(){const g=StudyXP.get(),nm=S.nick||"",code=StudyXP.code(nm),acc=g.n.q?Math.round(g.n.qc/g.n.q*100):0,got=StudyXP.BADGES.filter(b=>g.badges[b[0]]).length;
  const st=[["Questions answered",loc(g.n.q)],["Answers right",g.n.q?acc+"%":"–"],["Flashcards",loc(g.n.fc)],["Practice exams",g.n.mock?`${g.n.mock} · best ${g.best}%`:"0"],["Topics mastered",g.mast.length],["Study streak",`${g.streak.cur} ${g.streak.cur==1?"day":"days"} · best ${g.streak.best}`]];
@@ -225,6 +230,7 @@ function profile(){const g=StudyXP.get(),nm=S.nick||"",code=StudyXP.code(nm),acc
  <div class="xpnext"><div class="bar5"><i style="width:${Math.round(g.frac*100)}%"></i></div><p class="small mute">${loc(g.to-g.xp)} XP to level ${g.level+1}</p></div>${codeLine}</div>
  <p class="mute small" style="margin-top:10px">For a class competition, screenshot this card. Your lecturer can check the code matches your name and XP.</p>
  <label class="srow xpnm">Your name on the card<input type="text" id="xpn" maxlength="40" autocomplete="name" value="${esc(nm)}" placeholder="First name and initial"></label>
+ ${weekCard()}
  <h2 class="mt">Your study</h2><div class="xpstats">${st.map(([l,v])=>`<div><span>${l}</span><b>${v}</b></div>`).join("")}</div>
  ${g.games?`<p class="mute small" style="margin-top:10px">${loc(g.study)} XP from studying, ${loc(g.games)} from other apps. Other apps can add at most ${Math.round(StudyXP.GAME_SHARE*100)}% of your study XP.</p>`:""}
  <h2 class="mt">Badges · ${got} of ${StudyXP.BADGES.length}</h2><div class="xpbadges">${StudyXP.BADGES.map(b=>{const on=g.badges[b[0]];return`<div class="xpb${on?" on":""}">${seal(b[1])}<b>${b[2]}</b><span>${on?"Earned":b[3]}</span></div>`}).join("")}</div>
@@ -241,7 +247,7 @@ const toastQ=[];let toastOn=false;
 function toast(t,big){toastQ.push([t,big]);if(!toastOn)toastNext()}
 function toastNext(){const it=toastQ.shift();if(!it){toastOn=false;return}toastOn=true;let el=document.getElementById("xpt");if(!el){el=document.createElement("div");el.id="xpt";el.setAttribute("role","status");document.body.append(el)}
  el.className="xpt"+(it[1]?" big":"");el.textContent=it[0];requestAnimationFrame(()=>el.classList.add("on"));setTimeout(()=>{el.classList.remove("on");setTimeout(toastNext,250)},it[1]?2400:1300)}
-addEventListener("studyxp",e=>{const d=e.detail;if(d.app!=="margin")return;if(d.gained)toast(`+${d.gained} XP${d.bonus?` · day ${d.streak} streak`:""}`);if(d.levelUp)toast(`Level ${d.level} · ${d.levelUp}`,true);d.badges.forEach(b=>toast(`Badge earned · ${b.name}`,true));const sp=view.querySelector(".xpstrip");if(sp)sp.outerHTML=xpStrip()});
+addEventListener("studyxp",e=>{const d=e.detail;if(d.app!=="margin")return;if(d.gained)toast(`+${d.gained} XP${d.bonus?` · day ${d.streak} streak`:""}`);if(d.week)toast(`Weekly target met · +${d.week} XP`,true);if(d.levelUp)toast(`Level ${d.level} · ${d.levelUp}`,true);d.badges.forEach(b=>toast(`Badge earned · ${b.name}`,true));const sp=view.querySelector(".xpstrip");if(sp)sp.outerHTML=xpStrip();const wc=view.querySelector("#wkcard");if(wc)wc.outerHTML=weekCard()});
 
 /* ---------- SETTINGS ---------- */
 function openSettings(){sheet.hidden=false;let arm=false;

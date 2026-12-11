@@ -40,3 +40,12 @@ Not wired up yet. When it is, an app on woeman.github.io loads Margin's file and
 ## Check codes for class competitions
 
 The profile shows the student's name, total XP and a six-character check code (for example `FHW-53P`). The code is a hash of the name and the total, so editing a screenshot breaks it. Anyone can check a code on the profile page under "Check a code". This stops casual edits, not someone who reads `js/xp.js`.
+
+## Weekly target
+
+Each week, Monday to Sunday in Sydney time, the student has a small target: 25 questions answered, 40 flashcards and one TL;DR deck. Meeting all three adds 75 XP once that week and counts toward the "Homework done" and "Four good weeks" badges.
+
+- `StudyXP.week()` returns `{key, next, left, goals:[{id,label,have,need}], done, bonus, count}`.
+- Progress is the change in the student's totals since their first study of the week, kept in the signed store as `o.wk`. Saves from before the target existed have no `o.wk`, so their signature doesn't change.
+- Only Margin's own studying moves the target. XP from other apps doesn't count toward it.
+- The home page and the profile show it as three bars (`weekCard()` in js/app.js), and a toast appears when it's met.

@@ -14,7 +14,19 @@ const StudyXP=(()=>{
  const today=()=>dstr(new Date());
  const yesterday=()=>{const d=new Date();d.setDate(d.getDate()-1);return dstr(d)};
  const blank=()=>({v:1,xp:0,src:{},n:{q:0,qc:0,fc:0,mock:0,tldr:0,dq:0},best:0,mast:[],badges:{},streak:{cur:0,best:0,last:""},cap:{d:"",fc:0,dq:""},tamp:false});
- const sign=o=>hash(SALT+JSON.stringify([o.xp,o.src,o.n,o.best,o.mast,o.badges,o.streak,o.cap,o.tamp])).toString(36);
+ const sign=o=>hash(SALT+JSON.stringify([o.xp,o.src,o.n,o.best,o.mast,o.badges,o.streak,o.cap,o.tamp].concat(o.wk?[o.wk]:[]))).toString(36);
+
+ /* the weekly target: a little homework each week, from Monday to Sunday in Sydney.
+    Progress is counted from a snapshot of the totals taken at the week's first study. Saves made before the target
+    existed have no o.wk, so their signature is unchanged. */
+ const WEEK=[["q","Answer questions",25],["fc","Go through flashcards",40],["tldr","Finish a TL;DR deck",1]],WEEK_XP=75;
+ function sydWeek(){let y,m,d,wd;try{const p={};for(const x of new Intl.DateTimeFormat("en-AU",{timeZone:"Australia/Sydney",year:"numeric",month:"2-digit",day:"2-digit",weekday:"short"}).formatToParts(new Date()))p[x.type]=x.value;
+   y=+p.year;m=+p.month;d=+p.day;wd=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(p.weekday.slice(0,3))}catch(e){const n=new Date();y=n.getFullYear();m=n.getMonth()+1;d=n.getDate();wd=(n.getDay()+6)%7}
+  const mon=new Date(Date.UTC(y,m-1,d-wd)),iso=x=>x.toISOString().slice(0,10),next=new Date(mon);next.setUTCDate(next.getUTCDate()+7);return{key:iso(mon),next:iso(next),left:7-wd}}
+ function roll(o){const w=sydWeek();if(!o.wk||o.wk.key!==w.key)o.wk={key:w.key,b:{q:o.n.q,fc:o.n.fc,tldr:o.n.tldr},done:0};return o.wk}
+ function weekInfo(o){const w=sydWeek(),wk=o.wk&&o.wk.key===w.key?o.wk:{b:{q:o.n.q,fc:o.n.fc,tldr:o.n.tldr},done:0};
+  const goals=WEEK.map(([id,label,need])=>({id,label,need,have:Math.min(need,Math.max(0,(o.n[id]||0)-(wk.b[id]||0)))}));
+  return{key:w.key,next:w.next,left:w.left,goals,done:!!wk.done,bonus:WEEK_XP,count:o.n.wk||0}}
  function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(!o||o.v!==1)return blank();
   o=Object.assign(blank(),o);if(o.sig!==sign(o))o.tamp=true;return o}
@@ -42,6 +54,8 @@ const StudyXP=(()=>{
   ["s3","3","Three in a row","Study 3 days in a row",o=>o.streak.best>=3],
   ["s7","7","A full week","Study 7 days in a row",o=>o.streak.best>=7],
   ["s30","30","A month strong","Study 30 days in a row",o=>o.streak.best>=30],
+  ["w1","W","Homework done","Meet a weekly target",o=>(o.n.wk||0)>=1],
+  ["w4","W4","Four good weeks","Meet 4 weekly targets",o=>(o.n.wk||0)>=4],
   ["l5","L5","Scholar","Reach level 5",o=>levelOf(o.xp)>=5],
   ["l10","L10","Economist","Reach level 10",o=>levelOf(o.xp)>=10]];
 
@@ -51,19 +65,21 @@ const StudyXP=(()=>{
 
  /* every gain goes through here: adds XP, keeps the streak (studying only), awards badges, tells the page */
  function gain(app,amt,why,mut){const o=load(),lv0=levelOf(o.xp);
+  if(app==="margin")roll(o);
   if(mut)mut(o);
   amt=Math.max(0,Math.round(amt||0));
   if(app!=="margin"){const room=Math.floor(GAME_SHARE*(o.src.margin||0))-(o.xp-(o.src.margin||0));amt=Math.max(0,Math.min(amt,GAME_CALL,room))}
   let bonus=0;
   if(app==="margin"&&amt>0){const t=today(),s=o.streak;if(s.last!==t){s.cur=s.last===yesterday()?s.cur+1:1;s.last=t;s.best=Math.max(s.best,s.cur);bonus=10*Math.min(s.cur,7)}}
-  const add=amt+bonus;o.xp+=add;o.src[app]=(o.src[app]||0)+add;
+  let week=0;if(app==="margin"&&!o.wk.done&&weekInfo(o).goals.every(g=>g.have>=g.need)){o.wk.done=1;o.n.wk=(o.n.wk||0)+1;week=WEEK_XP}
+  const add=amt+bonus+week;o.xp+=add;o.src[app]=(o.src[app]||0)+add;
   const fresh=[];BADGES.forEach(b=>{if(!o.badges[b[0]]&&b[4](o)){o.badges[b[0]]=today();fresh.push({id:b[0],name:b[2]})}});
-  put(o);const lv=levelOf(o.xp),out={app,gained:add,bonus,streak:o.streak.cur,why,level:lv,levelUp:lv>lv0?titleOf(lv):"",badges:fresh};
+  put(o);const lv=levelOf(o.xp),out={app,gained:add,bonus,week,streak:o.streak.cur,why,level:lv,levelUp:lv>lv0?titleOf(lv):"",badges:fresh};
   if(add||fresh.length)try{dispatchEvent(new CustomEvent("studyxp",{detail:out}))}catch(e){}
   return out}
 
  /* Margin's own rules for earning XP */
- const RULES=[["Practice question right","10 XP"],["Practice question wrong","2 XP for trying"],["Daily question right","15 XP, once a day"],["Flashcard","2 XP, 3 if you knew it first time (up to 120 XP a day)"],["Finish a TL;DR deck","30 XP"],["Finish a practice exam","40 XP plus half your score, 25 more for a new best"],["Master a topic","100 XP (10 or more answers, 80% right)"],["First study of the day","10 XP for each day of your streak, up to 70"]];
+ const RULES=[["Practice question right","10 XP"],["Practice question wrong","2 XP for trying"],["Daily question right","15 XP, once a day"],["Flashcard","2 XP, 3 if you knew it first time (up to 120 XP a day)"],["Finish a TL;DR deck","30 XP"],["Finish a practice exam","40 XP plus half your score, 25 more for a new best"],["Master a topic","100 XP (10 or more answers, 80% right)"],["First study of the day","10 XP for each day of your streak, up to 70"],["Meet the weekly target","75 XP: 25 questions, 40 flashcards and a TL;DR deck, Monday to Sunday"]];
  const margin={
   answer:(ok,topic)=>gain("margin",ok?10:2,ok?"Right answer":"For trying",o=>{o.n.q++;if(ok)o.n.qc++}),
   daily:ok=>{const o=load();if(o.cap.dq===today())return null;return gain("margin",ok?15:2,"Daily question",x=>{x.cap.dq=today();x.n.q++;if(ok){x.n.qc++;x.n.dq++}})},
@@ -83,4 +99,4 @@ const StudyXP=(()=>{
  const verify=(name,xp,c)=>!!norm(name)&&codeFor(name,+String(xp).replace(/[^\d]/g,""))===String(c||"").toUpperCase().replace(/[^0-9A-Z]/g,"").replace(/^(...)(...)$/,"$1-$2");
  const reset=()=>{try{localStorage.removeItem(KEY)}catch(e){}};
 
- return{get:()=>info(load()),margin,add,code,verify,reset,levelOf,start,titleOf,BADGES,RULES,GAME_SHARE}})();
+ return{get:()=>info(load()),week:()=>weekInfo(load()),margin,add,code,verify,reset,levelOf,start,titleOf,BADGES,RULES,GAME_SHARE}})();
