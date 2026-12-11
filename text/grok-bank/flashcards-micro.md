@@ -1,6 +1,6 @@
 # Australian Microeconomics Flashcards — Margin
 
-80 first-year microeconomics flashcards. Each has a question, a short plain answer, and a simple everyday example. Cards marked Extension go a little deeper. No real brands or dated statistics.
+80 first-year microeconomics flashcards. Each has a question, a short plain answer, and a simple everyday example. Cards marked Extension go beyond the course and are off by default in the app. No real brands or dated statistics. Checked for Margin on 11 December 2026; see flashcards-micro-review.md.
 
 ## Scarcity and opportunity cost
 
@@ -96,13 +96,13 @@ Topic: supply
 **A:** Changes in input costs, technology, expectations, or number of sellers.
 **Example:** A rise in the price of flour shifts the supply of bread leftward.
 
-## 16 · Extension
+## 16
 Topic: demand-supply
 **Q:** What is consumer surplus?
 **A:** The difference between what buyers are willing to pay and what they actually pay.
 **Example:** You would have paid $8 for a coffee but it costs $5; your surplus is $3.
 
-## 17 · Extension
+## 17
 Topic: demand-supply
 **Q:** What is producer surplus?
 **A:** The difference between the price sellers receive and the lowest price they would have accepted.
@@ -132,13 +132,13 @@ Topic: elasticity
 Topic: elasticity
 **Q:** What is income elasticity of demand?
 **A:** How quantity demanded changes when income changes.
-**Example:** Demand for restaurant meals rises more than proportionally when incomes rise; it is a luxury.
+**Example:** If restaurant meals rise by a bigger percentage than income, their income elasticity is above 1 and they are a luxury.
 
 ## 22
 Topic: elasticity
 **Q:** What is cross-price elasticity?
 **A:** How the quantity demanded of one good changes when the price of another good changes.
-**Example:** When the price of tea rises, demand for coffee increases; they are substitutes.
+**Example:** When the price of tea rises, people buy more coffee; the cross-price elasticity is positive because they are substitutes.
 
 ## 23 · Extension
 Topic: elasticity
@@ -170,7 +170,7 @@ Topic: consumer
 Topic: consumer
 **Q:** What is a budget constraint?
 **A:** The limit on what a consumer can buy given their income and prices.
-**Example:** With $20 you can buy two coffees and a sandwich, or one coffee and more snacks, but not both combinations.
+**Example:** With $20 for snacks, coffee at $5 and a sandwich at $10, you can buy two coffees and a sandwich, or four coffees, but not two sandwiches and a coffee.
 
 ## 28
 Topic: consumer
@@ -218,7 +218,7 @@ Topic: costs
 
 ## 35 · Extension
 Topic: costs
-**Q:** What is economies of scale?
+**Q:** What are economies of scale?
 **A:** When long-run average cost falls as output rises.
 **Example:** A larger bakery can buy flour in bulk and use ovens more fully, lowering cost per loaf.
 
@@ -226,7 +226,7 @@ Topic: costs
 Topic: costs
 **Q:** What is the shutdown rule?
 **A:** In the short run a firm should keep producing if price covers average variable cost, even if it makes a loss.
-**Example:** A café stays open on a quiet day if the revenue covers the coffee beans and milk, even if it does not cover rent.
+**Example:** A café stays open on a quiet day if takings cover that day’s wages, coffee beans and milk, even if they do not cover the rent.
 
 ## Perfect competition
 
@@ -258,7 +258,7 @@ Topic: competition
 Topic: competition
 **Q:** What is allocative efficiency?
 **A:** Resources are used so that the value to consumers of the last unit equals the cost of producing it.
-**Example:** In a competitive tomato market, the price equals marginal cost, so no one wants more or fewer tomatoes at that price.
+**Example:** In a competitive tomato market, price equals marginal cost, so the value buyers place on the last kilo equals the cost of growing it.
 
 ## Monopoly
 
@@ -316,19 +316,19 @@ Topic: game-theory
 Topic: game-theory
 **Q:** What is a Nash equilibrium?
 **A:** A situation where no player can gain by changing strategy alone.
-**Example:** Both phone networks keep prices high if neither gains by cutting while the other holds.
+**Example:** In the price-war game, both firms cutting prices is a Nash equilibrium: neither can gain by raising its price on its own.
 
-## 51 · Extension
+## 51
 Topic: game-theory
 **Q:** What is the prisoners’ dilemma?
 **A:** A game where each player has a dominant strategy that leads to a worse outcome for both than if they had cooperated.
 **Example:** Two firms both advertise heavily even though both would earn more if neither advertised.
 
-## 52 · Extension
+## 52
 Topic: oligopoly
 **Q:** What is a cartel?
 **A:** An agreement among firms to act like a monopolist by restricting output and raising price.
-**Example:** A group of local bakeries agrees to charge the same high price for bread; the agreement often breaks down.
+**Example:** A group of local bakeries agrees to charge the same high price for bread. Each is tempted to cheat, and cartels are illegal in Australia.
 
 ## Market failure and externalities
 
@@ -392,7 +392,7 @@ Topic: intervention
 Topic: intervention
 **Q:** What is a tax?
 **A:** A compulsory payment to the government.
-**Example:** A tax on sugary drinks raises their price and reduces the quantity sold.
+**Example:** A tax on sugary drinks would raise their price and reduce the quantity sold.
 
 ## 63
 Topic: intervention
@@ -416,7 +416,7 @@ Topic: intervention
 Topic: intervention
 **Q:** What is a quota?
 **A:** A limit on the quantity that may be produced or imported.
-**Example:** A limit on the number of fishing licences reduces the catch and raises the price of fish.
+**Example:** A limit on the total catch of a type of fish reduces supply and raises its price.
 
 ## 67 · Extension
 Topic: intervention
@@ -466,7 +466,7 @@ Topic: costs
 Topic: costs
 **Q:** What is the long run?
 **A:** A period in which all inputs can be varied.
-**Example:** Given enough time, the café can move to a larger premises.
+**Example:** Given enough time, the café can move to larger premises.
 
 ## 75
 Topic: competition
