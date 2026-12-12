@@ -119,7 +119,7 @@ function quickStart(){sheet.hidden=false;const st={w:S.week,k:S.next&&S.next.k||
  const finalTest=()=>st.k=="efin"||st.k=="fall";
  const finish=()=>{S.week=st.w;S.next={k:st.k,d:st.d};if(finalTest()&&st.d)S.exam=st.d;else if(st.x)S.exam=st.x;S.setup=1;save();done()};
  const go=()=>{step++;if(step==3&&finalTest())return finish();if(step>3)return finish();draw()};
- function done(){const g=goal(),n=daysTo(g.date),dk=g.deck,first=weekItems("e",st.w).concat(weekItems("f",st.w)).find(x=>x[0]!="!"&&T[x]);
+ function done(){const g=goal(),n=daysTo(g.date),dk=g.deck,ws=(dk||nextDeck()||{}).s=="f"?["f","e"]:["e","f"],first=weekItems(ws[0],st.w).concat(weekItems(ws[1],st.w)).find(x=>x[0]!="!"&&T[x]);
   const tl=`<a class="btn hi full big" href="${tldrHref(dk)}">${ic("bolt")} ${dk?"TL;DR: "+esc(dk.n):"TL;DR mode"}</a>`,wk=first?`<a class="btn ghost full" href="#t-${first}">Week ${st.w}: ${T[first].t}</a>`:"";
   const soon=n<=14;
   wrap(`<p class="hq">${n===1?"1 day":n+" days"} to ${esc(g.name)}.</p><h2>${soon?"Revise what matters":"Keep up with this week"}</h2><div class="qslist">${soon?tl+wk:wk+tl}</div><button class="link" id="qsh">Back to home</button>`);
@@ -218,15 +218,15 @@ const FDK={macro:{n:"Macro flashcards",all:"All macro",s:"e",src:()=>FLASH},micr
 /* decks without a subject (accounting, ethics) name their own topics and go back to home */
 const fback=K=>K.s?`<a class="back" href="#${K.s=="f"?"fin":"econ"}">${ic("back")}${SUBJ[K.s].name}</a>`:`<a class="back" href="#home">${ic("back")}Home</a>`;
 const ftop=(K,id)=>K.tn?esc(K.tn()[id]):`<i>W${T[id].w}</i>${esc(T[id].t)}`;
-function flash(k){k=k||FC&&FC.k||"macro";const K=FDK[k],L=K.src();const f=FC&&FC.k==k&&FC.f||{tp:"all",ext:false};const tps=[...new Set(L.map(c=>c[1]))];if(!K.tn)tps.sort((a,b)=>T[a].w-T[b].w||a.localeCompare(b));
- const pool=L.filter(c=>(f.tp=="all"||c[1]==f.tp)&&(f.ext||!c[5]));
+function flash(k){k=k||FC&&FC.k||"macro";const K=FDK[k],L=K.src();const f=FC&&FC.k==k&&FC.f||{tp:"all",ext:false};const LA=L.filter(c=>f.ext||!c[5]),tps=[...new Set(LA.map(c=>c[1]))];if(!K.tn)tps.sort((a,b)=>T[a].w-T[b].w||a.localeCompare(b));
+ if(f.tp!="all"&&!tps.includes(f.tp))f.tp="all";const pool=LA.filter(c=>f.tp=="all"||c[1]==f.tp);
  view.innerHTML=`<header class="cband plate ph pad">${WAVES}${fback(K)}<h1 style="margin-top:4px">${K.n}</h1><p>Read the question, say your answer out loud, then flip the card. Cards you miss come back at the end.</p></header><div class="pad" style="${scv(K.s||K.c)};padding-top:8px">
  <h2>Topic</h2><div class="chips"><button class="tchip fchip${f.tp=="all"?" on":""}" data-tp="all">${K.all}</button>${tps.map(id=>`<button class="tchip fchip${f.tp==id?" on":""}" data-tp="${id}">${ftop(K,id)}</button>`).join("")}</div>
  ${L.some(c=>c[5])?`<label class="fext"><input type="checkbox" id="fx"${f.ext?" checked":""}> Include extension cards (${K.s?"beyond the course":"harder"})</label>`:""}
- <button class="btn full" id="fgo" style="margin-top:18px">Start ${pool.length} cards</button></div>`;
+ <button class="btn full" id="fgo" style="margin-top:18px"${pool.length?"":" disabled"}>Start ${pool.length} cards</button></div>`;
  view.querySelectorAll(".fchip").forEach(b=>b.onclick=()=>{FC={k,f:{...f,tp:b.dataset.tp}};flash(k)});
  const fx=document.getElementById("fx");if(fx)fx.onchange=e=>{FC={k,f:{...f,ext:e.target.checked}};flash(k)};
- document.getElementById("fgo").onclick=()=>{FC={k,f,deck:shuf(pool.slice()),i:0,first:0,seen:new Set()};fcard();window.scrollTo(0,0)}}
+ document.getElementById("fgo").onclick=()=>{if(!pool.length)return;FC={k,f,deck:shuf(pool.slice()),i:0,first:0,seen:new Set()};fcard();window.scrollTo(0,0)}}
 function fcard(){const c=FC.deck[FC.i],K=FDK[FC.k],n=FC.deck.length,ks=K.s||K.c;
  view.innerHTML=`<header class="cband plate ph pad">${WAVES}<button class="back" id="fb">${ic("back")}Flashcards</button><p class="small" style="margin-top:12px;font-weight:800">Card ${FC.i+1} of ${n} · ${K.tn?esc(K.tn()[c[1]]):`Week ${T[c[1]].w}, ${esc(T[c[1]].t)}`}${c[5]?" · Extension":""}</p>${c[6]?`<p class="fcase">${esc(c[6])}</p>`:""}<h1 class="fq${c[6]?" fqs":""}">${esc(c[2])}</h1></header><div class="pad" style="${scv(ks)};padding-top:18px">
  <div class="card fans" id="fa" hidden><span class="tag">Answer</span><p class="bigt${K.pre?" fpre":""}" style="margin-top:6px">${esc(c[3])}</p>${c[4]?`<span class="tag" style="display:block;margin-top:16px">${K.exl||"In Australia"}</span><p style="margin-top:6px">${esc(c[4])}</p>`:""}</div>
@@ -240,16 +240,16 @@ function fend(){const n=FC.seen.size,K=FDK[FC.k];view.innerHTML=`<header class="
 /* ---------- TL;DR MODE ---------- */
 let CR=null;
 function crash(id){CR=null;view.innerHTML=`<header class="cband plate ph pad">${WAVES}<a class="back" href="#home">${ic("back")}Home</a><h1 style="margin-top:4px">TL;DR mode</h1><p>Breathe. Pick your exam and we'll go through only what matters: one card per topic, with a quick check on each.</p></header><div class="pad" style="padding-top:8px">${DECKS.map(d=>`<button class="deck" data-d="${d.id}" style="--c:var(--${d.s=="e"?"econ":"fin"})"><span class="dot"></span><div style="flex:1"><b>${d.n}</b><span>${d.d} · ${d.tp.length} cards · about ${d.tp.length*3} min</span></div>${ic("go")}</button>`).join("")}<p class="mute small" style="margin-top:16px">Cards come from each topic's five things to know, so they grow with the library.</p></div>`;
- const start=dk=>{CR={d:dk,i:0,ok:0,miss:[]};card();window.scrollTo(0,0)};
+ const start=dk=>{CR={d:dk,i:0,ok:0,att:0,miss:[]};card();window.scrollTo(0,0)};
  view.querySelectorAll(".deck").forEach(b=>b.onclick=()=>start(DECKS.find(x=>x.id==b.dataset.d)));
  /* #crash-<deck> (from home or the quick start) opens that deck straight away */
  const dk=id&&DECKS.find(x=>x.id==id);if(dk)start(dk)}
 function card(){const d=CR.d,id=d.tp[CR.i],t=T[id],m=t.mcq[0];
  view.innerHTML=`<header class="cband plate ph pad">${WAVES}<button class="back" id="cx">${ic("back")}Exams</button><div class="prog">${d.tp.map((_,k)=>`<i class="${k<=CR.i?"on":""}"></i>`).join("")}</div><p class="small" style="margin-top:12px;font-weight:800">Card ${CR.i+1} of ${d.tp.length} · ${SUBJ[t.s].name}, week ${t.w}</p><h1 style="margin-top:2px">${t.t}</h1><p class="bigt">${t.tl}</p></header><div class="pad" style="${scv(t.s)};padding-top:18px"><h2>Know these</h2><ol class="five" style="margin-top:10px">${t.must.map(x=>`<li>${x}</li>`).join("")}</ol>${t.f?`<div class="fbox">${t.f.map(x=>`<div>${x}</div>`).join("")}</div>`:""}<h2 class="mt">Quick check</h2><div class="card" id="cq" style="margin-top:10px"></div><button class="btn full" id="cn" style="margin-top:14px" hidden>${CR.i<d.tp.length-1?"Next card":"Finish"}</button><button class="btn ghost full" id="cs" style="margin-top:10px">Skip the check</button></div>`;
  const next=()=>{CR.i++;CR.i<d.tp.length?card():crashEnd();window.scrollTo(0,0)};
- quiz(document.getElementById("cq"),bankQ(m),ok=>{xpAns(ok);if(ok)CR.ok++;else CR.miss.push(id);document.getElementById("cn").hidden=false;document.getElementById("cs").hidden=true});
+ quiz(document.getElementById("cq"),bankQ(m),ok=>{xpAns(ok);CR.att++;if(ok)CR.ok++;else CR.miss.push(id);document.getElementById("cn").hidden=false;document.getElementById("cs").hidden=true});
  document.getElementById("cn").onclick=next;document.getElementById("cs").onclick=()=>{CR.miss.push(id);next()};document.getElementById("cx").onclick=crash}
-function crashEnd(){const d=CR.d;StudyXP.margin.tldr();view.innerHTML=`<header class="cband plate ph pad">${WAVES}<a class="back" href="#home">${ic("back")}Home</a><h1 style="margin-top:4px">Done. ${CR.ok} of ${d.tp.length} checks right.</h1><p>${CR.miss.length?"Go back over these before the exam:":"You're in good shape. Do a few practice questions to stay sharp."}</p></header><div class="pad" style="padding-top:8px">${(CR.miss.length?CR.miss:d.tp).map(id=>`<a class="deck" href="#t-${id}-practice" style="--c:var(--${T[id].s=="e"?"econ":"fin"})"><span class="dot"></span><div style="flex:1"><b>${T[id].t}</b><span>Week ${T[id].w} · practise now</span></div>${ic("go")}</a>`).join("")}<button class="btn full" id="again" style="margin-top:18px">Run through again</button></div>`;document.getElementById("again").onclick=()=>{CR={d,i:0,ok:0,miss:[]};card()}}
+function crashEnd(){const d=CR.d,n=d.tp.length,cnt=CR.att*2>=n;if(cnt)StudyXP.margin.tldr();view.innerHTML=`<header class="cband plate ph pad">${WAVES}<a class="back" href="#home">${ic("back")}Home</a><h1 style="margin-top:4px">Done. ${CR.ok} of ${n} checks right.</h1><p>${CR.att<n?`You answered ${CR.att} of ${n} checks. `:""}${cnt?"":"Answer at least half the checks for the deck to count towards your weekly target. "}${CR.miss.length?"Go back over these before the exam:":"You're in good shape. Do a few practice questions to stay sharp."}</p></header><div class="pad" style="padding-top:8px">${(CR.miss.length?CR.miss:d.tp).map(id=>`<a class="deck" href="#t-${id}-practice" style="--c:var(--${T[id].s=="e"?"econ":"fin"})"><span class="dot"></span><div style="flex:1"><b>${T[id].t}</b><span>Week ${T[id].w} · practise now</span></div>${ic("go")}</a>`).join("")}<button class="btn full" id="again" style="margin-top:18px">Run through again</button></div>`;document.getElementById("again").onclick=()=>{CR={d,i:0,ok:0,att:0,miss:[]};card()}}
 /* ---------- PRACTICE EXAM ---------- */
 let MK=null;
 const MKN=[10,20];
@@ -257,7 +257,7 @@ function mockHome(){MK=null;const best=S.mock||{};
  view.innerHTML=`<header class="cband plate ph pad">${WAVES}<a class="back" href="#home">${ic("back")}Home</a><h1 style="margin-top:4px">Practice exam</h1><p>A mixed set of questions from every topic in the exam, one at a time. At the end you see your score and which topics to go over first.</p></header><div class="pad" style="padding-top:8px"><h2>How many questions?</h2><div class="filters" id="mkn">${MKN.map(n=>`<button class="chip${n==(S.mockN||20)?" on":""}" data-n="${n}">${n} questions</button>`).join("")}</div>${DECKS.map(d=>{const b=best[d.id];return`<button class="deck" data-d="${d.id}" style="--c:var(--${d.s=="e"?"econ":"fin"})"><span class="dot"></span><div style="flex:1"><b>${d.n}</b><span>${d.d} · ${d.tp.length} topics${b?` · best so far ${b.p}%`:""}</span></div>${ic("go")}</button>`}).join("")}<p class="mute small" style="margin-top:16px">Questions are drawn fresh each time, so you can sit it again. Your answers also count towards each topic's practice score.</p></div>`;
  view.querySelectorAll("#mkn .chip").forEach(c=>c.onclick=()=>{S.mockN=+c.dataset.n;save();view.querySelectorAll("#mkn .chip").forEach(x=>x.classList.toggle("on",x===c))});
  view.querySelectorAll(".deck[data-d]").forEach(b=>b.onclick=()=>mockStart(DECKS.find(d=>d.id===b.dataset.d)))}
-function mockStart(d){const n=S.mockN||20,ids=[];for(let i=0;i<n;i++)ids.push(d.tp[i%d.tp.length]);shuf(ids);
+function mockStart(d){const n=S.mockN||20,tp=d.tp,ids=[];for(let r=0;ids.length<n;r++){const o=shuf(tp.slice());for(const x of o){if(ids.length<n)ids.push(x)}}shuf(ids);
  const seen=new Set(),qs=ids.map(id=>{let Q,k=0;do{Q=nextQ(id);k++}while(seen.has(Q.q)&&k<8);seen.add(Q.q);return{id,Q}});
  MK={d,qs,i:0,res:[]};mockQ()}
 function mockQ(){const{d,qs,i}=MK,{id,Q}=qs[i],t=T[id];
@@ -346,7 +346,7 @@ function sFig(o){const fx=o.m=="fx",W=360,H=270,ml=48,mr=62,mt=28,mb=34,X=q=>ml+
  const ch=(a,b)=>b>a+.02?"rises":b<a-.02?"falls":"stays about the same",sh=[d&&`${n[0]=="D"?"Demand for AUD":"AD"} shifts ${d>0?"right":"left"}.`,s&&`${n[1]=="S"?"Supply of AUD":"SRAS"} shifts ${s>0?"right":"left"}.`,lr&&`LRAS shifts ${lr>0?"right":"left"}.`].filter(Boolean).join(" ");let cap="";
  if(!o.only){if(fx)cap=mv?`${sh} The AUD ${e2.P>e1.P+.02?"appreciates":e2.P<e1.P-.02?"depreciates":"barely moves"}, from ${nf(40+e1.P*5,0)} to ${nf(40+e2.P*5,0)} US cents.`:`The exchange rate settles where the two curves cross: ${nf(40+e1.P*5,0)} US cents per A$1.`;
   else if(mv){const gap=e1.Q<4.95?"a recessionary gap (Y₁ is left of LRAS)":e1.Q>5.05?"an inflationary gap (Y₁ is right of LRAS)":"";
-   cap=`${gap?`The economy starts with ${gap}. `:""}${sh} Real GDP ${ch(e1.Q,e2.Q)} (Y₁ to Y₂) and the price level ${ch(e1.P,e2.P)} (P₁ to P₂). So unemployment ${e2.Q>e1.Q+.02?"falls":e2.Q<e1.Q-.02?"rises":"barely changes"} and inflation ${e2.P>e1.P+.02?"rises":e2.P<e1.P-.02?"eases":"barely changes"}.${gap&&Math.abs(e2.Q-5)<.1?" The gap closes.":""}`}}
+   cap=`${gap?`The economy starts with ${gap}. `:""}${sh} Real GDP ${ch(e1.Q,e2.Q)} (Y₁ to Y₂) and the price level ${ch(e1.P,e2.P)} (P₁ to P₂).${lr?` Because potential output moves too, most of the change in real GDP is a change in what the economy can produce, not in unemployment. Inflation ${e2.P>e1.P+.02?"rises":e2.P<e1.P-.02?"eases":"barely changes"}.`:` So unemployment ${e2.Q>e1.Q+.02?"falls":e2.Q<e1.Q-.02?"rises":"barely changes"} and inflation ${e2.P>e1.P+.02?"rises":e2.P<e1.P-.02?"eases":"barely changes"}.`}${gap&&Math.abs(e2.Q-5)<.1?" The gap closes.":""}`}}
  cap=[o.c,cap].filter(Boolean).join(" ");
  return`<figure class="sfig"><div class="fig"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${fx?"Market for Australian dollars":"AD/AS diagram"}">${sv}</svg></div>${cap?`<figcaption>${cap}</figcaption>`:""}</figure>`}
 const sFigs=f=>f?(Array.isArray(f)?f:[f]).map(sFig).join(""):"";
