@@ -453,14 +453,14 @@ details[open] summary{color:var(--mute);border-color:var(--line)}
 .bizcard p{font-size:15px;line-height:1.35;color:#eef4dc;margin-top:3px}
 .bizcard>.i{margin-left:auto}
 .bzh1{margin-top:4px;font-size:clamp(34px,10vw,46px)!important}
-.bzhero .btn{margin-top:14px}
+.bzhero .btn{margin-top:14px}.bzhero .btn.big{font-size:16px;line-height:1.25;padding:10px 16px}
 .bzfine{margin-top:10px}
 .bzday{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
 .bzday b{font:400 28px/1.1 var(--serif)}.bzday span{font:700 13px/1.2 var(--cap);letter-spacing:.06em;color:var(--mute)}
 .bzlawn{position:relative;height:30px;margin:12px 4px 0;border-radius:6px;overflow:visible;background:repeating-linear-gradient(90deg,#7d9a5c 0 14px,#87a466 14px 28px);box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .bzlawn i{position:absolute;left:0;top:0;bottom:0;border-radius:6px;background:repeating-linear-gradient(90deg,#4f7a3c 0 14px,#5d8a47 14px 28px);transition:width 1s linear}
 .bzlawn.off{filter:grayscale(.6);opacity:.6}
-.bzmow{position:absolute;top:-7px;width:32px;height:24px;margin-left:-16px;color:var(--ink);transition:left 1s linear}.bzmow svg{width:32px;height:24px}
+.bzmow{position:absolute;top:-7px;width:32px;height:24px;margin-left:-16px;color:var(--ink);transition:left 1s linear}.bzmow svg{width:32px;height:24px;transform:scaleX(-1)}
 .bznow{margin-top:10px;font-size:16px;color:var(--mute)}
 .bzstats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
 .bzstats div{padding:8px 6px;border-radius:8px;background:var(--bg);border:1px solid var(--line);text-align:center}

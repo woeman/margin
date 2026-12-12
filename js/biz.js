@@ -167,7 +167,7 @@ const Biz=(()=>{
   const rows=st.cl.slice().sort((a,b)=>a.next-b.next).map(c=>{const late=c.next<st.day;return`<div class="row-l bzrow" style="--c:${late?"var(--bad)":"var(--econ)"}"><span class="dot"></span><div><span>${c.m2} m² · ${c.freq*gap==7?"weekly":c.freq*gap==14?"fortnightly":"monthly"} · ${money(c.price)}</span><b>${c.who}</b><em>${c.st}</em></div><small class="${late?"neg":""}">${fmtDay(c.next)}</small></div>`}).join("");
   const jobs=st.jobs.map(j=>`<div class="bzjob"><div><b>${j.t}</b><span>${j.who}, ${j.st} · ${money(j.price)}</span></div><div class="bzbar"><i style="width:${Math.round((1-j.left/j.h)*100)}%"></i></div></div>`).join("");
   return`<div class="pgh"><h2>Your round</h2><span class="tag">${plural(st.cl.length,"lawn")}</span></div>
-  <p class="mute small pgp">${7.5*(1+st.staff)} hours a work day${st.staff?` with ${plural(st.staff,"worker")}`:""} · ${st.busy}% busy last work day${gap>1?" · winter: lawns need half as many mows":""}</p>
+  <p class="mute small pgp">${7.5*(1+st.staff)} hours a work day${st.staff?` with ${plural(st.staff,"worker")}`:""}${st.day>1?` · ${st.busy}% busy last work day`:""}${gap>1?" · winter: lawns need half as many mows":""}</p>
   ${rows?`<div class="list">${rows}</div>`:`<p class="mute">No lawns on your round. Answer a quote to win some.</p>`}
   ${jobs?`<h3 class="bzh3">Landscaping jobs</h3><div class="bzjobs">${jobs}</div>`:""}
   ${st.log.length?`<h3 class="bzh3">Latest</h3><ul class="bzlog">${st.log.slice(0,5).map(([d,t])=>`<li><span>${dname(d)}</span>${t}</li>`).join("")}</ul>`:""}`}
