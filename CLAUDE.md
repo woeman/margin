@@ -21,6 +21,7 @@ Many students are IT diploma or mixed business/IT cohorts, often with low engage
 | `js/content.js` | **All teaching content**: `SUBJ`, `BQ`, `T` (topics), `TH` (timeline of thinkers and events), `NEWS`, `LIVE`, `DECKS`, `FLASH`, `FLASHM` and `FLASHF` (macro, micro and finance flashcards), `FLASHM2`, `FLASH2`, `FLASHF2`, `FLASHA2` and `FLASHE2` (quick-fire micro, macro, finance, accounting and ethics), `FLASHA` and `FLASHE` (accounting and business ethics flashcards), `FLASHJ` (worked journal entries) and `FLASHEC` (ethics cases). Most edits happen here. |
 | `js/questions.js` | Randomised question generators `G` and the scenario banks they draw from. |
 | `js/biz.js` | Green Lawn & Garden (`Biz`), the idle sole-trader business at `#biz`: round, quotes, gear, books and lessons, stored on the device under `margin-biz-v1`. See `docs/sole-trader.md`. |
+| `js/tour.js` | The macro tour (`Tour`) at `#tour`: a guided, step-by-step tutorial on unemployment, inflation and AD/AS told through Mise (demand) and Glowstead (supply), with its own animated AD/AS graph and check questions. Mise and Glowstead link to `#tour-mise` and `#tour-glowstead`, so the back link returns to the game. Progress is stored on the device under `margin-tour-v1`. Pictures are in `art/tour/`; see `docs/tour-art.md`. |
 | `js/xp.js` | Study XP (`StudyXP`): XP, levels, badges, streak, the weekly target and check codes, stored on the device under `study-xp-v1`. Shared with other apps on woeman.github.io; see `docs/study-xp.md`. |
 | `js/app.js` | Everything else: engraved SVG artwork, state, views, graphs, practical labs, hash router. |
 | `tests/smoke.js` | Playwright smoke test. |
@@ -45,6 +46,7 @@ The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, 
 
 - Margin is the study tool only. Mise, the restaurant sim that used to live here (Sim Hub, Blake's restaurants), is its own site and repository: [woeman/mise](https://github.com/woeman/mise), served at https://woeman.github.io/mise/.
 - Margin only links to it: the Play tab and a card on the home screen. Margin's old `#play` and `#sam…` links redirect to the same route on Mise.
+- The macro tour (`js/tour.js`) only borrows Mise's and Glowstead's story and art to teach AD/AS; it has no game code. Each game has a button that opens it.
 - Don't add sim code back into Margin. Work on the sim happens in woeman/mise. The small sole-trader businesses (`#biz`) are different: they are accounting labs that belong in Margin.
 
 ## Topic schema (`T` in `js/content.js`)
