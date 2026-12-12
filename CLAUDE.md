@@ -61,11 +61,11 @@ e3: {
   ex: [["Title", ["Given…", "Step 1…", "Step 2…"], "Watch out…"], ...], // worked examples shown in Notes (optional; week 8 has them)
   read: [["Heading", "Paragraph", {box, ex, list, p2, fig}], ...],  // plain-English notes; the optional third item adds a formula box, a short worked example, bullets ([name, definition, example]), a closing paragraph and a diagram (see sFig in app.js)
   terms: [["Term", "Definition"], ...],
-  g: "rev",          // graph widget key in WG (app.js) or null
+  g: "rev",          // graph widget key in WG (app.js) or null (week 9 uses "adx": AD, SRAS and LRAS with shock buttons and a long-run button)
   tut: [["Question", "Model answer", fig], ...], // tutorial questions; fig is an optional diagram spec (or a list of them) drawn under the model answer by sFig: AD/AS by default, {m:"fx"} for the AUD market
   mcq: [["Question", ["A","B","C","D"], correctIndex, "Explanation"], ...], // first one is the TL;DR check
   gen: ["ped", "tr"],   // generator keys in G (questions.js)
-  prac: { lab: "pricing" } or { steps: ["...", "..."] },  // Try it tab (week 8's lab "abs" is a 14-step phone mission, one decision per screen)
+  prac: { lab: "pricing" } or { steps: ["...", "..."] },  // Try it tab (weeks 8 and 9 use 14-step phone missions, one decision per screen: "abs" and "adas")
   who: ["marshall"],     // thinker ids in TH
   lens: ["Incentives ...", "Institutions ...", "Power ..."] // political economy lens
 }
