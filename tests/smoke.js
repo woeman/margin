@@ -38,7 +38,7 @@ const { chromium } = require('playwright');
   const ids = await page.evaluate(() => Object.keys(T));
   const news = await page.evaluate(() => NEWS.map(n => n.id));
   const tabs = ['notes', 'graph', 'tut', 'practice', 'try', 'history', 'recall'];
-  const routes = ['home', 'econ', 'fin', 'news', 'timeline', 'join', 'crash', 'crash-efin', 'mock', 'me', 'cards', 'cards-micro', 'cards-fin', 'cards-acct', 'cards-ethics', 'cards-micro2', 'cards-macro2', 'cards-fin2', 'cards-acct2', 'cards-ethics2', 'cards-je', 'cards-cases',
+  const routes = ['home', 'biz', 'econ', 'fin', 'news', 'timeline', 'join', 'crash', 'crash-efin', 'mock', 'me', 'cards', 'cards-micro', 'cards-fin', 'cards-acct', 'cards-ethics', 'cards-micro2', 'cards-macro2', 'cards-fin2', 'cards-acct2', 'cards-ethics2', 'cards-je', 'cards-cases',
     ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`)];
   const overflow = [];
   for (const r of routes) {
@@ -60,10 +60,21 @@ const { chromium } = require('playwright');
   await page.evaluate(() => { location.hash = 'sam-books-week'; });
   await page.waitForURL(MISE + '#sam-books-week', { timeout: 5000 }).catch(() => moved.push('#sam-books-week did not move to Mise'));
 
+  // 5. The idle business: start it, run 400 days and check the books balance every day.
+  await page.evaluate(() => { location.hash = 'home'; });
+  await page.waitForTimeout(60);
+  const biz = await page.evaluate(() => Biz._test(400));
+  await page.evaluate(() => { location.hash = 'biz'; });
+  await page.waitForTimeout(200);
+  if ((await page.evaluate(() => document.documentElement.scrollWidth)) > 390) biz.push('#biz scrolls sideways after 400 days');
+  if (!(await page.$('#bzsw .bzstats, #bzhero .bzstats'))) biz.push('no running business on #biz');
+  await page.evaluate(() => localStorage.removeItem('margin-biz-v1'));
+
   await browser.close();
   const report = [
     ['Generators', genProblems],
     ['Sim linked, not loaded', moved],
+    ['Idle business books balance', biz],
     ['Sideways overflow', overflow],
     ['Script errors', errors],
   ];

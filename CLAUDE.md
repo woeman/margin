@@ -15,11 +15,12 @@ Many students are IT diploma or mixed business/IT cohorts, often with low engage
 
 | Path | What it holds |
 |---|---|
-| `index.html` | Page shell. Loads the scripts in order: utils, content, questions, xp, app. |
+| `index.html` | Page shell. Loads the scripts in order: utils, content, questions, xp, biz, app. |
 | `css/styles.css` | All styling. Design tokens are at the top (`:root`, then the dark theme). |
 | `js/utils.js` | Small shared helpers: `esc`, `R`, `pick`, `shuf`, `nf`, `$$`, `pct`, `mk` (builds a shuffled multiple-choice question). |
 | `js/content.js` | **All teaching content**: `SUBJ`, `BQ`, `T` (topics), `TH` (timeline of thinkers and events), `NEWS`, `LIVE`, `DECKS`, `FLASH`, `FLASHM` and `FLASHF` (macro, micro and finance flashcards), `FLASHM2`, `FLASH2`, `FLASHF2`, `FLASHA2` and `FLASHE2` (quick-fire micro, macro, finance, accounting and ethics), `FLASHA` and `FLASHE` (accounting and business ethics flashcards), `FLASHJ` (worked journal entries) and `FLASHEC` (ethics cases). Most edits happen here. |
 | `js/questions.js` | Randomised question generators `G` and the scenario banks they draw from. |
+| `js/biz.js` | Green Lawn & Garden (`Biz`), the idle sole-trader business at `#biz`: round, quotes, gear, books and lessons, stored on the device under `margin-biz-v1`. See `docs/sole-trader.md`. |
 | `js/xp.js` | Study XP (`StudyXP`): XP, levels, badges, streak, the weekly target and check codes, stored on the device under `study-xp-v1`. Shared with other apps on woeman.github.io; see `docs/study-xp.md`. |
 | `js/app.js` | Everything else: engraved SVG artwork, state, views, graphs, practical labs, hash router. |
 | `tests/smoke.js` | Playwright smoke test. |
@@ -36,6 +37,7 @@ The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, 
 - **Flashcards** (`#cards` macro, `#cards-micro` micro, `#cards-fin` finance, `#cards-micro2`, `#cards-macro2` and `#cards-fin2` quick-fire micro, macro and finance, `#cards-acct2` and `#cards-ethics2` quick-fire accounting and ethics (answers only, no example line), `#cards-acct` accounting, `#cards-ethics` business ethics, `#cards-je` worked journal entries (`FLASHJ`), `#cards-cases` ethics cases (`FLASHEC`, case text in the seventh field shown above the question)): question-and-answer decks filtered by topic, with extension cards off by default. Macro, micro and finance are linked from the Economics and Finance pages; accounting and ethics are extra subjects outside WUCB160 and WUCB105, linked from "More flashcards" on home, and name their own topics (`FLASHA_T`, `FLASHE_T`).
 - **Profile** (`#me`): level, XP, check code for class competitions, study stats, badges and how XP is earned. Home shows a level strip that opens it. XP rules live in `js/xp.js` and `docs/study-xp.md`.
 - **Weekly target**: 25 questions, 40 flashcards and a TL;DR deck each week (Monday to Sunday, Sydney time) for 75 bonus XP. Shown on home under the level strip and on the profile. `StudyXP.week()` in `js/xp.js`.
+- **Green Lawn & Garden** (`#biz`, in "More to study" on home): an idle mowing and landscaping business run as a sole trader. A working day passes each minute the page is open, up to a week catches up after time away. Quotes teach pricing and demand; the Books page is a balanced income statement, cash summary and balance sheet; events unlock accounting lessons with one question each (study XP through `StudyXP.margin.answer`). Details and ideas for more businesses in `docs/sole-trader.md`.
 - **Timeline** (`#timeline`), **News** (`#news`), **Join** (`#join`, simulated QR join and live class quiz).
 - Routes are hash based: `#econ`, `#fin`, `#t-e3-graph`, `#n-petrol`, and so on.
 
@@ -43,7 +45,7 @@ The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, 
 
 - Margin is the study tool only. Mise, the restaurant sim that used to live here (Sim Hub, Blake's restaurants), is its own site and repository: [woeman/mise](https://github.com/woeman/mise), served at https://woeman.github.io/mise/.
 - Margin only links to it: the Play tab and a card on the home screen. Margin's old `#play` and `#sam…` links redirect to the same route on Mise.
-- Don't add sim code back into Margin. Work on the sim happens in woeman/mise.
+- Don't add sim code back into Margin. Work on the sim happens in woeman/mise. The small sole-trader businesses (`#biz`) are different: they are accounting labs that belong in Margin.
 
 ## Topic schema (`T` in `js/content.js`)
 
