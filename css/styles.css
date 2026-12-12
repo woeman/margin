@@ -147,6 +147,8 @@ a{color:inherit;text-decoration:none}
 .ttabs button{flex:none;padding:0 14px;border-radius:6px;font:700 13px/1 var(--cap);letter-spacing:.06em;color:var(--mute);min-height:42px}
 .ttabs button.on{color:var(--btnT);background:var(--btn)}
 .ttabs button{display:inline-flex;align-items:center;gap:7px}
+/* phones: every lesson tab in view, on two rows, instead of a strip that hides Practice off the edge */
+@media (max-width:560px){.ttabs{flex-wrap:wrap;overflow-x:visible;padding-top:8px;padding-bottom:8px}.ttabs button{padding:0 10px;min-height:38px}.ttabs .tico{display:none}}
 .tico{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--cream);box-shadow:inset 0 0 0 1px var(--line)}
 .tico img{width:20px;height:20px;display:block}
 .tart{margin:0 0 18px;border-radius:8px;overflow:hidden;outline:1px solid var(--line);outline-offset:-4px;background:#f3ecdc}
@@ -542,3 +544,27 @@ details[open] summary{color:var(--mute);border-color:var(--line)}
 .ttab th{font:700 13px/1.2 var(--cap);letter-spacing:.05em;color:var(--mute);text-align:left;padding:6px 4px;border-bottom:1px solid var(--line)}
 .ttab td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 .tgo{display:grid;gap:10px;margin-top:18px}
+/* Optional readings (News tab, #r-…) */
+.rdz{margin-top:34px;padding-top:22px;border-top:2px solid var(--line)}
+.rdz>p{margin-top:8px;font-size:17px}
+.rdc{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:start;padding:18px 0;border-bottom:1px solid var(--line)}
+.rdc img{width:96px;height:96px;object-fit:cover;border-radius:8px;outline:1px solid var(--line);outline-offset:-3px;background:#f3ecdc}
+.rdc h3{margin-top:6px;font-size:22px;line-height:1.15}.rdc p{color:var(--mute);margin-top:6px;font-size:16px;line-height:1.45}
+.rd .rddeck{font-size:19px;font-style:italic;color:var(--mute)}
+.rd .rdart{margin-top:16px}.rd .rdart img{aspect-ratio:3/2}
+.rdnote{margin-top:16px;padding:14px 16px;border-radius:10px;background:var(--surf);border:1px dashed var(--line);font-size:16px;line-height:1.5}
+.rd ul.rdli{margin:10px 0 0;padding-left:20px;display:grid;gap:6px;font-size:17px}
+.rd .rdsrc{margin-top:16px;line-height:1.5;overflow-wrap:anywhere}
+.rdl{margin-top:18px;padding:16px 16px 18px;border-radius:10px;background:var(--surf);border:1px solid var(--line);outline:1px solid var(--line);outline-offset:-5px}
+.rdlh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rd .rdl h3{margin-top:0;font-size:24px}
+.rdfit{font:700 12.5px/1 var(--cap);letter-spacing:.06em;padding:6px 8px;border-radius:5px;border:1px solid var(--line);color:var(--mute)}
+.rdfit.blazing{color:var(--sct);border-color:var(--sct)}
+.rd .rdl p{font-size:17px}.rd .rdl .rdsum{font-weight:600}
+.rdp{margin-top:4px}.rdp summary{min-height:44px}.rd .rdq{font-style:italic;color:var(--mute);font-size:16px}
+.rdd summary{min-height:40px}
+.rdtk{margin-top:14px;padding-top:10px;border-top:1px solid var(--line)}
+.rdth{display:flex;gap:12px;align-items:center;margin-top:10px}
+.rdth img{flex:none;width:72px;height:72px;border-radius:50%;object-fit:cover;outline:1px solid var(--line);outline-offset:-3px}
+.rdth b{display:block;font:400 21px/1.1 var(--serif)}.rd .rdth p{margin-top:4px;font-size:16px}
+.rdsumimg{display:block;width:140px;height:auto;margin:10px auto 0;border-radius:8px}
