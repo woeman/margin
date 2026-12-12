@@ -416,7 +416,7 @@ details[open] summary{color:var(--mute);border-color:var(--line)}
 .btn.big{min-height:64px;font-size:18px}
 .hsub{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;margin-top:6px}
 .hsub a,.hsub button{min-height:44px;display:inline-flex;align-items:center;font:700 13px/1.2 var(--cap);letter-spacing:.06em;color:var(--econT)}
-.swipe{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:26px -18px 0;padding:0 18px 4px;scroll-padding:0 18px;overscroll-behavior-x:contain}
+.swipe{display:flex;align-items:flex-start;gap:12px;overflow-x:auto;overflow-y:hidden;transition:height .25s;scroll-snap-type:x mandatory;scrollbar-width:none;margin:26px -18px 0;padding:0 18px 4px;scroll-padding:0 18px;overscroll-behavior-x:contain}
 .swipe::-webkit-scrollbar{display:none}
 .pg{flex:0 0 calc(100% - 22px);scroll-snap-align:start;scroll-snap-stop:always}
 .pg>.sec,.pg>.wkcard{margin-top:0}

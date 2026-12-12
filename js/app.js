@@ -101,7 +101,9 @@ function home(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Go
  document.getElementById("setb").onclick=openSettings;view.querySelectorAll("[data-qs]").forEach(b=>b.onclick=quickStart);
  /* swipe pages: the dots follow the scroll, and a tap on a dot jumps to its page */
  const sw=document.getElementById("swipe"),dots=[...view.querySelectorAll(".dots button")];
- const mark=()=>{const i=Math.round(sw.scrollLeft/(sw.firstElementChild.offsetWidth+12));dots.forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)})};
+ const mark=()=>{const i=Math.round(sw.scrollLeft/(sw.firstElementChild.offsetWidth+12));dots.forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)});const pg=sw.children[i];if(pg)sw.style.height=pg.offsetHeight+4+"px"};
+ /* the strip is as tall as the page on show, so short pages leave no gap; answering the daily question grows it */
+ mark();sw.addEventListener("click",()=>setTimeout(mark,0));
  sw.addEventListener("scroll",()=>{cancelAnimationFrame(sw._r);sw._r=requestAnimationFrame(mark)},{passive:true});
  dots.forEach((b,i)=>b.onclick=()=>sw.scrollTo({left:sw.children[i].offsetLeft-sw.firstElementChild.offsetLeft,behavior:"smooth"}))}
 
