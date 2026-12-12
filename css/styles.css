@@ -199,6 +199,7 @@ input[type=range]:focus-visible{outline:2px solid var(--sct);outline-offset:4px;
 .read span{font:700 12.5px/1.2 var(--cap);letter-spacing:.06em;color:var(--mute)}
 .card .read div,.card .fig{background-color:var(--bg)}
 .tgl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.shk .chip{min-height:44px}
 .segs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;background:var(--surf);border:1px solid var(--line);border-radius:8px;padding:4px;margin-top:16px}
 .segs button{min-height:40px;border-radius:5px;font:700 12.5px/1 var(--cap);letter-spacing:.02em;color:var(--mute);text-align:center}
 .segs button.on{background:var(--btn);color:var(--btnT)}
