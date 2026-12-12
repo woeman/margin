@@ -12,8 +12,9 @@ const { chromium } = require('playwright');
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   const errors = [];
   page.on('pageerror', e => errors.push('page error: ' + e.message));
-  // Web fonts may be blocked offline or in CI; any other failed request counts.
-  page.on('requestfailed', r => { if (!/fonts\.(googleapis|gstatic)\.com/.test(r.url())) errors.push('failed request: ' + r.url()); });
+  // Web fonts may be blocked offline or in CI, and the macro tour's picture slots (art/tour/new/) stay
+  // empty until ChatGPT's pictures are saved; any other failed request counts.
+  page.on('requestfailed', r => { if (!/fonts\.(googleapis|gstatic)\.com|\/art\/tour\/new\//.test(r.url())) errors.push('failed request: ' + r.url()); });
   page.on('console', m => { if (m.type() === 'error' && !/^Failed to load resource/.test(m.text())) errors.push('console: ' + m.text()); });
   await page.goto(url);
   await page.waitForTimeout(500);
@@ -39,7 +40,7 @@ const { chromium } = require('playwright');
   const news = await page.evaluate(() => NEWS.map(n => n.id));
   const reads = await page.evaluate(() => READS.map(r => r.id));
   const tabs = ['notes', 'graph', 'tut', 'practice', 'try', 'history', 'recall'];
-  const routes = ['home', 'biz', 'econ', 'fin', 'news', 'timeline', 'join', 'crash', 'crash-efin', 'mock', 'me', 'cards', 'cards-micro', 'cards-fin', 'cards-acct', 'cards-ethics', 'cards-micro2', 'cards-macro2', 'cards-fin2', 'cards-acct2', 'cards-ethics2', 'cards-je', 'cards-cases',
+  const routes = ['home', 'biz', 'tour', 'tour-mise', 'tour-glowstead', 'econ', 'fin', 'news', 'timeline', 'join', 'crash', 'crash-efin', 'mock', 'me', 'cards', 'cards-micro', 'cards-fin', 'cards-acct', 'cards-ethics', 'cards-micro2', 'cards-macro2', 'cards-fin2', 'cards-acct2', 'cards-ethics2', 'cards-je', 'cards-cases',
     ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`), ...reads.map(r => `r-${r}`)];
   const overflow = [];
   for (const r of routes) {
@@ -71,8 +72,38 @@ const { chromium } = require('playwright');
   if (!(await page.$('#bzsw .bzstats, #bzhero .bzstats'))) biz.push('no running business on #biz');
   await page.evaluate(() => localStorage.removeItem('margin-biz-v1'));
 
+  // 6. The macro tour: walk every step, try the buttons and a check question, and look for sideways scroll.
+  const tour = [];
+  await page.evaluate(() => { localStorage.removeItem('margin-tour-v1'); location.hash = 'home'; });
+  await page.waitForTimeout(60);
+  await page.evaluate(() => { location.hash = 'tour-mise'; });
+  await page.waitForTimeout(150);
+  if (!(await page.$('#tourroot a.back[href^="https://woeman.github.io/mise/"]'))) tour.push('#tour-mise has no way back to Mise');
+  const nSteps = await page.evaluate(() => Tour.STEPS.length);
+  for (let i = 0; i < nSteps; i++) {
+    await page.waitForTimeout(1000);
+    const st = await page.evaluate(() => {
+      const r = document.getElementById('tourroot'), svg = r && r.querySelector('.tfig svg');
+      return { ok: !!r, w: document.documentElement.scrollWidth, svg: svg ? svg.innerHTML.length : -1, txt: r ? r.innerText : '' };
+    });
+    if (!st.ok) { tour.push(`step ${i + 1} did not render`); break; }
+    if (st.w > 390) tour.push(`step ${i + 1} scrolls sideways (${st.w}px)`);
+    if (st.svg === 0) tour.push(`step ${i + 1} graph is empty`);
+    if (/NaN|undefined|Infinity/.test(st.txt)) tour.push(`step ${i + 1} shows a bad number`);
+    const opt = await page.$('#tq .opt');
+    if (opt) await opt.click();
+    const act = await page.$('#tourroot [data-a="act"]');
+    if (act) { await act.click(); await page.waitForTimeout(1000); if (!(await page.evaluate(() => document.getElementById('tact').textContent.length))) tour.push(`step ${i + 1} button left no message`); }
+    for (const c of await page.$$('#tourroot [data-s]')) { await c.click(); await page.waitForTimeout(80); }
+    const next = await page.$('#tourroot [data-a="next"]');
+    if (next) await next.click(); else if (i < nSteps - 1) tour.push(`step ${i + 1} has no Next button`);
+  }
+  if (!(await page.evaluate(() => /checks right/.test(document.body.innerText)))) tour.push('the last step has no summary');
+  await page.evaluate(() => localStorage.removeItem('margin-tour-v1'));
+
   await browser.close();
   const report = [
+    ['Macro tour', tour],
     ['Generators', genProblems],
     ['Sim linked, not loaded', moved],
     ['Idle business books balance', biz],
