@@ -91,6 +91,7 @@ function home(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Go
  <div class="top"><div class="word">${LOGO}Margin</div><div class="topr"><a class="iconbtn lvbtn" href="#me" aria-label="Your profile, level ${lv}">${seal(lv)}</a><button class="iconbtn" id="setb" aria-label="Settings">${ic("sliders")}</button></div></div>
  <div class="hello"><p>${gr}</p></div>
  ${hero}
+ <a class="btn sc full big" href="live/" style="margin-top:12px">Join class</a>
  <div class="swipe" id="swipe" aria-label="Swipe for more">${pages.map(([l,h],i)=>`<section class="pg" aria-label="${l}" data-i="${i}">${h}</section>`).join("")}</div>
  <div class="dots" role="tablist">${pages.map(([l],i)=>`<button role="tab" data-i="${i}" class="${i?"":"on"}" aria-label="${l}"><i></i><span>${l}</span></button>`).join("")}</div>
  <h2 class="subh">Your subjects</h2>
@@ -208,9 +209,7 @@ function timeline(){let f="all";const sub=h=>{const ss=new Set(h.tp.map(x=>T[x].
 function qrSvg(){let s=7;const rnd=()=>(s=s*16807%2147483647)/2147483647;let p="";const fin=(x,y)=>{p+=`M${x} ${y}h7v7h-7zM${x+1} ${y+1}v5h5v-5zM${x+2} ${y+2}h3v3h-3z`};fin(0,0);fin(14,0);fin(0,14);
  for(let y=0;y<21;y++)for(let x=0;x<21;x++){if((x<8&&y<8)||(x>12&&y<8)||(x<8&&y>12))continue;if(rnd()<.45)p+=`M${x} ${y}h1v1h-1z`}
  return`<svg viewBox="0 0 21 21" aria-hidden="true"><path d="${p}" fill="#fff" fill-rule="evenodd" opacity=".85"/></svg>`}
-function join(){document.body.classList.add("dk");view.innerHTML=`<div class="scan pad"><h1>Join a class</h1><p class="dim">Point your camera at the QR code on the screen at the front.</p><div class="vf">${qrSvg()}<span class="c1"></span><span class="c2"></span><span class="c3"></span><span class="c4"></span></div><button class="btn hi full" id="sim">Simulate a scan (demo)</button><p class="or">or type the class code</p><form class="jrow" id="jf"><input id="code" class="codein" inputmode="numeric" maxlength="4" placeholder="4821" aria-label="Class code" autocomplete="off"><button class="btn light" type="submit">Join</button></form><label class="nick">Your name on the leaderboard<input id="nick" maxlength="16" placeholder="Jess" value="${esc(S.nick)}"></label></div>`;
- const go=code=>{S.nick=document.getElementById("nick").value.trim();save();lobby(code||"4821")};
- document.getElementById("sim").onclick=()=>go("4821");document.getElementById("jf").onsubmit=e=>{e.preventDefault();const c=document.getElementById("code").value.replace(/\D/g,"");go(c.length===4?c:"4821")}}
+function join(){view.innerHTML=`<div class="pad pagehead"><h1>Join a class game</h1><p>Your teacher puts a QR code and a room code on the big screen. Scan it with your camera, or tap below and type the code.</p><a class="btn sc full big" href="live/" style="margin-top:18px">Join class</a><a class="btn ghost full" href="live/host.html" style="margin-top:10px">Teaching? Host a game</a></div>`}
 let L0={};
 function lobby(code){document.body.classList.remove("dk");L0={code,score:0,i:0,me:S.nick||"You",votes:[]};view.innerHTML=`<div class="pad live"><div class="lhead"><span class="pill"><i></i>Room ${esc(code)}</span><span>24 in the room</span></div><h1 style="margin-top:28px">You're in, ${esc(L0.me)}.</h1><p class="mute" style="margin-top:8px">Week 3 tutorial · Elasticity. Waiting for your lecturer to start…</p><div class="card" style="margin-top:22px"><b>How it works</b><p class="mute" style="margin-top:4px">A question appears on the big screen and here. Tap your answer before the timer runs out. Faster correct answers score more.</p></div></div>`;later(()=>liveQ(0),2200)}
 function liveQ(i){const Q=LIVE[i],t0=Date.now();let done=false;
