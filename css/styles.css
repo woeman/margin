@@ -50,6 +50,7 @@ a{color:inherit;text-decoration:none}
 @keyframes spin{to{transform:rotate(360deg)}}
 /* buttons and chips */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;min-height:54px;padding:0 22px;border-radius:6px;font:700 15px/1 var(--cap);letter-spacing:.08em;background:var(--btn);color:var(--btnT);text-align:center;box-shadow:inset 0 0 0 3px var(--btn),inset 0 0 0 4px color-mix(in srgb,var(--btnT) 35%,transparent);transition:transform .12s}
+.btn:disabled{opacity:.45;cursor:default}
 .btn.full{width:100%}
 .btn.ghost{background:var(--surf);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line),inset 0 0 0 4px var(--surf),inset 0 0 0 5px var(--line)}
 .btn.sc{background:var(--sg,var(--ge));color:var(--cream);box-shadow:inset 0 0 0 3px transparent,inset 0 0 0 4px rgba(241,233,207,.35)}

@@ -16,7 +16,7 @@ Margin keeps a student's XP, level, badges and study streak on their own device.
 | Practice question wrong | 2 |
 | Daily question right | 15, once a day |
 | Flashcard | 2, or 3 if known first time, up to 120 a day |
-| Finish a TL;DR deck | 30 |
+| Finish a TL;DR deck, answering at least half its quick checks | 30 |
 | Finish a practice exam | 40 plus half the score, 25 more for a new best |
 | Master a topic (10 or more answers, 80% right) | 100, once per topic |
 | First study of the day | 10 for each day of the streak, up to 70 |
