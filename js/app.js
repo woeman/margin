@@ -58,27 +58,79 @@ function setTab(h){const k=/^(news|n-)/.test(h)?"news":h=="timeline"?"time":h=="
 
 function focusCard(){const rows=Object.entries(S.stats).filter(([id,x])=>T[id]&&x.a>=3&&x.c/x.a<.75).map(([id,x])=>({id,r:x.c/x.a,...x})).sort((a,b)=>a.r-b.r).slice(0,3);
  if(!rows.length)return"";return`<section class="sec"><h2>Focus next</h2><p class="mute small" style="margin-top:4px">Your lowest practice scores so far.</p><div class="list" style="margin-top:12px">${rows.map(r=>`<a class="row-l" href="#t-${r.id}-practice" style="--c:var(--${T[r.id].s=="e"?"econ":"fin"})"><span class="dot"></span><div><span>${SUBJ[T[r.id].s].name} · ${r.c} of ${r.a} right (${Math.round(r.r*100)}%)</span><b>${T[r.id].t}</b></div>${ic("go")}</a>`).join("")}</div></section>`}
-function home(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening",d=Math.max(0,daysLeft()),w=S.week;
+/* ---------- HOME ----------
+   Built for a tired student: one obvious first tap (TL;DR mode, or the quick start on a first visit), very little text,
+   and everything else one swipe away. The quick start asks the week, the next test and the exam date, one tap per screen. */
+const NEXT_OTHER={id:"other",n:"Something else",d:"An assignment, quiz or test"};
+const nextDeck=()=>S.next&&DECKS.find(d=>d.id===S.next.k)||null;
+function nextDate(){if(S.next&&S.next.d){const[y,m,d]=S.next.d.split("-").map(Number);if(y){const t=new Date(y,m-1,d);if(t>=day0())return t}}return null}
+/* what the countdown counts to: the next test if one is set and still ahead, otherwise the exam */
+function goal(){const nd=nextDate(),dk=nextDeck();if(nd)return{date:nd,name:dk?dk.n:"your next test",deck:dk};return{date:examDate(),name:"your exam",deck:null}}
+const daysTo=d=>Math.max(0,Math.round((d-day0())/864e5));
+const shortDate=d=>d.toLocaleDateString("en-AU",{day:"numeric",month:"short"});
+const tldrHref=dk=>dk?"#crash-"+dk.id:"#crash";
+function home(){const hr=new Date().getHours(),gr=hr<12?"Good morning":hr<18?"Good afternoon":"Good evening",w=S.week,g=goal(),d=daysTo(g.date),lv=StudyXP.get().level;
  const allTerms=[];Object.values(T).forEach(t=>t.terms.forEach(x=>allTerms.push([t.id,...x])));const cd=allTerms[dayIdx()%allTerms.length];
  const allQ=[];Object.values(T).forEach(t=>t.mcq.forEach(m=>allQ.push([t.id,m])));const dq=allQ[(dayIdx()*7)%allQ.length];
  const rows=["e","f"].map(s=>weekItems(s,w).map(it=>it[0]=="!"?`<a class="row-l" href="#crash" style="--c:var(--hi)"><span class="dot"></span><div><span>${SUBJ[s].name}</span><b>${it.slice(1)}</b></div>${ic("go")}</a>`:`<a class="row-l" href="#t-${it}" style="--c:var(--${s=="e"?"econ":"fin"})"><span class="dot"></span><div><span>${SUBJ[s].name}</span><b>${T[it].t}</b></div>${ic("go")}</a>`).join("")).join("");
- const cnt=s=>Object.values(T).filter(t=>t.s==s).length;
+ const cnt=s=>Object.values(T).filter(t=>t.s==s).length,fc=focusCard();
+ const pages=[["Week "+w,`<div class="pgh"><h2>Week ${w}</h2><button class="link" data-qs>Change</button></div>${rows?`<div class="list">${rows}</div>`:`<p class="mute pgp">Nothing new this week. A good week to revise.</p><a class="btn ghost full" href="#crash">${ic("bolt")} TL;DR mode</a>`}`],
+  ["Question",`<div class="pgh"><h2>Daily question</h2></div><div class="card" id="dq"></div>`],
+  ["Target",weekCard()],
+  ["Word",`<div class="pgh"><h2>Word of the day</h2></div><a class="card concept" href="#t-${cd[0]}-notes" style="--c:var(--${T[cd[0]].s=="e"?"econT":"finT"})"><span class="tag">${T[cd[0]].t}</span><h3>${cd[1]}</h3><p>${cd[2]}</p></a>`]];
+ if(fc)pages.push(["Focus",fc]);
+ const hero=S.setup?`<div class="hero">
+   <div class="hcount"><div class="cseal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealb"/><text x="50" y="${d>99?58:61}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${d>99?21:29}" fill="currentColor">${d}</text></svg></div><div><b>${d===1?"1 day":d+" days"}</b><span>to ${g.name}</span></div></div>
+   <a class="btn hi full big" href="${tldrHref(g.deck)}">${ic("bolt")} TL;DR mode</a>
+   <div class="hsub"><a href="#mock">Practice exam</a><button data-qs>Week ${w} · ${shortDate(g.date)} · Change</button></div></div>`
+  :`<div class="hero">
+   <p class="hq">New here? Three taps and Margin shows you where to start.</p>
+   <button class="btn full big" data-qs>Get started</button>
+   <a class="btn hi full" href="#crash" style="margin-top:10px">${ic("bolt")} Straight to TL;DR mode</a></div>`;
  view.innerHTML=`<div class="pad">
- <div class="top"><div class="word">${LOGO}Margin</div><button class="iconbtn" id="setb" aria-label="Settings">${ic("sliders")}</button></div>
- <div class="hello"><p>${gr}</p><h1>What are we studying?</h1></div>
- <figure class="hban"><img src="art/home/banner.webp" alt="" width="1200" height="525"></figure>
- ${xpStrip()}${weekCard()}
+ <div class="top"><div class="word">${LOGO}Margin</div><div class="topr"><a class="iconbtn lvbtn" href="#me" aria-label="Your profile, level ${lv}">${seal(lv)}</a><button class="iconbtn" id="setb" aria-label="Settings">${ic("sliders")}</button></div></div>
+ <div class="hello"><p>${gr}</p></div>
+ ${hero}
+ <div class="swipe" id="swipe" aria-label="Swipe for more">${pages.map(([l,h],i)=>`<section class="pg" aria-label="${l}" data-i="${i}">${h}</section>`).join("")}</div>
+ <div class="dots" role="tablist">${pages.map(([l],i)=>`<button role="tab" data-i="${i}" class="${i?"":"on"}" aria-label="${l}"><i></i><span>${l}</span></button>`).join("")}</div>
+ <h2 class="subh">Your subjects</h2>
  <div class="notes"><a class="note face" href="#econ" aria-label="Economics, WUCB160, ${cnt("e")} topics">${bankNote("e",cnt("e"))}</a><a class="note back" href="#fin" aria-label="Finance, WUCB105, ${cnt("f")} topics">${bankNote("f",cnt("f"))}</a></div>
- <div class="cert"><div class="cseal"><svg viewBox="0 0 100 100" aria-hidden="true"><use href="#sealb"/><text x="50" y="${d>99?58:61}" text-anchor="middle" font-family="Cinzel,serif" font-weight="700" font-size="${d>99?21:29}" fill="currentColor">${d}</text></svg></div><div><b>${d===1?"Day":"Days"} to your exam</b><p>Short on time? TL;DR mode walks you through only what matters.</p></div><a class="btn full" href="#crash">${ic("bolt")} Start TL;DR mode</a><a class="btn ghost full" href="#mock" style="margin-top:10px">Sit a practice exam</a></div>
- ${focusCard()}
- ${miseCard()}
- <section class="sec"><div class="sec-h"><h2>This week · ${w}</h2><button class="link" id="wkb">Change</button></div>${rows?`<div class="list">${rows}</div>`:`<div class="empty"><img src="art/empty/nothing-due.webp" alt="" width="480" height="480" loading="lazy"><p>Nothing new is set for this week. It is a good week to revise.</p></div>`}</section>
- <section class="sec"><h2>Concept of the day</h2><a class="card concept" href="#t-${cd[0]}-notes" style="margin-top:12px;--c:var(--${T[cd[0]].s=="e"?"econT":"finT"})"><span class="tag">${SUBJ[T[cd[0]].s].name} · ${T[cd[0]].t}</span><h3>${cd[1]}</h3><p>${cd[2]}</p></a></section>
- <section class="sec"><h2>Daily question</h2><p class="mute small" style="margin-top:4px">From ${T[dq[0]].t}</p><div class="card" id="dq" style="margin-top:12px"></div></section>
- <section class="sec"><h2>More flashcards</h2><p class="mute small" style="margin-top:4px">Extra subjects, not part of WUCB160 or WUCB105.</p><div class="list" style="margin-top:12px"><a class="row-l" href="#cards-acct" style="--c:var(--fin)"><span class="dot"></span><div><span>${FLASHA.length} cards</span><b>Accounting</b></div>${ic("go")}</a><a class="row-l" href="#cards-acct2" style="--c:var(--fin)"><span class="dot"></span><div><span>${FLASHA2.length} cards · answers only</span><b>Accounting quick-fire</b></div>${ic("go")}</a><a class="row-l" href="#cards-je" style="--c:var(--fin)"><span class="dot"></span><div><span>${FLASHJ.length} entries</span><b>Journal entries</b></div>${ic("go")}</a><a class="row-l" href="#cards-ethics" style="--c:var(--econ)"><span class="dot"></span><div><span>${FLASHE.length} cards</span><b>Business ethics</b></div>${ic("go")}</a><a class="row-l" href="#cards-cases" style="--c:var(--econ)"><span class="dot"></span><div><span>${FLASHEC.length} cases</span><b>Ethics cases</b></div>${ic("go")}</a><a class="row-l" href="#cards-ethics2" style="--c:var(--econ)"><span class="dot"></span><div><span>${FLASHE2.length} cards · answers only</span><b>Ethics quick-fire</b></div>${ic("go")}</a></div></section>
+ <details class="more-h"><summary>More to study</summary><div class="list" style="margin-top:12px"><a class="row-l" href="#cards-acct" style="--c:var(--fin)"><span class="dot"></span><div><span>${FLASHA.length} cards</span><b>Accounting</b></div>${ic("go")}</a><a class="row-l" href="#cards-acct2" style="--c:var(--fin)"><span class="dot"></span><div><span>${FLASHA2.length} cards · answers only</span><b>Accounting quick-fire</b></div>${ic("go")}</a><a class="row-l" href="#cards-je" style="--c:var(--fin)"><span class="dot"></span><div><span>${FLASHJ.length} entries</span><b>Journal entries</b></div>${ic("go")}</a><a class="row-l" href="#cards-ethics" style="--c:var(--econ)"><span class="dot"></span><div><span>${FLASHE.length} cards</span><b>Business ethics</b></div>${ic("go")}</a><a class="row-l" href="#cards-cases" style="--c:var(--econ)"><span class="dot"></span><div><span>${FLASHEC.length} cases</span><b>Ethics cases</b></div>${ic("go")}</a><a class="row-l" href="#cards-ethics2" style="--c:var(--econ)"><span class="dot"></span><div><span>${FLASHE2.length} cards · answers only</span><b>Ethics quick-fire</b></div>${ic("go")}</a></div><p class="mute small" style="margin-top:8px">Extra subjects, not part of WUCB160 or WUCB105.</p>${miseCard()}</details>
  <p class="foot">Prototype with sample course content.</p></div>`;
  quiz(document.getElementById("dq"),bankQ(dq[1]),ok=>StudyXP.margin.daily(ok));
- document.getElementById("setb").onclick=openSettings;document.getElementById("wkb").onclick=openSettings}
+ document.getElementById("setb").onclick=openSettings;view.querySelectorAll("[data-qs]").forEach(b=>b.onclick=quickStart);
+ /* swipe pages: the dots follow the scroll, and a tap on a dot jumps to its page */
+ const sw=document.getElementById("swipe"),dots=[...view.querySelectorAll(".dots button")];
+ const mark=()=>{const i=Math.round(sw.scrollLeft/(sw.firstElementChild.offsetWidth+12));dots.forEach((b,j)=>{b.classList.toggle("on",j===i);b.setAttribute("aria-selected",j===i)})};
+ sw.addEventListener("scroll",()=>{cancelAnimationFrame(sw._r);sw._r=requestAnimationFrame(mark)},{passive:true});
+ dots.forEach((b,i)=>b.onclick=()=>sw.scrollTo({left:sw.children[i].offsetLeft-sw.firstElementChild.offsetLeft,behavior:"smooth"}))}
+
+/* quick start: one question per screen, a tap moves on. Saves the week, the next test and the exam date. */
+function quickStart(){sheet.hidden=false;const st={w:S.week,k:S.next&&S.next.k||(S.week<=6?"emid":"efin"),d:S.next&&S.next.d||"",x:S.exam||""};let step=0;
+ const plus=n=>{const t=day0();t.setDate(t.getDate()+n);return isoLocal(t)};
+ const close=()=>{sheet.hidden=true;sheet.innerHTML="";route()};
+ const steps=[
+  ()=>`<h2>What week are you in?</h2><div class="qsgrid">${Array.from({length:13},(_,i)=>`<button class="chip${st.w==i+1?" on":""}" data-w="${i+1}">${i+1}</button>`).join("")}</div>`,
+  ()=>`<h2>What's your next test?</h2><div class="qslist">${[...DECKS,NEXT_OTHER].map(d=>`<button class="deck${st.k==d.id?" on":""}" data-k="${d.id}" style="--c:var(--${d.s=="f"?"fin":d.s=="e"?"econ":"hi"})"><span class="dot"></span><div style="flex:1"><b>${d.n}</b><span>${d.d}</span></div></button>`).join("")}</div>`,
+  ()=>`<h2>When is it?</h2><div class="qslist two">${[["This week",5],["Next week",10],["In 2 weeks",14],["In a month",30]].map(([l,n])=>`<button class="chip" data-d="${plus(n)}">${l}</button>`).join("")}</div><label class="srow">Or pick the date<input type="date" id="qsd" value="${st.d||plus(14)}"></label><button class="btn full" id="qsn" style="margin-top:14px">Next</button><button class="link" data-d="">Not sure yet</button>`,
+  ()=>`<h2>When is your final exam?</h2><label class="srow">Exam date<input type="date" id="qsx" value="${st.x||isoLocal(examDate())}"></label><button class="btn full" id="qsn" style="margin-top:14px">Done</button><button class="link" data-x="">Not sure yet</button>`];
+ const finalTest=()=>st.k=="efin"||st.k=="fall";
+ const finish=()=>{S.week=st.w;S.next={k:st.k,d:st.d};if(finalTest()&&st.d)S.exam=st.d;else if(st.x)S.exam=st.x;S.setup=1;save();done()};
+ const go=()=>{step++;if(step==3&&finalTest())return finish();if(step>3)return finish();draw()};
+ function done(){const g=goal(),n=daysTo(g.date),dk=g.deck,first=weekItems("e",st.w).concat(weekItems("f",st.w)).find(x=>x[0]!="!"&&T[x]);
+  const tl=`<a class="btn hi full big" href="${tldrHref(dk)}">${ic("bolt")} ${dk?"TL;DR: "+esc(dk.n):"TL;DR mode"}</a>`,wk=first?`<a class="btn ghost full" href="#t-${first}">Week ${st.w}: ${T[first].t}</a>`:"";
+  const soon=n<=14;
+  wrap(`<p class="hq">${n===1?"1 day":n+" days"} to ${esc(g.name)}.</p><h2>${soon?"Revise what matters":"Keep up with this week"}</h2><div class="qslist">${soon?tl+wk:wk+tl}</div><button class="link" id="qsh">Back to home</button>`);
+  sheet.querySelectorAll("a.btn").forEach(a=>a.addEventListener("click",()=>{sheet.hidden=true;sheet.innerHTML=""}));document.getElementById("qsh").onclick=close}
+ function wrap(h){sheet.innerHTML=`<div class="sheet-bg" id="sbg"><div class="sheet qs" role="dialog" aria-modal="true" aria-label="Quick start"><div class="sh-h"><div class="qsprog">${[0,1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div><button class="iconbtn" id="sx" aria-label="Close">${ic("x")}</button></div>${h}</div></div>`;
+  document.getElementById("sx").onclick=close;document.getElementById("sbg").onclick=e=>{if(e.target.id=="sbg")close()}}
+ function draw(){wrap(steps[step]());const q=s=>sheet.querySelectorAll(s);
+  q("[data-w]").forEach(b=>b.onclick=()=>{st.w=+b.dataset.w;go()});
+  q("[data-k]").forEach(b=>b.onclick=()=>{st.k=b.dataset.k;go()});
+  q("[data-d]").forEach(b=>b.onclick=()=>{st.d=b.dataset.d;go()});
+  q("[data-x]").forEach(b=>b.onclick=()=>{st.x="";go()});
+  const n=document.getElementById("qsn");if(n)n.onclick=()=>{const di=document.getElementById("qsd"),xi=document.getElementById("qsx");if(di)st.d=di.value;if(xi)st.x=xi.value;go()}}
+ draw()}
 
 /* a warm card on home that opens Mise, the restaurant sim. Mise is a separate site (woeman/mise); Margin only links to it */
 function miseCard(){return`<a class="misecard" href="https://woeman.github.io/mise/#sam"><div class="miseart">${ic("play")}</div><div><span>Restaurant sim · optional extra</span><b>Mise</b><p>Two restaurants you own. See the economics happen.</p></div>${ic("go")}</a>`}
@@ -182,8 +234,11 @@ function fend(){const n=FC.seen.size,K=FDK[FC.k];view.innerHTML=`<header class="
 
 /* ---------- TL;DR MODE ---------- */
 let CR=null;
-function crash(){CR=null;view.innerHTML=`<header class="cband plate ph pad">${WAVES}<a class="back" href="#home">${ic("back")}Home</a><h1 style="margin-top:4px">TL;DR mode</h1><p>Breathe. Pick your exam and we'll go through only what matters: one card per topic, with a quick check on each.</p></header><div class="pad" style="padding-top:8px">${DECKS.map(d=>`<button class="deck" data-d="${d.id}" style="--c:var(--${d.s=="e"?"econ":"fin"})"><span class="dot"></span><div style="flex:1"><b>${d.n}</b><span>${d.d} · ${d.tp.length} cards · about ${d.tp.length*3} min</span></div>${ic("go")}</button>`).join("")}<p class="mute small" style="margin-top:16px">Cards come from each topic's five things to know, so they grow with the library.</p></div>`;
- view.querySelectorAll(".deck").forEach(b=>b.onclick=()=>{CR={d:DECKS.find(x=>x.id==b.dataset.d),i:0,ok:0,miss:[]};card();window.scrollTo(0,0)})}
+function crash(id){CR=null;view.innerHTML=`<header class="cband plate ph pad">${WAVES}<a class="back" href="#home">${ic("back")}Home</a><h1 style="margin-top:4px">TL;DR mode</h1><p>Breathe. Pick your exam and we'll go through only what matters: one card per topic, with a quick check on each.</p></header><div class="pad" style="padding-top:8px">${DECKS.map(d=>`<button class="deck" data-d="${d.id}" style="--c:var(--${d.s=="e"?"econ":"fin"})"><span class="dot"></span><div style="flex:1"><b>${d.n}</b><span>${d.d} · ${d.tp.length} cards · about ${d.tp.length*3} min</span></div>${ic("go")}</button>`).join("")}<p class="mute small" style="margin-top:16px">Cards come from each topic's five things to know, so they grow with the library.</p></div>`;
+ const start=dk=>{CR={d:dk,i:0,ok:0,miss:[]};card();window.scrollTo(0,0)};
+ view.querySelectorAll(".deck").forEach(b=>b.onclick=()=>start(DECKS.find(x=>x.id==b.dataset.d)));
+ /* #crash-<deck> (from home or the quick start) opens that deck straight away */
+ const dk=id&&DECKS.find(x=>x.id==id);if(dk)start(dk)}
 function card(){const d=CR.d,id=d.tp[CR.i],t=T[id],m=t.mcq[0];
  view.innerHTML=`<header class="cband plate ph pad">${WAVES}<button class="back" id="cx">${ic("back")}Exams</button><div class="prog">${d.tp.map((_,k)=>`<i class="${k<=CR.i?"on":""}"></i>`).join("")}</div><p class="small" style="margin-top:12px;font-weight:800">Card ${CR.i+1} of ${d.tp.length} · ${SUBJ[t.s].name}, week ${t.w}</p><h1 style="margin-top:2px">${t.t}</h1><p class="bigt">${t.tl}</p></header><div class="pad" style="${scv(t.s)};padding-top:18px"><h2>Know these</h2><ol class="five" style="margin-top:10px">${t.must.map(x=>`<li>${x}</li>`).join("")}</ol>${t.f?`<div class="fbox">${t.f.map(x=>`<div>${x}</div>`).join("")}</div>`:""}<h2 class="mt">Quick check</h2><div class="card" id="cq" style="margin-top:10px"></div><button class="btn full" id="cn" style="margin-top:14px" hidden>${CR.i<d.tp.length-1?"Next card":"Finish"}</button><button class="btn ghost full" id="cs" style="margin-top:10px">Skip the check</button></div>`;
  const next=()=>{CR.i++;CR.i<d.tp.length?card():crashEnd();window.scrollTo(0,0)};
@@ -251,10 +306,11 @@ addEventListener("studyxp",e=>{const d=e.detail;if(d.app!=="margin")return;if(d.
 
 /* ---------- SETTINGS ---------- */
 function openSettings(){sheet.hidden=false;let arm=false;
- sheet.innerHTML=`<div class="sheet-bg" id="sbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="Settings"><div class="sh-h"><h2>Settings</h2><button class="iconbtn" id="sx" aria-label="Close">${ic("x")}</button></div><label class="srow">Current teaching week<select id="swk">${Array.from({length:13},(_,i)=>`<option value="${i+1}"${S.week==i+1?" selected":""}>Week ${i+1}</option>`).join("")}</select></label><label class="srow">Exam date<input type="date" id="sex" value="${isoLocal(examDate())}"></label><label class="srow">Show the news tab<input type="checkbox" class="sw" id="snw"${S.news?" checked":""}></label><button class="btn ghost full" id="srs" style="margin-top:16px">Reset my practice scores</button><p class="mute small" style="margin-top:14px">Prototype with sample content. The notes are plain-English versions written for this demo, ready to be swapped for paraphrases of the set textbook.</p></div></div>`;
+ sheet.innerHTML=`<div class="sheet-bg" id="sbg"><div class="sheet" role="dialog" aria-modal="true" aria-label="Settings"><div class="sh-h"><h2>Settings</h2><button class="iconbtn" id="sx" aria-label="Close">${ic("x")}</button></div><label class="srow">Current teaching week<select id="swk">${Array.from({length:13},(_,i)=>`<option value="${i+1}"${S.week==i+1?" selected":""}>Week ${i+1}</option>`).join("")}</select></label><label class="srow">Exam date<input type="date" id="sex" value="${isoLocal(examDate())}"></label><button class="btn ghost full" id="sqs" style="margin-top:14px">Set my week and test dates again</button><label class="srow">Show the news tab<input type="checkbox" class="sw" id="snw"${S.news?" checked":""}></label><button class="btn ghost full" id="srs" style="margin-top:16px">Reset my practice scores</button><p class="mute small" style="margin-top:14px">Prototype with sample content. The notes are plain-English versions written for this demo, ready to be swapped for paraphrases of the set textbook.</p></div></div>`;
  const close=()=>{sheet.hidden=true;sheet.innerHTML="";route()};
  document.getElementById("sx").onclick=close;document.getElementById("sbg").onclick=e=>{if(e.target.id=="sbg")close()};
  document.getElementById("swk").onchange=e=>{S.week=+e.target.value;save()};document.getElementById("sex").onchange=e=>{S.exam=e.target.value;save()};document.getElementById("snw").onchange=e=>{S.news=e.target.checked;save();renderTabs()};
+ document.getElementById("sqs").onclick=()=>{sheet.hidden=true;sheet.innerHTML="";quickStart()};
  document.getElementById("srs").onclick=e=>{if(!arm){arm=true;e.target.textContent="Tap again to reset all scores";return}S.stats={};save();e.target.textContent="Scores reset";e.target.disabled=true}}
 
 /* ---------- GRAPHS ---------- */
@@ -431,7 +487,7 @@ function route(){cleanup();document.body.classList.remove("dk","warm");const h=l
  else if((m=h.match(/^t-([a-z0-9]+?)(?:-(notes|graph|tut|practice|try|history|recall))?$/))&&T[m[1]])topic(m[1],m[2]||"notes");
  else if(h=="news")news();else if((m=h.match(/^n-([a-z]+)$/)))newsItem(m[1]);
  else if(/^(play|sam)(-[a-z0-9-]+)?$/.test(h)){location.replace("https://woeman.github.io/mise/#"+h);return}
- else if(h=="timeline")timeline();else if(h=="join")join();else if(h=="crash")crash();else if(h=="mock")mockHome();else if(h=="me")profile();else if(h=="cards")flash("macro");else if(h=="cards-micro")flash("micro");else if(h=="cards-fin")flash("fin");else if(h=="cards-micro2")flash("micro2");else if(h=="cards-macro2")flash("macro2");else if(h=="cards-fin2")flash("fin2");else if(h=="cards-acct2")flash("acct2");else if(h=="cards-ethics2")flash("ethics2");else if(h=="cards-acct")flash("acct");else if(h=="cards-ethics")flash("ethics");else if(h=="cards-je")flash("je");else if(h=="cards-cases")flash("cases");else home();
+ else if(h=="timeline")timeline();else if(h=="join")join();else if(h=="crash")crash();else if((m=h.match(/^crash-([a-z]+)$/)))crash(m[1]);else if(h=="mock")mockHome();else if(h=="me")profile();else if(h=="cards")flash("macro");else if(h=="cards-micro")flash("micro");else if(h=="cards-fin")flash("fin");else if(h=="cards-micro2")flash("micro2");else if(h=="cards-macro2")flash("macro2");else if(h=="cards-fin2")flash("fin2");else if(h=="cards-acct2")flash("acct2");else if(h=="cards-ethics2")flash("ethics2");else if(h=="cards-acct")flash("acct");else if(h=="cards-ethics")flash("ethics");else if(h=="cards-je")flash("je");else if(h=="cards-cases")flash("cases");else home();
  setTab(h);window.scrollTo(0,0)}
 renderTabs();addEventListener("hashchange",route);route();
 }

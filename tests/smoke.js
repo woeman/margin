@@ -38,7 +38,7 @@ const { chromium } = require('playwright');
   const ids = await page.evaluate(() => Object.keys(T));
   const news = await page.evaluate(() => NEWS.map(n => n.id));
   const tabs = ['notes', 'graph', 'tut', 'practice', 'try', 'history', 'recall'];
-  const routes = ['home', 'econ', 'fin', 'news', 'timeline', 'join', 'crash', 'mock', 'me', 'cards', 'cards-micro', 'cards-fin', 'cards-acct', 'cards-ethics', 'cards-micro2', 'cards-macro2', 'cards-fin2', 'cards-acct2', 'cards-ethics2', 'cards-je', 'cards-cases',
+  const routes = ['home', 'econ', 'fin', 'news', 'timeline', 'join', 'crash', 'crash-efin', 'mock', 'me', 'cards', 'cards-micro', 'cards-fin', 'cards-acct', 'cards-ethics', 'cards-micro2', 'cards-macro2', 'cards-fin2', 'cards-acct2', 'cards-ethics2', 'cards-je', 'cards-cases',
     ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`)];
   const overflow = [];
   for (const r of routes) {

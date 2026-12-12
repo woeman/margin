@@ -29,7 +29,7 @@ The scripts are classic (non-module) scripts. Top-level `const`s in `utils.js`, 
 
 ## How the app is organised
 
-- **Home**: two engraved banknotes (Economics, Finance), the exam countdown seal, this week's topics, concept of the day, daily question.
+- **Home**: kept simple for a tired student on a phone. One hero card with the countdown seal and one big button: TL;DR mode (straight into the deck for the student's next test, `#crash-<deck id>`), or **Get started** on a first visit. Get started is the quick start sheet (`quickStart()`): week, next test, its date and the final exam date, one tap per screen, saved as `week`, `next` (`{k,d}`), `exam` and `setup` in `margin-v1`. Below it, swipeable pages with dots: this week's topics, daily question, weekly target, word of the day and Focus next. Then the two subject notes and a folded "More to study" (extra flashcards, Mise). The level seal top right opens the profile. Keep new home content inside a swipe page or behind the fold, not as another section in the scroll.
 - **Subject page**: "Big picture" (the course as a route of big questions) or "By week".
 - **Topic page** tabs: Notes, Graph (if any), Tutorial, Practice, Try it, History, Recall (A5 sheet).
 - **TL;DR mode** (`#crash`): one card per topic for stressed exam revision.
