@@ -37,9 +37,10 @@ const { chromium } = require('playwright');
   // 3. Every route renders without sideways scroll.
   const ids = await page.evaluate(() => Object.keys(T));
   const news = await page.evaluate(() => NEWS.map(n => n.id));
+  const reads = await page.evaluate(() => READS.map(r => r.id));
   const tabs = ['notes', 'graph', 'tut', 'practice', 'try', 'history', 'recall'];
   const routes = ['home', 'biz', 'econ', 'fin', 'news', 'timeline', 'join', 'crash', 'crash-efin', 'mock', 'me', 'cards', 'cards-micro', 'cards-fin', 'cards-acct', 'cards-ethics', 'cards-micro2', 'cards-macro2', 'cards-fin2', 'cards-acct2', 'cards-ethics2', 'cards-je', 'cards-cases',
-    ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`)];
+    ...ids.flatMap(id => tabs.map(t => `t-${id}-${t}`)), ...news.map(n => `n-${n}`), ...reads.map(r => `r-${r}`)];
   const overflow = [];
   for (const r of routes) {
     await page.evaluate(h => { location.hash = h; }, r);
