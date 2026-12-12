@@ -125,7 +125,7 @@ function quickStart(){sheet.hidden=false;const st={w:S.week,k:S.next&&S.next.k||
  function wrap(h){sheet.innerHTML=`<div class="sheet-bg" id="sbg"><div class="sheet qs" role="dialog" aria-modal="true" aria-label="Quick start"><div class="sh-h"><div class="qsprog">${[0,1,2,3].map(i=>`<i class="${i<=step?"on":""}"></i>`).join("")}</div><button class="iconbtn" id="sx" aria-label="Close">${ic("x")}</button></div>${h}</div></div>`;
   document.getElementById("sx").onclick=close;document.getElementById("sbg").onclick=e=>{if(e.target.id=="sbg")close()}}
  function draw(){wrap(steps[step]());const q=s=>sheet.querySelectorAll(s);
-  q("[data-w]").forEach(b=>b.onclick=()=>{st.w=+b.dataset.w;go()});
+  q("[data-w]").forEach(b=>b.onclick=()=>{st.w=+b.dataset.w;if(!S.next)st.k=st.w<=6?"emid":"efin";go()});
   q("[data-k]").forEach(b=>b.onclick=()=>{st.k=b.dataset.k;go()});
   q("[data-d]").forEach(b=>b.onclick=()=>{st.d=b.dataset.d;go()});
   q("[data-x]").forEach(b=>b.onclick=()=>{st.x="";go()});
