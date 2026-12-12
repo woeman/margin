@@ -233,6 +233,8 @@ const Biz=(()=>{
 
  function act(e){const b=e.target.closest("[data-a]");if(!b||b.disabled)return;const a=b.dataset.a,id=b.dataset.id;
   if(a=="go"){begin();render();return}
+  if(a=="mowme")return mowGame();
+  if(a=="mowstrip")return mowStrip();
   if(a=="les")return lesson(id);
   if(a=="jump")return jump(+b.dataset.i);
   if(a=="quote"){const q=st.q.find(x=>x.id==id);if(!q)return;const o=options(q)[+b.dataset.i];q.s="sent";q.price=o.p;q.win=winChance(o.win);q.dec=st.day+1;unlock("quote")}
@@ -244,13 +246,32 @@ const Biz=(()=>{
   else if(a=="reset"){if(b.dataset.sure){try{localStorage.removeItem(KEY)}catch(x){}st=blank();document.getElementById("bzbody").innerHTML="";render();return}b.dataset.sure=1;b.textContent="Tap again to wipe this business";return}
   save();render()}
 
+
+ /* "Mow a lawn yourself": a small hands-on activity. The student mows a front lawn strip by strip and watches
+    the money side of one job build up: revenue on the invoice, fuel as a variable cost, and what's left per hour.
+    It doesn't touch the saved business. Figures are made-up examples. */
+ const MG={price:60,strips:6,fuel:.5,min:5};let mg=null;
+ function mowGame(){const el=document.getElementById("bzmg");if(!el)return;mg={done:0,busy:false};
+  el.innerHTML=`<div class="card bzmg"><h3>Mow the front lawn at Elm Street</h3><p class="mute small">The customer pays ${money(MG.price)}. Tap the lawn, or the button, to mow one strip at a time.</p>
+  <div class="bzmgl" data-a="mowstrip" role="button" aria-label="Mow the next strip">${Array.from({length:MG.strips},(_,i)=>`<div class="bzmgs"><i></i><span class="bzmgm${i%2?" back":""}">${MOWER}</span></div>`).join("")}</div>
+  <div class="bzstats bzmgt"><div><span>Time</span><b id="mgt">0 min</b></div><div><span>Fuel</span><b id="mgf">$0.00</b></div><div><span>Invoice</span><b id="mgr">$0</b></div></div>
+  <button class="btn full" data-a="mowstrip" id="mgb">Mow strip 1 of ${MG.strips}</button><p id="mgx" class="expl" hidden></p></div>`;
+  el.scrollIntoView({behavior:"smooth",block:"start"})}
+ function mowStrip(){if(!mg||mg.busy||mg.done>=MG.strips)return;const el=document.getElementById("bzmg"),row=el.querySelectorAll(".bzmgs")[mg.done];if(!row)return;
+  mg.busy=true;row.classList.add("go");const q=s=>el.querySelector(s);q("#mgb").disabled=true;
+  setTimeout(()=>{mg.done++;mg.busy=false;const d=mg.done,fuel=d*MG.fuel,mins=d*MG.min;
+   q("#mgt").textContent=mins+" min";q("#mgf").textContent=money2(fuel);
+   if(d<MG.strips){q("#mgb").disabled=false;q("#mgb").textContent=`Mow strip ${d+1} of ${MG.strips}`;return}
+   const left=MG.price-fuel,hr=left/(mins/60);q("#mgr").textContent=money(MG.price);q("#mgb").hidden=true;
+   const x=q("#mgx");x.hidden=false;x.innerHTML=`<b>Lawn done in ${mins} minutes.</b> You invoice ${money(MG.price)}. That's revenue now, even if the customer pays next week. Fuel cost ${money2(fuel)}, a variable cost that grows with every strip. So this job adds ${money2(left)}, about ${money(hr)} an hour, before fixed costs like insurance, rego and your phone, which you pay however many lawns you mow.<br><button class="btn ghost" data-a="mowme" style="margin-top:10px">Mow it again</button>`},1300)}
+ const money2=x=>"$"+x.toFixed(2);
  let gen=0;
  function tick(g){if(g!==gen||!document.getElementById("bizroot"))return;const n=advance();if(n)render();else if(st.on){const f=Math.min(1,(Date.now()-st.last)/DAY_MS),l=document.querySelector(".bzlawn");if(l&&!l.classList.contains("off")){l.firstElementChild.style.width=f*100+"%";l.lastElementChild.style.left=f*100+"%"}}
   setTimeout(()=>tick(g),1000)}
 
  function open(view,helpers){H=helpers||{};st=load();
   view.innerHTML=`<div id="bizroot"><header class="cband plate pe pad">${H.WAVES||""}<a class="back" href="#home">${H.ic("back")}Home</a><h1 class="bzh1">Green Lawn &amp; Garden</h1><p>Your sole-trader round. It keeps working while you're away.</p></header>
-   <div class="pad"><div class="hero bzhero" id="bzhero"></div><div id="bzbody"></div><p class="foot">Prices, wages and costs are made-up examples.</p></div></div>`;
+   <div class="pad"><div class="hero bzhero" id="bzhero"></div><button class="btn ghost full bzmgo" data-a="mowme">Mow a lawn yourself</button><div id="bzmg"></div><div id="bzbody"></div><p class="foot">Prices, wages and costs are made-up examples.</p></div></div>`;
   view.querySelector("#bizroot").addEventListener("click",act);
   st.away={mow:0,land:0,earn:0,paid:0,won:0,lost:0,q:0,gone:0,les:0};const n=advance(),A=st.away;st.away=null;
   render();if(n>=2)awaySheet(n,A);
