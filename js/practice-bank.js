@@ -58,7 +58,7 @@ const PRACTICE={
      "Foreign exchange market"
     ],
     0,
-    "The money market is for short-term debt of up to one year. The likeliest wrong answer is “Capital market”, because students often call every debt market a capital market. Capital markets are for debt longer than one year, and for shares."
+    "Debt that must be repaid within a year sits in the money market. Calling that market the capital market mixes the two up: capital markets are for longer debt and for shares."
    ],
    [
     "You deposit wages at a credit union. The credit union lends to a local café. What kind of finance is this?",
@@ -69,7 +69,7 @@ const PRACTICE={
      "A secondary market trade"
     ],
     1,
-    "The credit union is an intermediary between saver and borrower. The likeliest wrong answer is “Direct finance”, because money did move from you to a borrower. Direct finance would mean the café borrowed straight from you, with no institution in the middle."
+    "The credit union stands between you and the café, so this is indirect finance. Direct finance would mean the café borrowed straight from you, with no institution in the middle."
    ],
    [
     "Asset transformation by a bank includes which of these?",
@@ -80,7 +80,7 @@ const PRACTICE={
      "Choosing the national inflation target"
     ],
     2,
-    "Banks change size, maturity, risk and liquidity. The likeliest wrong answer is “Setting the cash-rate target for the banks”, because students mix up banks and the RBA. The RBA sets a cash-rate target. A bank transforms the deposits it already holds."
+    "Banks change the size, maturity, risk and liquidity of funds. Setting the cash-rate target is the RBA's job, not a bank's."
    ],
    [
     "Why does a liquid secondary market help a company sell new shares?",
@@ -91,7 +91,7 @@ const PRACTICE={
      "Investors buy new shares if they know they can sell later"
     ],
     3,
-    "Liquidity makes the primary market work. The likeliest wrong answer is “The company is paid again each time a share is resold”. In the secondary market the company gets no new money. Later buyers pay later sellers."
+    "A liquid secondary market helps the primary market work, because buyers know they can sell later. The company is not paid again when a share is resold. Later buyers pay later sellers."
    ],
    [
     "Which of these is a deficit unit?",
@@ -102,7 +102,7 @@ const PRACTICE={
      "A bank acting only as a go-between"
     ],
     0,
-    "A deficit unit needs more funds than it has. The likeliest wrong answer is “A bank acting only as a go-between”. A bank can be an intermediary. The builder is the one short of funds."
+    "A deficit unit needs more funds than it has, which is the builder's position. A bank acting only as a go-between is an intermediary, not the unit that is short of funds."
    ],
    [
     "A 3-year company bond is a capital-market instrument because:",
@@ -113,7 +113,7 @@ const PRACTICE={
      "It matures in 90 days"
     ],
     1,
-    "Capital markets cover longer-term debt and shares. The likeliest wrong answer is “It matures in 90 days”, which would be a money-market instrument. Term, not the issuer's name, splits the two markets."
+    "A 3-year company bond belongs in the capital market because the term is longer than one year. A 90-day maturity would put it in the money market. The issuer's name does not decide this."
    ],
    [
     "Direct finance happens when:",
@@ -124,7 +124,7 @@ const PRACTICE={
      "APRA pays an FCS claim"
     ],
     2,
-    "Direct finance means the borrower raises funds from investors without a bank lending on its own books. The likeliest wrong answer is “A bank uses your deposit to fund a car loan”, which is indirect finance."
+    "Direct finance means the borrower raises funds from investors without a bank lending on its own books. A bank using your deposit for a car loan is indirect finance."
    ],
    [
     "Liquidity, in this topic, mainly means:",
@@ -135,7 +135,7 @@ const PRACTICE={
      "How easily an asset turns into cash without a big loss"
     ],
     3,
-    "A secondary market adds liquidity. The likeliest wrong answer is “The cash-rate target that the Reserve Bank sets”. Students hear \"liquid\" and think of the cash rate. Here it means ease of sale."
+    "A secondary market adds liquidity, meaning the asset is easier to sell. Liquidity here is not the cash-rate target set by the Reserve Bank."
    ],
    [
     "Households as a group are often surplus units. What does that allow?",
@@ -146,7 +146,7 @@ const PRACTICE={
      "Only banks can ever be described as surplus units"
     ],
     0,
-    "Surplus units have spare funds to lend. The likeliest wrong answer is “Firms as a group never need to borrow funds”. Many firms are deficit units and do need to borrow."
+    "Surplus units have spare funds to lend. Firms as a group do borrow: many firms are deficit units."
    ],
    [
     "Which statement about the Australian financial system is right?",
@@ -157,7 +157,7 @@ const PRACTICE={
      "Money-market debt always lasts more than ten years"
     ],
     1,
-    "The system has several parts. The likeliest wrong answer is “Only the big four banks can move funds from savers to borrowers”. Banks matter, but markets and other intermediaries also move funds, and regulators set the rules."
+    "Funds move through banks, markets and other intermediaries, and regulators set the rules. The big four banks are only one part of that system."
    ]
   ],
   "short": [
@@ -233,7 +233,7 @@ const PRACTICE={
      "A payday lender that offers small loans"
     ],
     1,
-    "Only ADIs may take deposits. The likeliest wrong answer is “A super fund that invests for retirement”, because super funds hold a lot of money. Holding savings for retirement is not the same as taking bank deposits."
+    "Only an authorised deposit-taking institution may take deposits from the public. A super fund holds retirement savings, which is not the same as taking bank deposits."
    ],
    [
     "Who owns a customer-owned bank or credit union?",
@@ -244,7 +244,7 @@ const PRACTICE={
      "Foreign governments, rather than customers"
     ],
     2,
-    "Mutual ADIs are owned by members. The likeliest wrong answer is “The Reserve Bank of Australia”. The RBA is the central bank. It does not own credit unions."
+    "A customer-owned bank or credit union is owned by its members. The Reserve Bank is the central bank. It does not own credit unions."
    ],
    [
     "Why must a bank keep more liquid assets than a super fund usually needs?",
@@ -255,7 +255,7 @@ const PRACTICE={
      "Bank customers can withdraw deposits at short notice"
     ],
     3,
-    "Depositors can ask for their money back quickly. The likeliest wrong answer is “Super funds take overnight deposits from the public”. Super funds do not take public deposits. Their members usually cannot withdraw until retirement, so the fund can hold longer-term assets."
+    "Depositors can ask for their money back quickly, so a bank must stay liquid. Super funds do not take overnight deposits from the public, and members usually cannot withdraw until retirement."
    ],
    [
     "General insurance mainly works by:",
@@ -266,7 +266,7 @@ const PRACTICE={
      "Setting the legal super guarantee contribution rate"
     ],
     0,
-    "Risk pooling shares the cost of losses. The likeliest wrong answer is “Taking deposits and making home loans”, which is what an ADI does. An insurer collects premiums and pays claims. It is not a bank."
+    "General insurance shares the cost of losses across many policyholders. Taking deposits and making home loans is what a bank does, not an insurer."
    ],
    [
     "A non-bank lender is different from a bank mainly because it:",
@@ -277,7 +277,7 @@ const PRACTICE={
      "It sets the official cash-rate target"
     ],
     1,
-    "Non-bank lenders raise funds in markets instead of taking deposits. The likeliest wrong answer is “It is not allowed to lend any money”. They do lend. What they do not do is take deposits."
+    "A non-bank lender raises funds in markets and does not take deposits. It is still allowed to lend. The difference is the deposit side, not the lending side."
    ],
    [
     "Life insurers are contractual savings institutions because they:",
@@ -288,7 +288,7 @@ const PRACTICE={
      "Cannot invest, because claims arrive every day"
     ],
     2,
-    "Regular premiums let life insurers invest for years. The likeliest wrong answer is “Must keep every dollar in cash overnight”. Banks, not life insurers, face daily withdrawal risk on transaction deposits."
+    "Regular premiums give a life insurer money it can invest for years. Keeping every dollar in cash overnight is a bank problem, because transaction deposits can be withdrawn daily."
    ],
    [
     "What is the big four in Australian banking?",
@@ -299,7 +299,7 @@ const PRACTICE={
      "CBA, Westpac, NAB and ANZ"
     ],
     3,
-    "The big four are the four largest shareholder-owned banks. The likeliest wrong answer is “APRA, ASIC, the RBA and the ACCC”, which is a list of regulators (the Council of Financial Regulators is RBA, APRA, ASIC and Treasury, not the ACCC). Banks and regulators are different groups."
+    "The big four are Australia's four largest shareholder-owned banks. APRA, ASIC, the RBA and the ACCC are regulators, which is a different group."
    ],
    [
     "A managed fund helps a small investor mainly by:",
@@ -310,7 +310,7 @@ const PRACTICE={
      "Paying the employer super guarantee on your behalf"
     ],
     0,
-    "Pooling gives access to a wider mix of assets. The likeliest wrong answer is “Guaranteeing the same return as a term deposit”. A managed fund does not guarantee a bank-style return. The unit price can fall. The FCS covers eligible ADI deposits, not managed-fund units."
+    "A managed fund pools money so a small investor can hold a wider mix of assets. It does not guarantee a term-deposit return. The unit price can fall, and the Financial Claims Scheme does not cover those units."
    ],
    [
     "Buy now pay later providers are best described, in this topic, as:",
@@ -321,7 +321,7 @@ const PRACTICE={
      "Life insurers that pay death claims"
     ],
     1,
-    "BNPL is a form of credit offered through apps, often by non-banks. The likeliest wrong answer is “ADIs that are allowed to take deposits”. BNPL providers do not become banks just because they let you pay later."
+    "Buy now pay later is credit, often offered through an app by a firm that is not a bank. Letting you pay later does not make the provider an ADI."
    ],
    [
     "APRA's job with banks, insurers and super funds is mainly to:",
@@ -332,7 +332,7 @@ const PRACTICE={
      "Collect income tax"
     ],
     2,
-    "APRA is the prudential supervisor. The likeliest wrong answer is “Set each bank's advertised savings rate”. Banks set their own advertised rates. APRA cares whether the institution can keep its promises."
+    "APRA supervises banks for safety. It does not set each bank's advertised savings rate. Banks set those rates themselves."
    ]
   ],
   "short": [
@@ -406,7 +406,7 @@ const PRACTICE={
      "A standard student savings account"
     ],
     2,
-    "The cash rate is the overnight interbank rate. The likeliest wrong answer is “A typical household credit-card balance”. Card rates are set by card issuers and are usually much higher than the cash rate."
+    "The cash rate is the rate on overnight loans between banks. A household credit-card rate is set by the card issuer and is usually much higher."
    ],
    [
     "Who sets the target for the cash rate?",
@@ -417,7 +417,7 @@ const PRACTICE={
      "The RBA Monetary Policy Board"
     ],
     3,
-    "The RBA Board sets the target. The likeliest wrong answer is “The big four banks together”. Banks set their own customer rates. They do not set the cash-rate target."
+    "The RBA Monetary Policy Board sets the cash-rate target. The big four banks set their own customer rates. They do not set the target."
    ],
    [
     "A savings account pays 5%. Inflation is 3%. The approximate real rate is:",
@@ -428,7 +428,7 @@ const PRACTICE={
      "5%"
     ],
     0,
-    "Real ≈ 5% − 3% = 2%. The exact real rate is 1.94%, which is close. The likeliest wrong answer is “8%”, which adds the two rates. Adding would be a nominal-style mix-up, not a real return."
+    "The approximate real rate is 5% − 3% = 2%. Adding the rates gives 8%, which is not a real return. The exact real rate is about 1.94%, close to 2%."
    ],
    [
     "If the RBA raises the cash-rate target, what usually happens next?",
@@ -439,7 +439,7 @@ const PRACTICE={
      "Existing bank loans all become interest-free"
     ],
     1,
-    "A higher cash rate lifts the cost of short-term bank funding. The likeliest wrong answer is “Every shop price falls the following morning”. Prices do not reset overnight. Spending may slow over time, which can ease inflation later."
+    "A higher cash-rate target raises the cost of short-term bank funding, and other rates tend to follow. Shop prices do not all fall the next morning. Spending may slow later."
    ],
    [
     "A risk premium is:",
@@ -450,7 +450,7 @@ const PRACTICE={
      "The Reserve Bank inflation target"
     ],
     2,
-    "Riskier borrowers pay more because default is more likely. The likeliest wrong answer is “Another name for the cash-rate target”. The cash rate is a benchmark. The risk premium is the extra above a safer rate."
+    "A risk premium is the extra interest a riskier borrower pays, because default is more likely. It is not another name for the cash-rate target."
    ],
    [
     "An inverted yield curve means:",
@@ -461,7 +461,7 @@ const PRACTICE={
      "Short-term rates are above long-term rates"
     ],
     3,
-    "The curve slopes down. The likeliest wrong answer is “Long-term rates are above short-term rates”, which is the usual upward slope. Students often reverse the two."
+    "An inverted yield curve slopes down: long-term rates sit below short-term rates. The usual curve slopes up, so reversing that description misses the inversion."
    ],
    [
     "A rise of 0.25 percentage points is the same as:",
@@ -472,7 +472,7 @@ const PRACTICE={
      "25% inflation"
     ],
     0,
-    "One basis point is 0.01 percentage point, so 0.25 percentage points = 25 basis points. The likeliest wrong answer is “A 0.25% rise on the old rate”. From 4.00% to 4.25% is a rise of 0.25 percentage points, which would be about a 6.25% rise relative to 4.00%, not a 0.25% rise."
+    "One basis point is 0.01 percentage point, so 0.25 percentage points is 25 basis points. From 4.00% to 4.25% is not a 0.25% rise on the old rate. That relative rise would be about 6.25%."
    ],
    [
     "Why can two loans with the same term have different interest rates?",
@@ -483,7 +483,7 @@ const PRACTICE={
      "Deposit rates must equal loan rates"
     ],
     1,
-    "Risk premiums differ. The likeliest wrong answer is “The RBA sets a separate cash rate for each person”. There is one cash-rate target. Customer rates still differ with risk, costs and competition."
+    "Customer rates differ because risk premiums, costs and competition differ. The RBA sets one cash-rate target, not a separate cash rate for each person."
    ],
    [
     "The RBA's inflation aim, checked on the RBA site on 22 December 2026, is:",
@@ -494,7 +494,7 @@ const PRACTICE={
      "As high as the Board chooses to set it"
     ],
     2,
-    "The RBA aims to keep inflation between 2% and 3% on average. The likeliest wrong answer is “Exactly zero inflation in every month”. Low and stable inflation is not the same as zero inflation every month. Check the RBA site if the wording of the target changes."
+    "The RBA aims for inflation of 2% to 3% on average over time. That is not a promise of exactly zero inflation in every month. Check the RBA site if the wording changes."
    ],
    [
     "A student says, \"My home-loan rate is the cash rate.\" What is the best correction?",
@@ -505,7 +505,7 @@ const PRACTICE={
      "The bank sets the home-loan rate above the cash rate"
     ],
     3,
-    "The cash rate influences mortgage rates. It is not the rate on the loan contract. The likeliest wrong answer is “The cash rate is always equal to the inflation rate”. The cash rate and inflation are different numbers."
+    "The cash rate influences mortgage rates. It is not the rate written on the home-loan contract, and it is not the same number as the inflation rate."
    ]
   ],
   "short": [
@@ -580,7 +580,7 @@ const PRACTICE={
      "$90.00"
     ],
     3,
-    "I = 900 × 0.05 × 2 = $90.00. The likeliest wrong answer is “$92.25”, which is compound interest for 2 years (900 × 1.05² − 900). Use simple interest when the question says simple."
+    "Simple interest is 900 × 0.05 × 2 = $90.00. The figure $92.25 is compound interest for two years. The question asks for simple interest, so do not compound."
    ],
    [
     "The same $900 grows, with simple interest, to:",
@@ -591,7 +591,7 @@ const PRACTICE={
      "$1,800.00"
     ],
     0,
-    "FV = 900 + 90 = $990.00. The likeliest wrong answer is “$992.25”, the compound future value. Simple future value adds interest only on the principal."
+    "Simple future value adds the interest to the principal: 900 + 90 = $990.00. The figure $992.25 compounds the interest. Simple interest is earned only on the original principal."
    ],
    [
     "$1,400 invested at 4% compounded yearly for 5 years grows to:",
@@ -602,7 +602,7 @@ const PRACTICE={
      "$280.00"
     ],
     1,
-    "FV = 1,400 × 1.04⁵ = 1,400 × 1.216653 = $1,703.31. The likeliest wrong answer is “$1,680.00”, which is simple interest: 1,400 × (1 + 0.04 × 5). The question says compounded, so use (1 + r)ⁿ."
+    "Compound growth is 1,400 × 1.04^5 = 1,400 × 1.216653 = $1,703.31. The figure $1,680.00 is simple interest, 1,400 × (1 + 0.04 × 5). The question says compounded, so use (1 + r) to the power n."
    ],
    [
     "You will receive $4,500 in 2 years. The rate is 6% compounded yearly. The present value is closest to:",
@@ -613,7 +613,7 @@ const PRACTICE={
      "$3,960.00"
     ],
     2,
-    "PV = 4,500 ÷ 1.06² = 4,500 ÷ 1.1236 = $4,004.98. The likeliest wrong answer is “$5,056.20”, which multiplies by 1.06² instead of dividing. Present value must be smaller than the future amount when the rate is positive."
+    "Present value is 4,500 ÷ 1.06^2 = $4,004.98. Multiplying by 1.06^2 gives $5,056.20, which is a future value. With a positive rate, the present value must be smaller than the future amount."
    ],
    [
     "Using the Rule of 72, money at 9% a year roughly doubles in:",
@@ -624,7 +624,7 @@ const PRACTICE={
      "8 years"
     ],
     3,
-    "72 ÷ 9 = 8 years. Check: 1.09⁸ = 1.9926, close to 2. The likeliest wrong answer is “9 years”, which just copies the interest rate."
+    "The Rule of 72 gives 72 ÷ 9 = 8 years. Copying the interest rate gives 9 years, which is not the rule. Check: 1.09^8 is about 1.99, close to double."
    ],
    [
     "Compound interest differs from simple interest because compound interest:",
@@ -635,7 +635,7 @@ const PRACTICE={
      "Always equals the Reserve Bank cash-rate target"
     ],
     0,
-    "Compounding earns interest on interest. The likeliest wrong answer is “Is paid only on the original principal”, which describes simple interest."
+    "Compound interest earns interest on interest already added. Interest paid only on the original principal is simple interest."
    ],
    [
     "If the interest rate rises and the future amount stays the same, present value:",
@@ -646,7 +646,7 @@ const PRACTICE={
      "Becomes equal to the cash rate"
     ],
     1,
-    "A higher rate means money grows faster, so you need less today to hit the same future target. The likeliest wrong answer is “Rises”. Students mix up future value, which rises with the rate, and present value, which falls."
+    "A higher interest rate means you need less money today to reach the same future target, so present value falls. Future value rises with the rate. Mixing those two directions is the usual slip."
    ],
    [
     "$2,500 borrowed for 1 year at 4.5% is repaid as a single amount of:",
@@ -657,7 +657,7 @@ const PRACTICE={
      "$2,545.00"
     ],
     2,
-    "For one year, repayment = 2,500 × 1.045 = $2,612.50. Interest is $112.50. The likeliest wrong answer is “$112.50”, which is only the interest, not the full repayment."
+    "For one year the repayment is 2,500 × 1.045 = $2,612.50. The figure $112.50 is only the interest. The question asks for the full repayment, principal plus interest."
    ],
    [
     "Turn 3.5% into a decimal before you use it. 3.5% is:",
@@ -668,7 +668,7 @@ const PRACTICE={
      "0.035"
     ],
     3,
-    "Divide by 100: 3.5 ÷ 100 = 0.035. The likeliest wrong answer is “0.350”, which is 35%. Using 3.5 in (1 + r) makes the growth factor far too big."
+    "A percent becomes a decimal when you divide by 100: 3.5 ÷ 100 = 0.035. The figure 0.350 is 35%. Putting 3.5 into (1 + r) makes the growth factor far too large."
    ],
    [
     "Discounting means:",
@@ -679,7 +679,7 @@ const PRACTICE={
      "Using only simple interest, never compounding"
     ],
     0,
-    "Discounting is present-value work. The likeliest wrong answer is “Adding interest forward to a present amount”, which is compounding forward to a future value."
+    "Discounting finds the present value of a future amount. Adding interest forward turns a present amount into a future value, which is compounding."
    ],
    [
     "Over a long period, with a positive rate, compound future value is usually:",
@@ -690,7 +690,7 @@ const PRACTICE={
      "Unrelated to time"
     ],
     1,
-    "Interest on interest makes compounding pull ahead. The likeliest wrong answer is “Smaller than simple future value”. After one year the two can match; after several years compound is larger."
+    "After several years, interest on interest makes the compound future value larger than the simple future value. The two can match after one year, but compounding pulls ahead later."
    ],
    [
     "You need $4,800 in 4 years and the rate is 5%. The present value is closest to:",
@@ -701,7 +701,7 @@ const PRACTICE={
      "$3,948.97"
     ],
     3,
-    "PV = 4,800 ÷ 1.05⁴ = 4,800 ÷ 1.215506 = $3,948.97. The likeliest wrong answer is $5,834.43, which multiplies by 1.05⁴ instead of dividing. Present value must be smaller than the future amount when the rate is positive."
+    "Present value is 4,800 ÷ 1.05^4 = 4,800 ÷ 1.215506 = $3,948.97. Multiplying by 1.05^4 gives $5,834.43. When the rate is positive, present value must be smaller than the future amount."
    ],
    [
     "The principal is:",
@@ -712,7 +712,7 @@ const PRACTICE={
      "The inflation rate over the same years"
     ],
     0,
-    "Principal is the starting amount. The likeliest wrong answer is “The interest that starting amount earns”. Interest is what the principal earns, not the principal itself."
+    "Principal is the amount first invested or borrowed. The interest that amount earns is a separate figure."
    ],
    [
     "$3,000 at 4% simple interest for 3 years earns:",
@@ -723,7 +723,7 @@ const PRACTICE={
      "$3,000.00"
     ],
     2,
-    "I = 3,000 × 0.04 × 3 = $360.00. The likeliest wrong answer is $120.00, which uses 1 year only. Remember to multiply by t. $3,360.00 is the future value, not the interest."
+    "Simple interest is 3,000 × 0.04 × 3 = $360.00. Using one year only gives $120.00, and $3,360.00 is the future value, not the interest. Multiply by the number of years."
    ],
    [
     "Which statement is right?",
@@ -734,7 +734,7 @@ const PRACTICE={
      "Present value is always larger than future value"
     ],
     1,
-    "That is the time value of money. The likeliest wrong answer is “A dollar today is worth less than a dollar in five years if interest rates are positive”, which reverses the idea. With a positive rate, today's dollar can grow, so waiting has an opportunity cost."
+    "A dollar today is worth more than a dollar later when the interest rate is positive, because today's dollar can earn interest. Saying today's dollar is worth less reverses the time value of money."
    ]
   ],
   "short": [
@@ -814,7 +814,7 @@ const PRACTICE={
      "Monthly"
     ],
     0,
-    "More compounding periods mean more interest on interest. The likeliest wrong answer is “Monthly”. Monthly is higher than yearly, but daily is higher still."
+    "For the same APR, daily compounding gives the highest EAR, because interest is added more often. Monthly compounding beats yearly, but daily beats monthly."
    ],
    [
     "EAR is the better rate for comparing two accounts because it:",
@@ -825,7 +825,7 @@ const PRACTICE={
      "Is set by the Reserve Bank of Australia"
     ],
     1,
-    "EAR shows the true yearly rate after compounding. The likeliest wrong answer is “Is always a smaller number than the APR”. When compounding is more than once a year, EAR is higher than APR, not lower."
+    "EAR is the yearly rate after compounding, so it is the fair rate for comparing accounts. When interest compounds more than once a year, EAR is higher than APR, not smaller."
    ],
    [
     "7.2% APR compounded quarterly has an EAR of:",
@@ -836,7 +836,7 @@ const PRACTICE={
      "28.80%"
     ],
     2,
-    "EAR = (1 + 0.072/4)⁴ − 1 = (1.018)⁴ − 1 = 7.40%. The likeliest wrong answer is “7.20%”, which just repeats the APR. Quarterly compounding makes EAR a bit higher than 7.2%."
+    "EAR = (1 + 0.072/4)^4 − 1 = 7.40%. Quoting 7.20% just repeats the APR. Quarterly compounding lifts the EAR a little above the APR."
    ],
    [
     "$4,000 at 5% compounded half-yearly for 2 years grows to:",
@@ -847,7 +847,7 @@ const PRACTICE={
      "$4,415.25"
     ],
     3,
-    "m = 2, periods = 4, periodic rate = 0.025. FV = 4,000 × 1.025⁴ = 4,000 × 1.103813 = $4,415.25. The likeliest wrong answer is “$4,410.00”, $4,410.00, which is yearly compounding: 4,000 × 1.05²."
+    "Half-yearly compounding means 4 periods at half of 5%, so 4,000 × 1.025^4 = 4,000 × 1.103813 = $4,415.25. The figure $4,410.00 compounds yearly for 2 years and ignores the half-yearly periods."
    ],
    [
     "Bank A offers 5.2% compounded yearly. Bank B offers 5.1% compounded monthly. For a saver:",
@@ -858,7 +858,7 @@ const PRACTICE={
      "The RBA picks the winner"
     ],
     0,
-    "A's EAR is 5.20%. B's EAR = (1 + 0.051/12)¹² − 1 = 5.22%. The likeliest wrong answer is “A is better, because 5.2% is larger than 5.1%”. Comparing APRs without checking compounding can pick the worse account."
+    "Account B's EAR is about 5.22%, a little above A's 5.20%, so B is better. Comparing 5.2% with 5.1% without checking how often interest compounds can pick the worse account."
    ],
    [
     "A card quotes 19.5% APR compounded daily. The EAR is closest to:",
@@ -869,7 +869,7 @@ const PRACTICE={
      "19.5 × 365"
     ],
     1,
-    "EAR = (1 + 0.195/365)³⁶⁵ − 1 = 21.52%. The likeliest wrong answer is “19.50%”. Daily compounding on a high APR opens a clear gap between APR and EAR."
+    "Daily compounding on 19.5% gives an EAR of about 21.52%. Leaving the answer at 19.50% ignores compounding. On a high APR the gap is easy to see."
    ],
    [
     "To solve for the number of years in FV = PV(1 + i)ⁿ you need:",
@@ -880,7 +880,7 @@ const PRACTICE={
      "The CPI"
     ],
     2,
-    "n = ln(FV ÷ PV) ÷ ln(1 + i). The likeliest wrong answer is “Simple interest only”. Simple interest cannot undo compounding."
+    "To find the number of years, use n = ln(FV ÷ PV) ÷ ln(1 + i). A simple-interest shortcut cannot undo compounding."
    ],
    [
     "$1,800 at 5.4% compounded half-yearly for 3 years grows to:",
@@ -891,7 +891,7 @@ const PRACTICE={
      "$2,112.01"
     ],
     3,
-    "Periods = 6, periodic rate = 0.027. FV = 1,800 × 1.027⁶ = 1,800 × 1.173337 = $2,112.01. The likeliest wrong answer is “$2,107.63”, $2,107.63, which wrongly compounds yearly for 3 years: 1,800 × 1.054³."
+    "Half-yearly compounding for 3 years is 6 periods at half of 5.4%, so 1,800 × 1.027^6 = 1,800 × 1.173337 = $2,112.01. The figure $2,107.63 compounds yearly for 3 years and uses the wrong period count."
    ],
    [
     "$5,000 grows to $6,500 in 4 years. The yearly compound rate is closest to:",
@@ -902,7 +902,7 @@ const PRACTICE={
      "4.00%"
     ],
     0,
-    "i = (6,500 ÷ 5,000)^(1/4) − 1 = 1.3^0.25 − 1 = 6.78%. The likeliest wrong answer is “7.50%”, (6,500 − 5,000) ÷ 5,000 ÷ 4 = 7.50%, which is “7.50%” simple-interest average and ignores compounding."
+    "The compound rate is (6,500 ÷ 5,000)^(1/4) − 1 = 6.78%. Dividing the total gain by 4 gives 7.50%, which is a simple-interest average and ignores compounding."
    ],
    [
     "$3,000 grows to $4,500 at 3.6% compounded yearly. The time needed is closest to:",
@@ -913,7 +913,7 @@ const PRACTICE={
      "50 years"
     ],
     1,
-    "n = ln(4,500 ÷ 3,000) ÷ ln(1.036) = ln(1.5) ÷ ln(1.036) = 11.46 years. The likeliest wrong answer is “13.89 years”, (4,500 − 3,000) ÷ 3,000 ÷ 0.036 = 13.89 years, the simple-interest shortcut."
+    "The time is ln(4,500 ÷ 3,000) ÷ ln(1.036) = 11.46 years. The figure 13.89 years uses the simple-interest shortcut and ignores compounding."
    ],
    [
     "APR is:",
@@ -924,7 +924,7 @@ const PRACTICE={
      "A dividend paid on ordinary shares"
     ],
     2,
-    "APR is the headline yearly rate. The likeliest wrong answer is “Always the same yearly figure as the EAR”. APR equals EAR only when interest compounds once a year."
+    "APR is the advertised yearly rate. It equals EAR only when interest compounds once a year. With more frequent compounding, the two rates differ."
    ],
    [
     "If you use r/m in the future-value formula, the exponent must be:",
@@ -935,7 +935,7 @@ const PRACTICE={
      "r × n"
     ],
     0,
-    "Monthly compounding for 3 years is 36 periods, not 3. The likeliest wrong answer is “n only”. Leaving the exponent as n is a common error."
+    "If the formula uses the monthly rate, the exponent must be the number of months. Leaving the exponent as the number of years undercounts the periods. Three years of monthly compounding is 36 periods."
    ],
    [
     "9% APR compounded quarterly has EAR closest to:",
@@ -946,7 +946,7 @@ const PRACTICE={
      "36.00%"
     ],
     1,
-    "EAR = (1.0225)⁴ − 1 = 9.31%. The likeliest wrong answer is “9.00%”, the APR itself."
+    "EAR = 1.0225^4 − 1 = 9.31%. Quoting 9.00% just repeats the APR. Quarterly compounding lifts the EAR above the APR."
    ],
    [
     "6% APR compounded quarterly has an EAR closest to:",
@@ -957,7 +957,7 @@ const PRACTICE={
      "6.14%"
     ],
     3,
-    "EAR = (1 + 0.06 ÷ 4)⁴ − 1 = 1.015⁴ − 1 = 6.14%. The likeliest wrong answer is 6.00%, which is the APR itself. Quarterly compounding lifts the EAR above the APR."
+    "EAR = (1 + 0.06/4)^4 − 1 = 6.14%. Quoting 6.00% is the APR itself. Quarterly compounding lifts the EAR above the APR."
    ],
    [
     "$2,000 grows to $2,800 in 5 years. A student computes (2,800 − 2,000) ÷ 2,000 ÷ 5 = 8.00%. What is wrong?",
@@ -968,7 +968,7 @@ const PRACTICE={
      "The five years should be left out of the rate"
     ],
     2,
-    "Compound growth is not a straight-line average. i = (2,800 ÷ 2,000)^(1/5) − 1 = 1.4^0.2 − 1 = 6.96%. The likeliest wrong answer is “Nothing is wrong; 8.00% is the compound rate”. The 8.00% figure treats the gain as simple interest."
+    "Compound growth is not a straight-line average. The rate is (2,800 ÷ 2,000)^(1/5) − 1 = 6.96%. The 8.00% figure treats the gain as simple interest."
    ]
   ],
   "short": [
@@ -1051,7 +1051,7 @@ const PRACTICE={
      "Become zero"
     ],
     1,
-    "Price and yield move in opposite directions. The likeliest wrong answer is “Rise”. Students treat bonds like shares that \"go up with the economy\". A higher yield makes the old fixed coupons less attractive, so the price falls."
+    "When market yields rise, prices of existing bonds usually fall. Expecting the price to rise treats a bond like a share that always moves with the economy. An old fixed coupon is less attractive when new yields are higher."
    ],
    [
     "The fixed interest payment on a bond is called the:",
@@ -1062,7 +1062,7 @@ const PRACTICE={
      "Premium"
     ],
     2,
-    "Bonds pay coupons. The likeliest wrong answer is “Dividend”. Dividends are paid on shares, and they are not a fixed promise in the same way."
+    "The fixed interest payment on a bond is the coupon. A dividend is paid on a share, and it is not a fixed promise in the same way."
    ],
    [
     "A $1,000 zero-coupon bond due in 2 years, with a 5% yield, is worth:",
@@ -1073,7 +1073,7 @@ const PRACTICE={
      "$907.03"
     ],
     3,
-    "Price = 1,000 ÷ 1.05² = 1,000 ÷ 1.1025 = $907.03. The likeliest wrong answer is “$1,102.50”, which multiplies instead of dividing."
+    "A zero-coupon price is 1,000 ÷ 1.05^2 = $907.03. Multiplying by 1.05^2 gives $1,102.50, which moves the cash flow the wrong way. Future cash is discounted back, not grown forward."
    ],
    [
     "A $2,000 face-value bond has a 3.5% coupon rate. The annual coupon is:",
@@ -1084,7 +1084,7 @@ const PRACTICE={
      "$3.50"
     ],
     0,
-    "Coupon = 0.035 × 2,000 = $70.00. The likeliest wrong answer is “$35.00”, which uses 3.5% of $1,000 and forgets the $2,000 face value."
+    "The annual coupon is 0.035 × 2,000 = $70.00. Taking 3.5% of $1,000 gives $35.00 and ignores the $2,000 face value."
    ],
    [
     "Current yield equals:",
@@ -1095,7 +1095,7 @@ const PRACTICE={
      "The cash-rate target set by the Reserve Bank"
     ],
     1,
-    "Current yield uses today's market price. The likeliest wrong answer is “The yearly coupon divided by face value”, which is the coupon rate. If the price is not equal to face value, the two rates differ."
+    "Current yield is the yearly coupon divided by today's market price. Dividing by face value gives the coupon rate. The two rates differ when the price is not equal to face value."
    ],
    [
     "A bond pays a $40 coupon and sells for $960. Current yield is:",
@@ -1106,7 +1106,7 @@ const PRACTICE={
      "24.00%"
     ],
     2,
-    "40 ÷ 960 × 100 = 4.17%. The likeliest wrong answer is “4.00%”, which is 40 ÷ 1,000, which uses face value instead of the $960 price."
+    "Current yield is 40 ÷ 960 × 100 = 4.17%. The figure 4.00% is 40 ÷ 1,000, which uses face value instead of the $960 price."
    ],
    [
     "You buy a bond for $980, receive a $40 coupon and sell it for $1,025. Holding period return is:",
@@ -1117,7 +1117,7 @@ const PRACTICE={
      "8.67%"
     ],
     3,
-    "HPR = (1,025 − 980 + 40) ÷ 980 × 100 = 85 ÷ 980 × 100 = 8.67%. The likeliest wrong answer is “4.08%”, which is 40 ÷ 980, which counts only the coupon and ignores the $45 capital gain."
+    "Holding-period return is (1,025 − 980 + 40) ÷ 980 × 100 = 8.67%. The figure 4.08% counts only the coupon and leaves out the $45 capital gain."
    ],
    [
     "Who issues Commonwealth government bonds in Australia?",
@@ -1128,7 +1128,7 @@ const PRACTICE={
      "Each state treasury corporation in Australia"
     ],
     0,
-    "The AOFM issues Commonwealth bonds. The likeliest wrong answer is the ASX. The ASX is a market where securities can trade. It is not the Commonwealth's debt office. State treasuries issue their own bonds, called semis, not Commonwealth bonds."
+    "The Australian Office of Financial Management issues Commonwealth government bonds. The ASX is a market where securities trade. State treasuries issue their own bonds, not Commonwealth bonds."
    ],
    [
     "A lower credit rating usually means investors demand:",
@@ -1139,7 +1139,7 @@ const PRACTICE={
      "A government guarantee"
     ],
     1,
-    "More default risk means a higher required yield, so a lower price for a given coupon. The likeliest wrong answer is “A lower yield”. Safer borrowers, such as the Commonwealth, usually borrow at lower yields."
+    "A lower credit rating means more default risk, so investors demand a higher yield. A lower yield is what safer borrowers, such as the Commonwealth, usually pay."
    ],
    [
     "If a bond's coupon rate equals the market yield, the bond sells:",
@@ -1150,7 +1150,7 @@ const PRACTICE={
      "Only on the money market, whatever the maturity"
     ],
     2,
-    "When coupon rate equals yield, present value equals face value. The likeliest wrong answer is “Far above face value”. A premium appears when the coupon rate is above the yield, not when they are equal."
+    "When the coupon rate equals the market yield, the bond sells at face value. A price far above face value appears when the coupon rate is above the yield, not when the two rates are equal."
    ]
   ],
   "short": [
@@ -1223,7 +1223,7 @@ const PRACTICE={
      "The cash-rate target set by the RBA"
     ],
     2,
-    "An initial public offering is a primary-market sale. The likeliest wrong answer is “Daily resale of existing shares on the ASX”. Later ASX trades are the secondary market. The company does not receive that resale money."
+    "An IPO is the first sale of new shares, so it is a primary-market sale. Daily resale of existing shares on the ASX is the secondary market. The company does not receive that resale money."
    ],
    [
     "You own 180 shares that pay $1.25 each. Dividend income is:",
@@ -1234,7 +1234,7 @@ const PRACTICE={
      "$225.00"
     ],
     3,
-    "180 × 1.25 = $225.00. The likeliest wrong answer is “$180.00”, which copies the number of shares and ignores the dividend per share."
+    "The dividend is 180 × 1.25 = $225.00. Quoting $180.00 copies the number of shares and ignores the dividend per share."
    ],
    [
     "A share falls from $64 to $56. The percentage price change is:",
@@ -1245,7 +1245,7 @@ const PRACTICE={
      "-14.29%"
     ],
     0,
-    "(56 - 64) ÷ 64 × 100 = -8 ÷ 64 × 100 = -12.50%. The likeliest wrong answer is “-14.29%”, -8 ÷ 56, which uses the end price as the base. Keep the minus sign, and use the start price."
+    "The return is (56 − 64) ÷ 64 × 100 = −12.50%. Dividing by 56 gives −14.29%, which uses the end price as the base. Keep the minus sign, and divide by the start price."
    ],
    [
     "Dividend yield uses:",
@@ -1256,7 +1256,7 @@ const PRACTICE={
      "The cash rate"
     ],
     1,
-    "Current dividend yield = dividend ÷ today's price. The likeliest wrong answer is “The price you paid years ago”. Dividend ÷ purchase price is yield on cost, a different figure."
+    "Dividend yield uses today's price, not the price paid years ago. Dividend divided by the old purchase price is yield on cost, which is a different figure."
    ],
    [
     "Buy at $28, receive $0.90, sell at $31. HPR is:",
@@ -1267,7 +1267,7 @@ const PRACTICE={
      "0.90%"
     ],
     2,
-    "(31 − 28 + 0.90) ÷ 28 × 100 = 3.90 ÷ 28 × 100 = 13.93%. The likeliest wrong answer is “10.71%”, (31 − 28) ÷ 28, which leaves out the dividend."
+    "The price gain is 31 − 28 = $3.90, so total return is (3.90 + 0.90) ÷ 28 × 100 = 13.93%. The figure 10.71% counts only the price rise and leaves out the dividend."
    ],
    [
     "Share price $48, EPS $3.00. P/E is:",
@@ -1278,7 +1278,7 @@ const PRACTICE={
      "16.00"
     ],
     3,
-    "48 ÷ 3.00 = 16.00. The likeliest wrong answer is “0.06”, 3 ÷ 48, which turns the ratio upside down."
+    "P/E is 48 ÷ 3.00 = 16. The figure 0.06 is 3 ÷ 48, which turns the ratio upside down."
    ],
    [
     "If a company fails, shareholders are paid:",
@@ -1289,7 +1289,7 @@ const PRACTICE={
      "Only if they hold bonds"
     ],
     0,
-    "Lenders have the first legal claim. Shareholders own what is left. The likeliest wrong answer is “First, before lenders”. That leftover claim is one reason shares are riskier and investors expect higher returns."
+    "If the company is wound up, lenders are paid before shareholders. Putting shareholders first reverses that order. The leftover claim is one reason shares are riskier."
    ],
    [
     "The S&P/ASX 200 tracks:",
@@ -1300,7 +1300,7 @@ const PRACTICE={
      "The Reserve Bank cash-rate target"
     ],
     1,
-    "It is a share-market index of 200 large listed companies. The likeliest wrong answer is “Commonwealth and state government bonds only”. Bond yields are a different market."
+    "The S&P/ASX 200 is a share-market index of 200 large listed companies. It is not a list of Commonwealth and state government bonds."
    ],
    [
     "A franking credit:",
@@ -1311,7 +1311,7 @@ const PRACTICE={
      "Is a short-term payday loan from a lender"
     ],
     2,
-    "Imputation gives shareholders credit for tax the company has already paid. The likeliest wrong answer is “Is the brokerage fee charged on an ASX trade”. A franking credit is a tax idea, not a brokerage fee."
+    "A franking credit gives the shareholder credit for company tax already paid. It is not the brokerage fee charged on an ASX trade."
    ],
    [
     "Capital gain on a share is:",
@@ -1322,7 +1322,7 @@ const PRACTICE={
      "The selling price minus the purchase price"
     ],
     3,
-    "Capital gain is the price rise. The likeliest wrong answer is “Only the dividend the share has paid you”. Total return can include both a capital gain and a dividend. A capital gain is only the price part."
+    "A capital gain is the rise in the share price. A dividend is a separate payment. Total return can include both, but the capital gain is only the price part."
    ]
   ],
   "short": [
@@ -1401,7 +1401,7 @@ const PRACTICE={
      "Unsystematic risk that is specific to a firm"
     ],
     3,
-    "Firm-specific risk can cancel out across many holdings. The likeliest wrong answer is “Systematic risk that hits the whole market”. Systematic risk hits the whole market, so diversification cannot remove it."
+    "Diversification can remove firm-specific risk, because losses in one holding can be offset by others. Systematic risk hits the whole market, so spreading holdings does not remove it."
    ],
    [
     "A share with beta 1.6 tends to:",
@@ -1412,7 +1412,7 @@ const PRACTICE={
      "Earn a fixed return of exactly 1.6% a year"
     ],
     0,
-    "Beta measures sensitivity to the market. The likeliest wrong answer is “Earn a fixed return of exactly 1.6% a year”. Beta is not itself a percentage return."
+    "Beta measures how much a share tends to move with the market. It is not a fixed return of 1.6% a year."
    ],
    [
     "Returns 14%, 5% and -6% have probabilities 0.35, 0.40 and 0.25. Expected return is:",
@@ -1423,7 +1423,7 @@ const PRACTICE={
      "6.00%"
     ],
     1,
-    "0.35 × 14 + 0.40 × 5 + 0.25 × (-6) = 4.90 + 2.00 + (-1.50) = 5.40%. The likeliest wrong answer is “4.33%”, (14 + 5 - 6) ÷ 3 = 4.33%, the unweighted average."
+    "The pieces are 0.35 × 14 = 4.9, 0.40 × 5 = 2.0 and 0.25 × (-6) = -1.5, so expected return is 4.9 + 2.0 - 1.5 = 5.40%. The figure 4.33% is the plain average of the three returns, which ignores the probabilities."
    ],
    [
     "70% in an asset with E(R) 8% and 30% in an asset with E(R) 3%. Portfolio E(R) is:",
@@ -1434,7 +1434,7 @@ const PRACTICE={
      "11.00%"
     ],
     2,
-    "0.70 × 8 + 0.30 × 3 = 5.60 + 0.90 = 6.50%. The likeliest wrong answer is “5.50%”, (8 + 3) ÷ 2 = 5.50%, which ignores the weights."
+    "The pieces are 0.70 × 8 = 5.6 and 0.30 × 3 = 0.9, so portfolio expected return is 5.6 + 0.9 = 6.50%. The figure 5.50% is (8 + 3) ÷ 2, which ignores the weights. More money is in the asset that returns 8%."
    ],
    [
     "rf = 4%, Rm = 10%, beta = 0.8. CAPM required return is:",
@@ -1445,7 +1445,7 @@ const PRACTICE={
      "8.80%"
     ],
     3,
-    "4 + 0.8 × (10 − 4) = 4 + 0.8 × 6 = 8.80%. The likeliest wrong answer is “12.00%”, 4 + 0.8 × 10, which uses the market return instead of the market risk premium."
+    "CAPM gives 4 + 0.8 × (10 − 4) = 8.80%. The figure 12.00% uses 4 + 0.8 × 10, which multiplies beta by the market return instead of the market risk premium."
    ],
    [
     "Standard deviation is used here as a measure of:",
@@ -1456,7 +1456,7 @@ const PRACTICE={
      "The face value printed on a company bond"
     ],
     0,
-    "A higher standard deviation means more volatility. The likeliest wrong answer is “The overnight cash rate set by the RBA”. Standard deviation is a risk measure, not an interest rate."
+    "Standard deviation measures how widely returns swing around the average. It is not the overnight cash rate, a dividend yield, or a bond's face value."
    ],
    [
     "Why does the market not reward unsystematic risk?",
@@ -1467,7 +1467,7 @@ const PRACTICE={
      "Because every bond is assumed to have a beta of zero"
     ],
     1,
-    "Only risk that cannot be diversified away earns a premium. The likeliest wrong answer is “Because firm-specific risk does not really exist”. Firm-specific risk is real for someone who holds only one share."
+    "The market does not reward unsystematic risk because investors can remove it by diversifying. Firm-specific risk is still real for someone who holds only one share."
    ],
    [
     "You invest $8,000 at an expected return of 6.5%. Expected dollar return is:",
@@ -1478,7 +1478,7 @@ const PRACTICE={
      "$52.00"
     ],
     2,
-    "0.065 × 8,000 = $520.00. The likeliest wrong answer is “$52.00”, which drops a zero. Turn 6.5% into 0.065 first."
+    "The expected dollar return is 0.065 × 8,000 = $520.00. The figure $52.00 drops a zero. Turn 6.5% into 0.065 before multiplying."
    ],
    [
     "Cash, bonds and shares, ranked from lower to higher typical risk and expected return, are usually:",
@@ -1489,7 +1489,7 @@ const PRACTICE={
      "Cash, bonds, shares"
     ],
     3,
-    "The usual ladder is cash, then bonds, then shares. The likeliest wrong answer is “Shares, bonds, cash”, which reverses the ladder."
+    "From lower to higher typical risk and expected return, the usual order is cash, then bonds, then shares. Reversing that order puts the riskiest asset first."
    ],
    [
     "Two assets that always move together have correlation +1. Diversification then:",
@@ -1500,7 +1500,7 @@ const PRACTICE={
      "Sets beta to zero"
     ],
     0,
-    "If they move exactly together, mixing them does not cancel swings. The likeliest wrong answer is “Removes all risk”. Diversification helps when returns do not move in lockstep."
+    "If two assets move exactly together, mixing them does not cancel the swings. Diversification helps when returns do not move in lockstep. It does not remove all risk."
    ]
   ],
   "short": [
@@ -1576,7 +1576,7 @@ const PRACTICE={
      "Become equal to the US dollar"
     ],
     0,
-    "A$1 now buys fewer US dollars. The likeliest wrong answer is “Appreciated”. Students often think a smaller number means the dollar got stronger. For AUD/USD, a smaller number is a weaker AUD."
+    "AUD/USD fell from 0.7200 to 0.6800, so one Australian dollar buys fewer US dollars. The AUD has depreciated. A smaller quoted number means a weaker AUD, not a stronger one."
    ],
    [
     "AUD/USD is 0.6000. US$900 costs:",
@@ -1587,7 +1587,7 @@ const PRACTICE={
      "A$0.60"
     ],
     1,
-    "AUD = 900 ÷ 0.6000 = A$1,500.00. The likeliest wrong answer is “A$540.00”, 900 × 0.6000 = 540, which multiplies when you should divide."
+    "To buy US$900 at 0.6000, divide: 900 ÷ 0.6000 = A$1,500.00. Multiplying gives A$540.00, which turns the amount into the wrong currency."
    ],
    [
     "A$480 at AUD/USD 0.6250 buys:",
@@ -1598,7 +1598,7 @@ const PRACTICE={
      "US$0.6250"
     ],
     2,
-    "Foreign amount = 480 × 0.6250 = US$300.00. The likeliest wrong answer is “US$768.00”, 480 ÷ 0.6250 = 768, which divides when you should multiply."
+    "To change A$480 into US dollars at 0.6250, multiply: 480 × 0.6250 = US$300.00. Dividing gives US$768.00, which is the wrong direction."
    ],
    [
     "AUD/USD is 0.6800 and USD/JPY is 142.00. AUD/JPY is:",
@@ -1609,7 +1609,7 @@ const PRACTICE={
      "96.56"
     ],
     3,
-    "0.6800 × 142.00 = 96.56. The likeliest wrong answer is “208.82”, 142 ÷ 0.68 = 208.82, which flips the wrong way."
+    "A yen amount from Australian dollars uses the cross rate: 0.6800 × 142.00 = 96.56 yen per Australian dollar. Dividing 142 by 0.68 gives 208.82 and flips the rate."
    ],
    [
     "If the AUD depreciates, imported goods priced in foreign currency usually:",
@@ -1620,7 +1620,7 @@ const PRACTICE={
      "Become free"
     ],
     0,
-    "You need more AUD to buy the same foreign currency. The likeliest wrong answer is “Cost fewer Australian dollars”, which describes an appreciation."
+    "If the AUD depreciates, imported goods priced in foreign currency usually cost more Australian dollars. Costing fewer Australian dollars is what happens when the AUD appreciates."
    ],
    [
     "The bid-ask spread is:",
@@ -1631,7 +1631,7 @@ const PRACTICE={
      "The inflation target used by the Reserve Bank"
     ],
     1,
-    "Dealers buy at the bid and sell at the ask. The likeliest wrong answer is “The overnight cash rate set by the RBA”. The spread is a currency-dealing margin, not the cash rate."
+    "The bid-ask spread is the gap between the price a dealer pays and the price the dealer charges. It is not the overnight cash rate set by the RBA."
    ],
    [
     "Higher Australian interest rates, compared with other countries, are most likely to:",
@@ -1642,7 +1642,7 @@ const PRACTICE={
      "Close the foreign exchange market for a day"
     ],
     2,
-    "Investors may buy Australian assets and need AUD to do it. The likeliest wrong answer is “Reduce foreign investors' demand for the AUD”. Higher rates more often support demand for the currency, though other forces can still move the rate."
+    "If Australian interest rates rise relative to overseas rates, foreign investors may buy Australian assets and need AUD to do it. That raises demand for the AUD, rather than reducing it."
    ],
    [
     "The AUD has floated since:",
@@ -1653,7 +1653,7 @@ const PRACTICE={
      "December 1983"
     ],
     3,
-    "The dollar was floated in December 1983. The likeliest wrong answer is February 1966, when decimal currency began. That is not the float date. Federation in 1901 is not the float date either."
+    "The Australian dollar was floated in December 1983. February 1966 is when decimal currency began, and 1901 is Federation. Neither date is the float."
    ],
    [
     "A$1 buys fewer euros than last month. Against the euro, the AUD has:",
@@ -1664,7 +1664,7 @@ const PRACTICE={
      "Left the float"
     ],
     0,
-    "Depreciation means the currency buys less foreign money. The likeliest wrong answer is “Appreciated”. Appreciation would mean A$1 buys more euros."
+    "If the AUD buys fewer euros than last month, the AUD has depreciated against the euro. Appreciation would mean one Australian dollar buys more euros."
    ],
    [
     "Why might a student care about AUD/USD?",
@@ -1675,7 +1675,7 @@ const PRACTICE={
      "It stays the same from one month to the next"
     ],
     1,
-    "Many online prices and trips are billed in foreign currency. The likeliest wrong answer is “It changes costs only for mining companies”. Households feel exchange-rate moves too, not only exporters."
+    "Exchange-rate moves matter to households because many online prices, imports and overseas trips are billed in foreign currency. The effect is not limited to mining companies."
    ]
   ],
   "short": [
@@ -1758,7 +1758,7 @@ const PRACTICE={
      "Use the card for an overseas purchase"
     ],
     1,
-    "Pay less than the full closing balance and interest is charged. The likeliest wrong answer is “Pay at least the minimum by the due date”. The minimum stops you being late. It does not keep the interest-free days."
+    "Interest-free days usually apply only when you pay the full closing balance by the due date. Paying the minimum stops you being late. It does not keep the interest-free period."
    ],
    [
     "You owe $900 on a card at 21% a year, with no interest-free days. Interest for 15 days is closest to:",
@@ -1769,7 +1769,7 @@ const PRACTICE={
      "$0.21"
     ],
     2,
-    "900 × 0.21 ÷ 365 × 15 = $7.77. The likeliest wrong answer is “$189.00”, 900 × 0.21 = $189, which is a full year's interest, not interest for 15 days."
+    "Interest for 15 days is 900 × 0.21 ÷ 365 × 15 = $7.77. The figure $189.00 is a full year's interest. The question asks for 15 days, so divide by 365 and multiply by 15."
    ],
    [
     "A $3,600 loan at 8% a year, repaid monthly for 24 months, has a repayment closest to:",
@@ -1780,7 +1780,7 @@ const PRACTICE={
      "$162.82"
     ],
     3,
-    "r = 0.08 ÷ 12 = 0.006667, n = 24. Repayment = 3,600 × 0.006667 ÷ (1 − 1.006667^(−24)) = $162.82. The likeliest wrong answer is “$150.00”, 3,600 ÷ 24 = $150, which ignores interest."
+    "The monthly repayment on $3,600 at 8% for 24 months is about $162.82. Dividing 3,600 by 24 gives $150.00, which ignores interest. The loan costs more than the amount borrowed."
    ],
    [
     "Total cost of credit is:",
@@ -1791,7 +1791,7 @@ const PRACTICE={
      "The unused part of the card credit limit"
     ],
     0,
-    "Cost of credit is what you pay on top of the amount borrowed. The likeliest wrong answer is “The original amount of money borrowed”. The amount borrowed is not itself the cost."
+    "The cost of credit is the interest and fees paid on top of the amount borrowed. The amount borrowed itself is not the cost."
    ],
    [
     "The maximum establishment fee on a payday loan is:",
@@ -1802,7 +1802,7 @@ const PRACTICE={
      "Zero, because payday loans charge only interest"
     ],
     1,
-    "Moneysmart states the establishment fee cap is 20%, and the monthly fee cap is 4%. The likeliest wrong answer is “4% of the amount borrowed”, which is the monthly fee, not the up-front fee. Payday loans charge fees, not interest."
+    "On a payday loan the establishment fee is capped at 20% of the amount borrowed. The 4% figure is the monthly fee, not the up-front fee. Check the current caps on Moneysmart."
    ],
    [
     "A $700 payday loan over 4 months, at the maximum fees, costs in total:",
@@ -1813,7 +1813,7 @@ const PRACTICE={
      "$112.00"
     ],
     2,
-    "Establishment fee = 0.20 × 700 = $140. Monthly fees = 0.04 × 700 × 4 = $112. Total repaid = 700 + 140 + 112 = $952. The likeliest wrong answer is “$700.00”. You repay more than you borrowed."
+    "Fees on a $700 payday loan over 4 months are $140 + $112, so the total repaid is $952. Quoting $700 ignores the fees. You repay more than you borrowed."
    ],
    [
     "Since 10 June 2025, buy now pay later providers in Australia must:",
@@ -1824,7 +1824,7 @@ const PRACTICE={
      "Hold a credit licence and be members of AFCA"
     ],
     3,
-    "ASIC states that from 10 June 2025 BNPL is regulated credit, with licensing and AFCA membership rules. The likeliest wrong answer is “Charge interest on every buy now pay later plan”. Many BNPL plans still charge fees rather than interest. Interest-free does not mean cost-free."
+    "From 10 June 2025, buy now pay later providers must meet credit licensing rules, including AFCA membership. That does not mean every plan charges interest. Many plans charge fees instead, and a plan with no interest can still have a cost."
    ],
    [
     "A comparison rate is useful because it:",
@@ -1835,7 +1835,7 @@ const PRACTICE={
      "Is set for each loan by the Reserve Bank"
     ],
     0,
-    "The comparison rate helps you compare fixed-term loans. It is for those loans, not for credit cards. The likeliest wrong answer is “Is always lower than the advertised interest rate”. Fees can make the comparison rate higher than the advertised rate, not lower."
+    "The comparison rate includes the interest rate and most fees, so it can be higher than the advertised rate, not always lower. It is meant for fixed-term loans, not as a credit-card rule."
    ],
    [
     "You can get a free credit report:",
@@ -1846,7 +1846,7 @@ const PRACTICE={
      "Never"
     ],
     1,
-    "Moneysmart says you have a right to a free credit report every 3 months. The likeliest wrong answer is “Only once in your life”. Checking once is not enough if details can change."
+    "You can get a free credit report every 3 months. It is not limited to once in your life. Check again if your details may have changed."
    ],
    [
     "Under responsible lending, a licensed lender must not:",
@@ -1857,7 +1857,7 @@ const PRACTICE={
      "Give a written assessment if the borrower asks"
     ],
     2,
-    "The lender must ask, check and assess. It must not provide unsuitable credit. The likeliest wrong answer is “Ask the borrower about income and expenses”, which is something the lender must do, not something it must avoid."
+    "Under responsible lending, the lender must not provide credit that is unsuitable. Asking about income and expenses is something the lender must do, not something it must avoid."
    ]
   ],
   "short": [
@@ -1937,7 +1937,7 @@ const PRACTICE={
      "Treasury and the big four banks"
     ],
     2,
-    "APRA is the prudential peak and ASIC is the conduct peak. The likeliest wrong answer is “The RBA and the ATO”. The RBA is the central bank. It is not one of the twin peaks."
+    "The twin peaks are APRA and ASIC. The RBA is the central bank, and the ATO collects tax. Neither of those is one of the twin peaks."
    ],
    [
     "A bank may not have enough capital to cover likely loan losses. Who should act first on that safety issue?",
@@ -1948,7 +1948,7 @@ const PRACTICE={
      "APRA"
     ],
     3,
-    "Capital and safety are prudential issues. The likeliest wrong answer is “ASIC”. ASIC handles conduct, advice and markets, not the core capital buffer."
+    "A bank's capital buffer is a prudential issue, so APRA leads. ASIC handles conduct, advice and markets, not the core capital rule."
    ],
    [
     "An adviser pushes a product because of a hidden commission. Which regulator's job is this?",
@@ -1959,7 +1959,7 @@ const PRACTICE={
      "The AOFM"
     ],
     0,
-    "Advice and conduct are ASIC's job. The likeliest wrong answer is “APRA”. APRA asks whether the institution is financially sound, not whether one sales talk was fair."
+    "Unfair sales advice is a conduct issue, so ASIC leads. APRA asks whether the institution is financially sound, not whether one sales conversation was fair."
    ],
    [
     "The Council of Financial Regulators includes:",
@@ -1970,7 +1970,7 @@ const PRACTICE={
      "Only the largest superannuation funds"
     ],
     1,
-    "Those four bodies meet as the Council of Financial Regulators. The likeliest wrong answer is “Only the competition regulator, the ACCC”. The ACCC looks after competition law. It is not a member of that council."
+    "The Council of Financial Regulators brings together the RBA, APRA, ASIC and Treasury. The ACCC looks after competition law and is not a member of that council."
    ],
    [
     "You have $400,000 in one ADI. How much is covered by the FCS?",
@@ -1981,7 +1981,7 @@ const PRACTICE={
      "Nothing, because the balance is large"
     ],
     2,
-    "Cover is up to $250,000 per account holder per ADI. The likeliest wrong answer is “$400,000”. The whole balance is not guaranteed. The amount above the cap is $150,000, which is the option “$150,000”, but the question asks how much is covered."
+    "The Financial Claims Scheme covers deposits up to $250,000 per account holder per ADI. A $400,000 balance is not covered in full. The uncovered part is $150,000, but the question asks how much is covered."
    ],
    [
     "The FCS covers:",
@@ -1992,7 +1992,7 @@ const PRACTICE={
      "Eligible deposits at Australian ADIs"
     ],
     3,
-    "The FCS is a deposit and general-insurance safety net, not an investment guarantee. The likeliest wrong answer is “Units held in a superannuation fund”. Super is not an FCS deposit, even though APRA supervises most super funds."
+    "The Financial Claims Scheme protects eligible deposits and some general-insurance claims. Units in a super fund are not an FCS deposit, even though APRA supervises most super funds."
    ],
    [
     "The Hayne Royal Commission is remembered in this topic mainly because it:",
@@ -2003,7 +2003,7 @@ const PRACTICE={
      "Created the S&P/ASX 200 share-market index"
     ],
     0,
-    "The commission looked at misconduct in banking, super and insurance. The likeliest wrong answer is “Took over the Reserve Bank and set the cash rate”. The cash rate is an RBA decision, not a royal commission finding."
+    "The banking royal commission examined misconduct in banking, super and insurance. It did not take over the Reserve Bank or set the cash rate."
    ],
    [
     "A customer cannot fix a problem with a bank and wants a free external complaint path. The usual next step taught in this course is:",
@@ -2014,7 +2014,7 @@ const PRACTICE={
      "The share registry only"
     ],
     1,
-    "AFCA is the free external dispute scheme for many finance complaints. The likeliest wrong answer is “The AOFM”. The AOFM issues Commonwealth bonds. It does not hear bank-customer complaints."
+    "AFCA is the free external dispute scheme for many complaints about banks, insurers and super funds. The AOFM issues Commonwealth bonds. It does not hear those complaints."
    ],
    [
     "Which statement is right?",
@@ -2025,7 +2025,7 @@ const PRACTICE={
      "The ACCC is the prudential regulator of banks"
     ],
     2,
-    "System stability and payments are RBA roles. The likeliest wrong answer is “The ACCC is the prudential regulator of banks”. The ACCC enforces competition and consumer law. APRA is the prudential regulator."
+    "Keeping the financial system stable and the payments system working are RBA roles. The ACCC enforces competition and consumer law. APRA, not the ACCC, is the prudential regulator of banks."
    ],
    [
     "Why does Australia regulate banks more tightly than many ordinary shops?",
@@ -2036,7 +2036,7 @@ const PRACTICE={
      "Banks borrow short and lend long, so trust matters"
     ],
     3,
-    "Depositors can ask for money back quickly, while loans last for years. The likeliest wrong answer is “Banks never face a sudden loss of depositor trust”. The reason is safety and fair treatment, not branding."
+    "Depositors can ask for money back quickly, while many loans last for years. That mismatch is why safety rules matter. Banks can face a sudden loss of depositor trust."
    ]
   ],
   "short": [
@@ -2117,7 +2117,7 @@ const PRACTICE={
      "Provide money for retirement"
     ],
     3,
-    "Super is long-term retirement saving. The likeliest wrong answer is “Pay this week's rent”. You generally cannot withdraw it for ordinary bills before a condition of release."
+    "Super is long-term saving for retirement. It is not money you can usually take out to pay this week's rent. Access generally needs a condition of release."
    ],
    [
     "A worker earns $500 of qualifying earnings in a week. At a 12% super guarantee, the employer contribution is:",
@@ -2128,7 +2128,7 @@ const PRACTICE={
      "$50.00"
     ],
     0,
-    "$500 × 0.12 = $60.00. The likeliest wrong answer is “$50.00”, which uses 10%. The ATO rate checked on 22 December 2026 is 12%. Confirm the current rate on the ATO site."
+    "Employer super on $500 of qualifying earnings is 500 × 0.12 = $60.00. The figure $50.00 uses 10%. The rate checked on 22 December 2026 is 12%. Confirm the current rate on the ATO site."
    ],
    [
     "Qualifying earnings for a year are $36,000. Employer super at 12% is $4,320. Contributions tax at 15% is:",
@@ -2139,7 +2139,7 @@ const PRACTICE={
      "$36,000.00"
     ],
     1,
-    "$4,320 × 0.15 = $648.00. The amount left to invest is $3,672.00, which is the option “$3,672.00”, but the question asks for the tax. The likeliest wrong answer is “$3,672.00”."
+    "Contributions tax is 4,320 × 0.15 = $648.00. The figure $3,672.00 is the amount left to invest after tax. The question asks for the tax, not the amount left."
    ],
    [
     "Preservation age for someone born on or after 1 July 1964 is:",
@@ -2150,7 +2150,7 @@ const PRACTICE={
      "18"
     ],
     2,
-    "The ATO table gives preservation age 60 for birth dates from 1 July 1964. The likeliest wrong answer is “55”. Age 55 applied to people born before 1 July 1960. Check the ATO table for the birth date."
+    "For someone born on or after 1 July 1964, preservation age is 60. Age 55 applied to people born before 1 July 1960. Check the ATO table for the birth date."
    ],
    [
     "An accumulation account is:",
@@ -2161,7 +2161,7 @@ const PRACTICE={
      "An account where super builds while you work"
     ],
     3,
-    "Most workers have accumulation accounts. The likeliest wrong answer is “The Age Pension paid by the government”. The Age Pension is a government payment. Super is the person's own retirement saving."
+    "Most workers have an accumulation account, where the balance depends on contributions and investment returns. The Age Pension is a government payment, not the person's super account."
    ],
    [
     "Why can a 1.6 percentage point fee-and-return gap matter?",
@@ -2172,7 +2172,7 @@ const PRACTICE={
      "The Reserve Bank refunds every super fee in full"
     ],
     0,
-    "A lower net return compounds for decades. The likeliest wrong answer is “Super investment returns are guaranteed by the FCS”. The FCS covers eligible bank deposits, not super investment returns."
+    "A fee gap of 1.6 percentage points matters because the lower net return compounds for decades. Super investment returns are not guaranteed by the Financial Claims Scheme."
    ],
    [
     "If you start a new job and do not choose a fund, the employer generally:",
@@ -2183,7 +2183,7 @@ const PRACTICE={
      "Sends the contribution to the share market"
     ],
     1,
-    "Stapling means an existing fund can follow you. The likeliest wrong answer is “Pays no super for that new employee”. Super is still payable. Cash in the pay packet is not a substitute."
+    "If you start a new job and do not choose a fund, the employer generally pays into your stapled fund, an existing fund that follows you. Super is still payable. Cash in the pay packet is not a substitute."
    ],
    [
     "A temporary resident leaving Australia may be able to claim super as:",
@@ -2194,7 +2194,7 @@ const PRACTICE={
      "A home loan"
     ],
     2,
-    "DASP is the Departing Australia Superannuation Payment. The likeliest wrong answer is “Ordinary weekly wages”. DASP is a super payment, and tax is withheld. Check eligibility and tax rates on the ATO site."
+    "A temporary resident who leaves Australia may claim a Departing Australia Superannuation Payment. That is a super payment, with tax withheld, not ordinary weekly wages. Check eligibility on the ATO site."
    ],
    [
     "Growth, balanced and conservative super options differ mainly in:",
@@ -2205,7 +2205,7 @@ const PRACTICE={
      "The mix of assets, and so the risk and return"
     ],
     3,
-    "A growth option usually holds more shares and can rise and fall more. The likeliest wrong answer is “Whether the employer is required to pay super”. The employer contribution rule does not depend on which investment option you pick."
+    "A growth option usually holds more shares, so the balance can rise and fall more. The employer's duty to pay super does not depend on which investment option you pick."
    ],
    [
     "Two super accounts for the same person are costly mainly because:",
@@ -2216,7 +2216,7 @@ const PRACTICE={
      "Extra accounts raise the cash rate"
     ],
     0,
-    "Duplicate fees and insurance can eat a small balance. The likeliest wrong answer is “The ATO pays a bonus for every extra account”. Extra accounts do not earn a government bonus. Check myGov for the accounts you hold."
+    "Several super accounts can mean several sets of fees and insurance, which can eat a small balance. The ATO does not pay a bonus for every extra account. Check myGov for the accounts you hold."
    ]
   ],
   "short": [
@@ -2291,7 +2291,7 @@ const PRACTICE={
      "Only some people can find any paid work"
     ],
     0,
-    "Scarcity is limited resources facing unlimited wants, so people must choose. The likeliest wrong answer is “There is not enough money in the banks”. Scarcity is about real resources, not only about money."
+    "Scarcity means resources are limited and wants are not, so people must choose. A shortage of money in banks is not the definition. Scarcity is about real resources, not only about money."
    ],
    [
     "Opportunity cost is:",
@@ -2302,7 +2302,7 @@ const PRACTICE={
      "Money already spent that you cannot get back"
     ],
     1,
-    "Opportunity cost is only the next best option. The likeliest wrong answer is “The total of every option you gave up”. Adding every option overstates the cost. Money already spent is a sunk cost."
+    "Opportunity cost is the value of the next best option given up. Adding every option you gave up overstates the cost. Money already spent is a sunk cost, not the opportunity cost."
    ],
    [
     "A point inside the PPF shows:",
@@ -2313,7 +2313,7 @@ const PRACTICE={
      "The most efficient mix of the two goods"
     ],
     2,
-    "Inside the curve, the economy could make more of both goods. The likeliest wrong answer is “A point the economy cannot reach yet”. That describes a point outside the PPF."
+    "A point inside the PPF means some resources are idle or wasted, because the economy could make more of both goods. A point the economy cannot reach yet lies outside the curve."
    ],
    [
     "Which change would shift a PPF outward?",
@@ -2324,7 +2324,7 @@ const PRACTICE={
      "More workers, or better technology"
     ],
     3,
-    "More resources or better technology push the whole frontier out. The likeliest wrong answer is “Moving workers from farms into factories”. That is a move along the PPF, not a shift."
+    "More workers, or better technology, can shift a PPF outward. Moving workers from farms into factories moves the economy along the curve. A change in price does not shift the PPF."
    ],
    [
     "A PPF bows out because:",
@@ -2335,7 +2335,7 @@ const PRACTICE={
      "Prices rise whenever the economy produces more"
     ],
     0,
-    "Resources are not equally good at both goods, so each extra unit costs more. The likeliest wrong answer is “Opportunity cost stays the same along the curve”. That is true of a straight-line PPF, not a bowed-out one."
+    "A PPF bows out because opportunity cost rises as you make more of one good. Resources are not equally good at both goods. A constant opportunity cost belongs to a straight-line PPF."
    ],
    [
     "Absolute advantage means a country:",
@@ -2346,7 +2346,7 @@ const PRACTICE={
      "Has a higher opportunity cost of that good"
     ],
     1,
-    "Absolute advantage is about being able to produce more. The likeliest wrong answer is “Gives up less of the other good to make it”. That is comparative advantage."
+    "Absolute advantage means a country can make more of the good with its resources. Giving up less of the other good is comparative advantage, which is a different idea."
    ],
    [
     "Comparative advantage means a producer:",
@@ -2357,7 +2357,7 @@ const PRACTICE={
      "Can only produce if other countries do not trade"
     ],
     2,
-    "Comparative advantage follows the lower opportunity cost. The likeliest wrong answer is “Can make more of both goods than anyone else”. A producer can be worse at both goods and still have a comparative advantage in one."
+    "Comparative advantage means a producer gives up less to make that good than others do. Being able to make more of both goods is absolute advantage. A producer can be worse at both goods and still have a comparative advantage in one."
    ],
    [
     "Noor studies for 4 hours. The café pays $22 an hour. The opportunity cost of the study time is:",
@@ -2368,18 +2368,18 @@ const PRACTICE={
      "$88"
     ],
     3,
-    "4 × $22 = $88 of wages given up. The likeliest wrong answer is $22, which uses only one hour. Multiply by all the hours she does not work."
+    "Four hours at $22 is 4 × 22 = $88 of wages given up. Using $22 counts only one hour. Multiply by all the hours she does not work."
    ],
    [
-    "A region gives up 40 tonnes of wheat to gain 20 panels. The opportunity cost of 1 panel is:",
+    "A region gives up 36 tonnes of rice to gain 12 panels. The opportunity cost of 1 panel is:",
     [
-     "2 tonnes of wheat",
-     "0.5 of a tonne of wheat",
-     "20 tonnes of wheat",
-     "40 tonnes of wheat"
+     "3 tonnes of rice",
+     "0.33 of a tonne of rice",
+     "12 tonnes of rice",
+     "36 tonnes of rice"
     ],
     0,
-    "40 ÷ 20 = 2 tonnes of wheat per panel. The likeliest wrong answer is 0.5 of a tonne of wheat, which flips the division. Divide what you give up by what you gain."
+    "The opportunity cost of 1 panel is 36 ÷ 12 = 3 tonnes of rice. Dividing 12 by 36 gives 0.33, which flips the division. Divide what you give up by what you gain."
    ],
    [
     "On a PPF, moving from one efficient point to another means:",
@@ -2390,7 +2390,7 @@ const PRACTICE={
      "Idle resources are put to work for the first time"
     ],
     1,
-    "A move along the PPF is a trade-off between the two goods. The likeliest wrong answer is “Idle resources are put to work for the first time”. Putting idle resources to work moves the economy from inside the curve onto the curve."
+    "Moving from one efficient point to another means you gain one good and give up some of the other. Putting idle resources to work moves the economy from inside the curve onto the curve, which is a different move."
    ]
   ],
   "short": [
@@ -2418,40 +2418,40 @@ const PRACTICE={
   "examples": [
    {
     "level": "Easy",
-    "situation": "A local market for bread rolls has Qd = 90 − 2P and Qs = 30 + 2P. Q is rolls and P is dollars. (Example equations.)",
+    "situation": "A local market for bread rolls has Qd = 36 − 4P and Qs = 12 + 4P. Q is rolls and P is dollars. (Example equations.)",
     "steps": [
-     "Set quantity demanded equal to quantity supplied: 90 − 2P = 30 + 2P.",
-     "60 = 4P, so P = $15.",
-     "Put P = 15 into demand: Q = 90 − 2 × 15 = 60 rolls.",
-     "Check supply: Q = 30 + 2 × 15 = 60 rolls. The two sides match."
+     "Set quantity demanded equal to quantity supplied: 36 − 4P = 12 + 4P.",
+     "24 = 8P, so P = $3.",
+     "Put P = 3 into demand: Q = 36 − 4 × 3 = 24 rolls.",
+     "Check supply: Q = 12 + 4 × 3 = 24 rolls. The two sides match."
     ],
-    "answer": "The equilibrium price is $15 and the equilibrium quantity is 60 rolls.",
+    "answer": "The equilibrium price is $3 and the equilibrium quantity is 24 rolls.",
     "means": "Equilibrium is the price where the amount buyers want equals the amount sellers offer."
    },
    {
     "level": "Medium",
-    "situation": "The same bread-roll market now has a flour shortage. Supply becomes Qs = 20 + 2P. Demand stays Qd = 90 − 2P. (Example equations.)",
+    "situation": "The same bread-roll market now has a flour shortage. Supply becomes Qs = 4 + 4P. Demand stays Qd = 36 − 4P. (Example equations.)",
     "steps": [
-     "Supply has shifted left. At every price, sellers offer 10 fewer rolls.",
-     "At the old price of $15, Qd is still 60, but Qs = 20 + 2 × 15 = 50.",
-     "Shortage at $15 = 60 − 50 = 10 rolls.",
-     "New equilibrium: 90 − 2P = 20 + 2P, so 70 = 4P and P = $17.50.",
-     "New quantity: Q = 90 − 2 × 17.50 = 55 rolls."
+     "Supply has shifted left. At every price, sellers offer 8 fewer rolls.",
+     "At the old price of $3, Qd is still 24, but Qs = 4 + 4 × 3 = 16.",
+     "Shortage at $3 = 24 − 16 = 8 rolls.",
+     "New equilibrium: 36 − 4P = 4 + 4P, so 32 = 8P and P = $4.",
+     "New quantity: Q = 36 − 4 × 4 = 20 rolls."
     ],
-    "answer": "The new equilibrium is $17.50 and 55 rolls. Price rises and quantity falls.",
+    "answer": "The new equilibrium is $4 and 20 rolls. Price rises and quantity falls.",
     "means": "A left shift of supply raises the price and lowers the quantity. Buyers move along the demand curve. Demand itself does not shift."
    },
    {
     "level": "Exam",
-    "situation": "In the original market, the price is held at $12. Qd = 90 − 2P and Qs = 30 + 2P. (Example equations.)",
+    "situation": "In the original market, the price is held at $2. Qd = 36 − 4P and Qs = 12 + 4P. (Example equations.)",
     "steps": [
-     "At $12, quantity demanded = 90 − 2 × 12 = 66 rolls.",
-     "At $12, quantity supplied = 30 + 2 × 12 = 54 rolls.",
+     "At $2, quantity demanded = 36 − 4 × 2 = 28 rolls.",
+     "At $2, quantity supplied = 12 + 4 × 2 = 20 rolls.",
      "Quantity demanded is larger than quantity supplied.",
-     "Shortage = 66 − 54 = 12 rolls.",
-     "$12 is below the equilibrium price of $15, so buyers want more than sellers offer."
+     "Shortage = 28 − 20 = 8 rolls.",
+     "$2 is below the equilibrium price of $3, so buyers want more than sellers offer."
     ],
-    "answer": "At $12 there is a shortage of 12 rolls.",
+    "answer": "At $2 there is a shortage of 8 rolls.",
     "means": "A price below equilibrium creates a shortage. A price above equilibrium creates a surplus."
    }
   ],
@@ -2465,7 +2465,7 @@ const PRACTICE={
      "Demand rises whenever the price of tea rises"
     ],
     1,
-    "When the price rises, buyers want less. The likeliest wrong answer is “A higher price leads to a higher quantity demanded”. That reverses the law of demand."
+    "The law of demand says a higher price leads to a lower quantity demanded, other things equal. A higher price leading to a higher quantity demanded reverses that law."
    ],
    [
     "A change in the good's own price causes:",
@@ -2476,7 +2476,7 @@ const PRACTICE={
      "Both curves to shift at the same time"
     ],
     2,
-    "The good's own price moves you along the curve. The likeliest wrong answer is “The demand curve to shift to the right”. A shift needs a change other than the good's own price."
+    "A change in the good's own price causes a movement along the demand curve. A shift needs a change other than the good's own price, such as income or the price of a related good."
    ],
    [
     "Equilibrium is the price where:",
@@ -2487,7 +2487,7 @@ const PRACTICE={
      "Quantity demanded equals quantity supplied"
     ],
     3,
-    "The curves cross where the two quantities match. The likeliest wrong answer is “Quantity demanded is larger than quantity supplied”. That is a shortage, not equilibrium."
+    "Equilibrium is the price where quantity demanded equals quantity supplied. If quantity demanded is larger, the market has a shortage, not equilibrium."
    ],
    [
     "If the price is above equilibrium, the market has:",
@@ -2498,7 +2498,7 @@ const PRACTICE={
      "A shift of demand to the right"
     ],
     0,
-    "At a high price, quantity supplied is larger than quantity demanded. The likeliest wrong answer is “A shortage, because buyers want more than sellers offer”. A shortage happens when the price is below equilibrium."
+    "If the price is above equilibrium, quantity supplied is larger than quantity demanded, so the market has a surplus. A shortage happens when the price is below equilibrium."
    ],
    [
     "Tea and coffee are substitutes. The price of coffee rises. Demand for tea:",
@@ -2509,7 +2509,7 @@ const PRACTICE={
      "Moves along the tea demand curve and does not shift"
     ],
     1,
-    "Dearer coffee makes tea more attractive, so tea demand shifts right. The likeliest wrong answer is “Does not change, because only coffee's price changed”. The price of a substitute shifts demand for the other good."
+    "Tea and coffee are substitutes, so a rise in the price of coffee shifts demand for tea to the right. Tea demand does change, even though tea's own price did not. The price of a substitute shifts demand."
    ],
    [
     "Milk is an input for flat whites. The price of milk falls. Supply of flat whites:",
@@ -2520,7 +2520,7 @@ const PRACTICE={
      "Moves along the supply curve and does not shift"
     ],
     2,
-    "Lower input costs shift supply right. The likeliest wrong answer is “Moves along the supply curve only”. A movement along supply needs a change in the flat white's own price."
+    "A fall in the price of milk lowers the cost of making flat whites, so supply shifts right. A movement along supply needs a change in the flat white's own price."
    ],
    [
     "Instant noodles are an inferior good for many students. Incomes rise. Demand for instant noodles:",
@@ -2531,29 +2531,29 @@ const PRACTICE={
      "Shifts left, because students buy fewer instant noodles"
     ],
     3,
-    "For an inferior good, higher income shifts demand left. The likeliest wrong answer is “Shifts right, because students can buy more of everything”. That is what happens for a normal good."
+    "Instant noodles are an inferior good here, so higher income shifts demand to the left. A shift to the right is what happens for a normal good."
    ],
    [
-    "Qd = 90 − 2P and Qs = 30 + 2P. The equilibrium price is:",
+    "Qd = 40 − 4P and Qs = 8 + 4P. The equilibrium price is:",
     [
-     "$15",
-     "$10",
-     "$20",
-     "$30"
+     "$4",
+     "$3",
+     "$5",
+     "$8"
     ],
     0,
-    "90 − 2P = 30 + 2P, so 60 = 4P and P = $15. The likeliest wrong answer is $30, which sets 2P = 60 and forgets to collect both price terms. Move both price terms to one side first."
+    "Setting 40 − 4P equal to 8 + 4P gives 32 = 8P, so P = $4. Setting 4P = 32 gives $8, because the two price terms were not collected. Move both price terms to one side first."
    ],
    [
-    "At a price of $12, Qd = 66 and Qs = 54. The market has:",
+    "At a price of $3, Qd = 28 and Qs = 20. The market has:",
     [
-     "A surplus of 12 units",
-     "A shortage of 12 units",
+     "A surplus of 8 units",
+     "A shortage of 8 units",
      "Equilibrium, because both quantities are positive",
-     "A surplus of 66 units"
+     "A surplus of 28 units"
     ],
     1,
-    "Shortage = 66 − 54 = 12. The likeliest wrong answer is “A surplus of 12 units”. A surplus would mean quantity supplied is larger, not smaller."
+    "At $3, quantity demanded is 28 and quantity supplied is 20, so the shortage is 8. A surplus would mean quantity supplied is larger. Here buyers want more than sellers offer."
    ],
    [
     "Demand and supply both shift right. What must happen?",
@@ -2564,7 +2564,7 @@ const PRACTICE={
      "The quantity must fall"
     ],
     2,
-    "Both shifts raise equilibrium quantity. The likeliest wrong answer is “The price must rise”. Price can rise or fall, depending on which shift is larger."
+    "If demand and supply both shift right, equilibrium quantity must rise. Price can rise or fall, depending on which shift is larger. Quantity is the result that must go one way."
    ]
   ],
   "short": [
@@ -2577,8 +2577,8 @@ const PRACTICE={
     "Supply shifts left. At the old price there is a shortage, so the price rises. The new equilibrium has a higher price and a lower quantity."
    ],
    [
-    "How do you find equilibrium from Qd = 90 − 2P and Qs = 30 + 2P?",
-    "Set the two equations equal: 90 − 2P = 30 + 2P. Then 60 = 4P, so P = 15. Put P = 15 back into either equation. Quantity is 60. Check that demand and supply give the same quantity."
+    "How do you find equilibrium from Qd = 48 − 6P and Qs = 12 + 6P?",
+    "Set the two equations equal: 48 − 6P = 12 + 6P. Then 36 = 12P, so P = 3. Put P = 3 back into either equation. Quantity is 30. Check that demand and supply give the same quantity."
    ]
   ]
  },
@@ -2640,7 +2640,7 @@ const PRACTICE={
      "The % change in income divided by the % change in price"
     ],
     2,
-    "PED uses percentage changes, not the slope. The likeliest wrong answer is “The slope of the demand curve”. Slope stays the same on a straight line, but elasticity can change along that line."
+    "PED is the percentage change in quantity demanded divided by the percentage change in price. The slope of the demand curve is not elasticity. Slope can stay the same on a straight line while elasticity changes."
    ],
    [
     "Demand is elastic when PED, ignoring the sign, is:",
@@ -2651,7 +2651,7 @@ const PRACTICE={
      "Greater than 1"
     ],
     3,
-    "Elastic means quantity responds by a larger percentage than price. The likeliest wrong answer is “Less than 1”. Less than 1 is inelastic."
+    "Demand is elastic when PED, ignoring the sign, is greater than 1. A value less than 1 means demand is inelastic."
    ],
    [
     "Demand is inelastic and the firm raises its price. Total revenue:",
@@ -2662,7 +2662,7 @@ const PRACTICE={
      "Falls to zero, because demand is inelastic here"
     ],
     0,
-    "With inelastic demand, price and revenue move together. The likeliest wrong answer is “Falls, because some buyers leave the market”. Some buyers leave, but not enough to cut revenue."
+    "If demand is inelastic and the firm raises the price, total revenue rises. Some buyers leave, but quantity falls by a smaller percentage than the price rises, so revenue does not fall."
    ],
    [
     "Which good is likely to have the most elastic demand?",
@@ -2673,7 +2673,7 @@ const PRACTICE={
      "Household electricity used for lights"
     ],
     1,
-    "A single brand has many close substitutes. The likeliest wrong answer is “Petrol for a daily commute this week”. In the short run petrol has few substitutes, so demand is inelastic."
+    "One named brand of cola has many close substitutes, so its demand is likely to be elastic. Petrol for this week's commute has few substitutes in the short run, so that demand is inelastic."
    ],
    [
     "The cross-price elasticity between printers and ink is negative. They are:",
@@ -2684,7 +2684,7 @@ const PRACTICE={
      "Unrelated goods, because printers are durable"
     ],
     2,
-    "A negative cross-price elasticity means complements. The likeliest wrong answer is “Substitutes, because the sign is not zero”. Substitutes have a positive cross-price elasticity."
+    "A negative cross-price elasticity means the two goods are complements. Substitutes have a positive cross-price elasticity. A non-zero sign alone does not make them substitutes."
    ],
    [
     "Income rises 8% and demand for a good rises 6%. Income elasticity is:",
@@ -2695,7 +2695,7 @@ const PRACTICE={
      "0.75"
     ],
     3,
-    "6 ÷ 8 = 0.75. The likeliest wrong answer is 1.33, which divides 8 by 6. Put the quantity change over the income change."
+    "Income elasticity is 6 ÷ 8 = 0.75. Dividing 8 by 6 gives 1.33, which turns the ratio around. Put the quantity change over the income change."
    ],
    [
     "The midpoint method is useful because it:",
@@ -2706,18 +2706,18 @@ const PRACTICE={
      "Measures the slope of the demand curve, not elasticity"
     ],
     0,
-    "The average base makes the two directions match. The likeliest wrong answer is “Always makes demand look elastic”. The method does not change whether demand is elastic."
+    "The midpoint method gives the same PED whether the price rises or falls, because both directions use the same average base. It does not force demand to look elastic, and it still uses percentage changes."
    ],
    [
-    "Price rises from $4 to $5 and quantity falls from 50 to 40. Midpoint PED is:",
+    "Price rises from $10 to $12 and quantity falls from 60 to 50. Midpoint PED is:",
     [
-     "0.80",
+     "0.83",
      "1.00",
-     "1.25",
+     "1.20",
      "2.00"
     ],
     1,
-    "%ΔQ = 10 ÷ 45 = 22.22%. %ΔP = 1 ÷ 4.50 = 22.22%. PED = 1.00. The likeliest wrong answer is 0.80, which uses the starting quantity and price as the base: 20% ÷ 25%. Use the average of start and end."
+    "Average quantity is 55 and average price is $11, so both midpoint changes are 18.18% and PED is 1.00. Using the starting values gives 16.67% ÷ 20% = 0.83. Use the average of the start and end values."
    ],
    [
     "Price elasticity of supply is higher when firms:",
@@ -2728,7 +2728,7 @@ const PRACTICE={
      "Sell a good that buyers see as a necessity today"
     ],
     2,
-    "More time lets firms change output, so supply is more elastic. The likeliest wrong answer is “Have only a few days to change output”. Little time makes supply less elastic."
+    "Supply is more elastic when firms have more time to change how much they make. A few days is too little time, so supply is less elastic then."
    ],
    [
     "Demand is elastic and the firm cuts its price. Total revenue:",
@@ -2739,7 +2739,7 @@ const PRACTICE={
      "Rises, because quantity rises by a larger percentage"
     ],
     3,
-    "With elastic demand, a price cut raises revenue. The likeliest wrong answer is “Falls, because the firm receives less on each unit”. The extra sales more than make up for the lower price."
+    "If demand is elastic and the firm cuts the price, total revenue rises. Each unit brings in less, but quantity rises by a larger percentage, so the extra sales more than make up for the lower price."
    ]
   ],
   "short": [
@@ -2814,7 +2814,7 @@ const PRACTICE={
      "What a buyer would pay, minus the price paid"
     ],
     3,
-    "Consumer surplus is value above the price. The likeliest wrong answer is “The full price that the buyer actually pays”. That is the payment, not the surplus."
+    "Consumer surplus is what a buyer would pay, minus the price the buyer does pay. The price paid is the payment, not the surplus. Total revenue belongs to sellers."
    ],
    [
     "Producer surplus is:",
@@ -2825,7 +2825,7 @@ const PRACTICE={
      "The highest price charged in the whole market"
     ],
     0,
-    "Producer surplus sits below the price and above supply. The likeliest wrong answer is “The highest price that buyers are willing to pay”. That relates to consumer surplus."
+    "Producer surplus is the price minus the seller's cost of that unit. The highest price buyers are willing to pay is about consumer surplus, not producer surplus."
    ],
    [
     "A price ceiling binds only if it is set:",
@@ -2836,7 +2836,7 @@ const PRACTICE={
      "At the point where supply is perfectly elastic"
     ],
     1,
-    "A maximum price only changes the market if it is below equilibrium. The likeliest wrong answer is “Above the equilibrium price”. A ceiling above equilibrium does not bind."
+    "A price ceiling binds only if it is set below the equilibrium price. A ceiling above equilibrium does not change what the market does."
    ],
    [
     "A price floor set above equilibrium causes:",
@@ -2847,7 +2847,7 @@ const PRACTICE={
      "A shift of the demand curve to the left"
     ],
     2,
-    "A high floor raises quantity supplied and cuts quantity demanded. The likeliest wrong answer is “A shortage, because buyers want more”. A shortage comes from a binding price ceiling."
+    "A price floor set above equilibrium causes a surplus, because sellers offer more than buyers take. A shortage comes from a binding price ceiling, not from a floor."
    ],
    [
     "A per-unit tax on sellers usually makes:",
@@ -2858,7 +2858,7 @@ const PRACTICE={
      "Buyers pay more and sellers receive less per unit"
     ],
     3,
-    "The tax drives a wedge between the two prices. The likeliest wrong answer is “Buyers pay the whole tax, with no change for sellers”. Who bears more depends on elasticity, not on who hands over the tax."
+    "A per-unit tax usually means buyers pay a higher price and sellers receive a lower price. Buyers do not automatically pay the whole tax. Who bears more depends on elasticity."
    ],
    [
     "The side of the market that is less elastic:",
@@ -2869,7 +2869,7 @@ const PRACTICE={
      "Gains surplus from the tax"
     ],
     0,
-    "The less elastic side has fewer ways to walk away, so it bears more of the burden. The likeliest wrong answer is “Bears none of the tax, because it cannot adjust”. Being unable to adjust is why that side bears more, not less."
+    "The side of the market that is less elastic bears more of the tax, because it has fewer ways to walk away. Being unable to adjust is why that side bears more, not less."
    ],
    [
     "A $4 tax cuts quantity sold from 80 to 60. Deadweight loss is:",
@@ -2880,7 +2880,7 @@ const PRACTICE={
      "$320"
     ],
     1,
-    "DWL = ½ × $4 × 20 = $40. The likeliest wrong answer is $240, which is tax revenue: $4 × 60. Deadweight loss is the triangle, not the tax revenue."
+    "Deadweight loss is ½ × $4 × 20 = $40. The figure $240 is tax revenue, $4 × 60. Deadweight loss is the lost triangle of trades, not the tax collected."
    ],
    [
     "A binding rent ceiling can cause:",
@@ -2891,7 +2891,7 @@ const PRACTICE={
      "Landlords offering more flats than they did before"
     ],
     2,
-    "A binding ceiling creates a shortage, so some people queue. The likeliest wrong answer is “A surplus of flats that stay empty for months”. A surplus comes from a binding price floor."
+    "A binding rent ceiling can cause queues, because quantity demanded is above quantity supplied. Empty flats are a surplus, which comes from a binding price floor."
    ],
    [
     "At the competitive equilibrium, total surplus is:",
@@ -2902,7 +2902,7 @@ const PRACTICE={
      "At its largest, if there is no market failure"
     ],
     3,
-    "Trades continue until willingness to pay equals cost. The likeliest wrong answer is “Zero, because buyers and sellers cancel out”. Both sides gain surplus."
+    "At the competitive equilibrium, total surplus is at its largest if there is no market failure. Buyer and seller gains do not cancel. Both sides receive surplus."
    ],
    [
     "A minimum wage set above the equilibrium wage is an example of:",
@@ -2913,7 +2913,7 @@ const PRACTICE={
      "A shift of labour demand to the right"
     ],
     0,
-    "A minimum wage is a legal minimum price of labour. The likeliest wrong answer is “A price ceiling, which can cause a shortage of labour”. A ceiling is a maximum price, not a minimum."
+    "A minimum wage set above the equilibrium wage is a price floor, and it can cause a surplus of labour. A price ceiling is a maximum price, not a minimum."
    ]
   ],
   "short": [
@@ -2988,7 +2988,7 @@ const PRACTICE={
      "Nothing, because profit is the same as revenue"
     ],
     0,
-    "Accounting profit uses costs paid to others. The likeliest wrong answer is “Only the fixed costs of the firm”. Variable costs such as wages are also subtracted."
+    "Accounting profit subtracts explicit costs, such as wages and rent, from revenue. Fixed costs alone are not enough. Variable costs are subtracted too."
    ],
    [
     "Economic profit also subtracts:",
@@ -2999,7 +2999,7 @@ const PRACTICE={
      "Nothing extra, so it equals accounting profit"
     ],
     1,
-    "Economic profit counts implicit costs as well. The likeliest wrong answer is “Nothing extra, so it equals accounting profit”. They differ by opportunity cost."
+    "Economic profit also subtracts opportunity cost, such as the owner's next-best use of time. Accounting profit leaves that implicit cost out, so the two profit figures can differ."
    ],
    [
     "A firm maximises profit at the quantity where:",
@@ -3010,7 +3010,7 @@ const PRACTICE={
      "Marginal cost is at its highest point"
     ],
     2,
-    "The last unit should add as much revenue as cost. The likeliest wrong answer is “Price equals average fixed cost”. The rule uses marginal revenue and marginal cost."
+    "Profit is highest at the quantity where marginal revenue equals marginal cost. Average fixed cost and total revenue are not the stopping rule."
    ],
    [
     "In perfect competition, a firm faces:",
@@ -3021,7 +3021,7 @@ const PRACTICE={
      "A price it must take as given, so price equals MR"
     ],
     3,
-    "A competitive firm is too small to set the price. The likeliest wrong answer is “A downward-sloping demand curve that it controls”. That describes a firm with market power."
+    "In perfect competition the firm takes the price as given, so price equals marginal revenue. A downward-sloping demand curve that the firm controls describes market power, not perfect competition."
    ],
    [
     "A monopoly's marginal revenue is below price because:",
@@ -3032,7 +3032,7 @@ const PRACTICE={
      "Marginal cost is always zero for a monopoly"
     ],
     0,
-    "The price cut on earlier units pulls MR below price. The likeliest wrong answer is “The monopoly can sell extra units without changing price”. That is the competitive case."
+    "A monopoly's marginal revenue is below price because selling one more unit means cutting the price on all units. Selling extra units with no price change is the competitive case."
    ],
    [
     "Compared with a competitive market with the same costs, a monopoly usually:",
@@ -3043,29 +3043,29 @@ const PRACTICE={
      "Sets its price equal to marginal cost"
     ],
     1,
-    "The monopoly restricts output and raises price. The likeliest wrong answer is “Sells a larger quantity at a lower price”. That reverses the comparison."
+    "Compared with a competitive market with the same costs, a monopoly usually sells a smaller quantity at a higher price. Selling more at a lower price reverses that comparison."
    ],
    [
-    "A food truck sells 40 meals at $12. Total cost is $380. Profit is:",
+    "A stall sells 25 drinks at $8. Total cost is $140. Profit is:",
     [
-     "$380",
-     "$480",
-     "$100",
-     "$12"
+     "$140",
+     "$200",
+     "$60",
+     "$8"
     ],
     2,
-    "Revenue = $12 × 40 = $480. Profit = $480 − $380 = $100. The likeliest wrong answer is $480, which is revenue before costs. Subtract total cost."
+    "Revenue is $8 × 25 = $200, and profit is $200 − $140 = $60. Stopping at $200 leaves out the costs. Profit is revenue minus total cost."
    ],
    [
-    "For a monopoly, P = 50 − Q and MC = 10. MR = 50 − 2Q. Profit-maximising quantity is:",
+    "For a monopoly, P = 40 − Q and MC = 8. MR = 40 − 2Q. Profit-maximising quantity is:",
     [
-     "10",
-     "50",
+     "8",
      "40",
-     "20"
+     "32",
+     "16"
     ],
     3,
-    "50 − 2Q = 10, so Q = 20. The likeliest wrong answer is 40, which sets price equal to MC. A monopoly sets MR equal to MC, then reads the price from demand."
+    "Setting 40 − 2Q equal to 8 gives Q = 16. Setting price equal to MC gives Q = 32. A monopoly sets MR equal to MC, then reads the price from the demand curve."
    ],
    [
     "An oligopoly is a market with:",
@@ -3076,7 +3076,7 @@ const PRACTICE={
      "No private sellers, because the good is public"
     ],
     0,
-    "A few firms means each one watches the others. The likeliest wrong answer is “One seller and no close substitutes”. That is monopoly."
+    "An oligopoly has a few sellers who watch each other's prices. One seller with no close substitutes is a monopoly. Many sellers of an identical product is closer to perfect competition."
    ],
    [
     "If a competitive firm shuts down in the short run, it still pays:",
@@ -3087,7 +3087,7 @@ const PRACTICE={
      "Only variable costs such as ingredients"
     ],
     1,
-    "Fixed costs are owed even if the firm produces nothing. The likeliest wrong answer is “Only variable costs”. Variable costs stop when output stops."
+    "If a competitive firm shuts down in the short run, it still pays fixed costs. Variable costs stop when output stops. Fixed costs do not disappear just because output is zero."
    ]
   ],
   "short": [
@@ -3161,7 +3161,7 @@ const PRACTICE={
      "A tax that the government always collects"
     ],
     1,
-    "The harm is outside the trade. The likeliest wrong answer is “A cost that only the buyer of the good pays”. Private cost is paid by the buyer or seller, not by an outsider."
+    "A negative externality is a cost that falls on someone outside the transaction. A cost paid only by the buyer is a private cost. The outside harm is the part the market price leaves out."
    ],
    [
     "Social cost equals:",
@@ -3172,7 +3172,7 @@ const PRACTICE={
      "The tax rate times quantity"
     ],
     2,
-    "Add the outside harm to the private cost. The likeliest wrong answer is “Private cost minus external cost”. Social cost is larger than private cost when the externality is negative."
+    "Social cost equals private cost plus external cost. Subtracting the external cost makes social cost too small. When the externality is negative, social cost is larger than private cost."
    ],
    [
     "With a negative production externality, the unregulated market usually produces:",
@@ -3183,7 +3183,7 @@ const PRACTICE={
      "Too much, because price ignores the external cost"
     ],
     3,
-    "The market sees only private cost, so output is too high. The likeliest wrong answer is “Too little, because sellers are afraid of the harm”. Sellers who ignore the harm produce more, not less."
+    "With a negative production externality, the unregulated market usually produces too much, because the price ignores the external cost. Sellers who ignore the harm produce more, not less."
    ],
    [
     "A Pigouvian tax on pollution is meant to:",
@@ -3194,7 +3194,7 @@ const PRACTICE={
      "Raise consumer surplus for the polluter"
     ],
     0,
-    "The tax adds the missing cost. The likeliest wrong answer is “Ban the good completely”. The aim is to correct the quantity, not always to stop production."
+    "A Pigouvian tax is meant to make the polluter face the external cost. The aim is to correct the quantity. A complete ban is not required for that correction."
    ],
    [
     "A public good is:",
@@ -3205,7 +3205,7 @@ const PRACTICE={
      "Sold only by private firms"
     ],
     1,
-    "One person's use does not reduce another's, and non-payers cannot easily be kept out. The likeliest wrong answer is “Rival and excludable”. That describes a private good."
+    "A public good is non-rival and non-excludable. Rival and excludable describes a private good. A public good is not defined by being sold only by private firms."
    ],
    [
     "Free riding is a problem for public goods because:",
@@ -3216,18 +3216,18 @@ const PRACTICE={
      "Firms can charge each user easily"
     ],
     2,
-    "Non-excludability lets people enjoy the good without paying. The likeliest wrong answer is “Everyone is forced to pay by the market”. The market struggles to make people pay."
+    "Free riding is a problem because people can benefit from a public good without paying. The market does not force everyone to pay. Non-excludability is what makes payment hard to enforce."
    ],
    [
-    "Private cost is $8 and external cost is $3. Social cost is:",
+    "Private cost is $14 and external cost is $5. Social cost is:",
     [
+     "$9",
+     "$14",
      "$5",
-     "$8",
-     "$3",
-     "$11"
+     "$19"
     ],
     3,
-    "$8 + $3 = $11. The likeliest wrong answer is $5, which subtracts $3 from $8. Social cost adds the external cost."
+    "Social cost is $14 + $5 = $19. Subtracting gives $9, but the external cost is added, not taken away. Private cost alone leaves out the harm to others."
    ],
    [
     "A positive externality, such as a neighbour's vaccination, means the market tends to produce:",
@@ -3238,7 +3238,7 @@ const PRACTICE={
      "A public good in every case"
     ],
     0,
-    "Buyers ignore the benefit to others, so too few units are bought. The likeliest wrong answer is “Too much of the good”. That is the negative-externality result."
+    "A positive externality means the market tends to produce too little, because buyers ignore the benefit to others. Too much production is the negative-externality result."
    ],
    [
     "The Coase idea works best when:",
@@ -3249,7 +3249,7 @@ const PRACTICE={
      "Government sets a tax equal to zero"
     ],
     1,
-    "Bargaining needs clear rights and cheap agreement. The likeliest wrong answer is “Rights are unclear and bargaining is costly”. Those conditions make a private deal fail."
+    "The Coase idea works best when rights are clear and transaction costs are low. Unclear rights and costly bargaining make a private deal unlikely."
    ],
    [
     "Street lighting is often treated as a public good because:",
@@ -3260,7 +3260,7 @@ const PRACTICE={
      "Only one household benefits from the street light"
     ],
     2,
-    "Street lighting is close to non-rival and non-excludable. The likeliest wrong answer is “Each extra user uses up the light”. That would make it rival."
+    "Street lighting is treated as a public good because one person's use does not use up the light, and walkers are hard to keep out. If each extra user used up the light, the good would be rival."
    ]
   ],
   "short": [
@@ -3334,7 +3334,7 @@ const PRACTICE={
      "The total value of shares listed on the ASX"
     ],
     2,
-    "GDP is output valued at market prices. The likeliest wrong answer is “The happiness of every household in the country”. GDP does not measure wellbeing directly."
+    "GDP is the market value of final goods and services produced in a country in a period. It does not measure happiness. Wellbeing is a wider idea than market output."
    ],
    [
     "In GDP = C + I + G + (X − M), the letter I stands for:",
@@ -3345,7 +3345,7 @@ const PRACTICE={
      "Spending on new machines and buildings"
     ],
     3,
-    "Investment is spending on capital and inventories. The likeliest wrong answer is “Imports of goods”. Imports are in M, and they are subtracted."
+    "In the spending formula, I stands for investment, such as new machines and buildings. Imports are M, and they are subtracted. Household income is not what I means here."
    ],
    [
     "A used car sold by one household to another is left out of this year's GDP because:",
@@ -3356,7 +3356,7 @@ const PRACTICE={
      "The sale only raises government spending, not GDP"
     ],
     0,
-    "GDP counts current production. The likeliest wrong answer is “Households are not allowed to buy used cars”. A new car sale is counted. A resale of an old car is not new production."
+    "A used car sold between households is left out of this year's GDP because the car was already counted when it was new. Households can buy used cars. The resale is just not new production."
    ],
    [
     "Nominal GDP can rise even if real GDP does not, because:",
@@ -3367,7 +3367,7 @@ const PRACTICE={
      "The population must have fallen in that year"
     ],
     1,
-    "Nominal GDP uses current prices. The likeliest wrong answer is “Prices fell and output stayed the same”. Falling prices would lower nominal GDP if output stayed the same."
+    "Nominal GDP can rise while real GDP does not, because higher prices raise the dollar value of the same output. If prices fell and output stayed the same, nominal GDP would fall."
    ],
    [
     "Real GDP rises from 200 to 210. The growth rate is:",
@@ -3378,7 +3378,7 @@ const PRACTICE={
      "4.8%"
     ],
     2,
-    "(210 − 200) ÷ 200 × 100 = 5%. The likeliest wrong answer is 10%, which uses the change of 10 as if it were already a percentage. Divide by the starting value."
+    "Real GDP rising from 200 to 210 is a growth rate of 10 ÷ 200 × 100 = 5%. The figure 10% treats the change of 10 as if it were already a percentage. Divide by the starting value."
    ],
    [
     "A peak in the business cycle is:",
@@ -3389,7 +3389,7 @@ const PRACTICE={
      "The high point before real output turns down"
     ],
     3,
-    "After the peak, the economy enters a contraction. The likeliest wrong answer is “The lowest point of real GDP”. The low point is the trough."
+    "A peak is the high point before real output turns down. The lowest point is the trough. After the peak, the economy enters a contraction."
    ],
    [
     "C = 500, I = 100, G = 80, X = 40 and M = 20. GDP is:",
@@ -3400,7 +3400,7 @@ const PRACTICE={
      "640"
     ],
     0,
-    "Net exports = 40 − 20 = 20. GDP = 500 + 100 + 80 + 20 = 700. The likeliest wrong answer is 740, which adds imports instead of subtracting them. Subtract M."
+    "Net exports are 40 − 20 = 20, so GDP is 500 + 100 + 80 + 20 = 700. Adding imports gives 740. Imports must be subtracted, because they were not produced in this economy."
    ],
    [
     "GDP per person is useful when you compare countries because it:",
@@ -3411,7 +3411,7 @@ const PRACTICE={
      "Uses nominal GDP and never uses real GDP"
     ],
     1,
-    "Per person adjusts for population size. The likeliest wrong answer is “Ignores how many people live in the country”. Total GDP does that. Per person does not."
+    "GDP per person divides GDP by population, so a large country is not treated as richer just because it is large. Total GDP ignores population size. The per-person figure does not."
    ],
    [
     "An intermediate good is left out of GDP when we count final goods because:",
@@ -3422,7 +3422,7 @@ const PRACTICE={
      "Government does not buy intermediate goods"
     ],
     2,
-    "Adding both would double count. The likeliest wrong answer is “Intermediate goods have no value”. They have value, but it is included in the final price."
+    "An intermediate good is left out when GDP counts final goods, because its value is already inside the final good. Intermediate goods do have value. Counting both would double count."
    ],
    [
     "A contraction is a period when:",
@@ -3433,7 +3433,7 @@ const PRACTICE={
      "Real GDP is falling"
     ],
     3,
-    "A contraction is the falling part of the cycle. The likeliest wrong answer is “Real GDP reaches its highest point”. That is the peak."
+    "A contraction is a period when real GDP is falling. The highest point of real GDP is the peak, which comes before the contraction."
    ]
   ],
   "short": [
@@ -3509,7 +3509,7 @@ const PRACTICE={
      "Employed people plus unemployed people"
     ],
     3,
-    "The labour force is people employed or actively looking. The likeliest wrong answer is “Everyone in the country”. Children and people not looking are outside the labour force."
+    "The labour force is employed people plus unemployed people. It is not everyone in the country. People who are not looking for work are outside the labour force."
    ],
    [
     "A person who has no job and is not looking for work is:",
@@ -3520,7 +3520,7 @@ const PRACTICE={
      "Counted in the unemployment rate as employed"
     ],
     0,
-    "Unemployed status requires active search. The likeliest wrong answer is “Unemployed”. Without search, the person is outside the labour force."
+    "A person with no job who is not looking for work is not in the labour force. Unemployment requires active search. Without that search, the person is not counted as unemployed."
    ],
    [
     "Unemployment rate equals:",
@@ -3531,18 +3531,18 @@ const PRACTICE={
      "Employed ÷ population × 100"
     ],
     1,
-    "The base is the labour force. The likeliest wrong answer is “Unemployed ÷ population × 100”. That uses too large a base and understates the rate."
+    "The unemployment rate is unemployed people divided by the labour force, times 100. Dividing by the whole population uses too large a base and understates the rate."
    ],
    [
-    "Employed = 9,000 and unemployed = 1,000. The unemployment rate is:",
+    "Employed = 7,200 and unemployed = 800. The unemployment rate is:",
     [
      "11.1%",
-     "9%",
+     "8%",
      "10%",
      "1%"
     ],
     2,
-    "Labour force = 10,000. Rate = 1,000 ÷ 10,000 × 100 = 10%. The likeliest wrong answer is 11.1%, which divides 1,000 by 9,000. Divide by employed plus unemployed."
+    "Labour force is 7,200 + 800 = 8,000, so the unemployment rate is 800 ÷ 8,000 × 100 = 10%. Dividing 800 by 7,200 gives 11.1%, which uses only the employed as the base."
    ],
    [
     "The participation rate equals:",
@@ -3553,7 +3553,7 @@ const PRACTICE={
      "Labour force ÷ working-age population"
     ],
     3,
-    "Participation asks what share of working-age people are in the labour force. The likeliest wrong answer is “Unemployed ÷ labour force”. That is the unemployment rate."
+    "The participation rate is the labour force divided by the working-age population. Unemployed divided by the labour force is the unemployment rate, which answers a different question."
    ],
    [
     "CPI inflation from 110 to 121 is:",
@@ -3564,7 +3564,7 @@ const PRACTICE={
      "21%"
     ],
     0,
-    "(121 − 110) ÷ 110 × 100 = 10%. The likeliest wrong answer is 11%, which divides the change by 100. Divide by the old CPI."
+    "CPI inflation from 110 to 121 is (121 − 110) ÷ 110 × 100 = 10%. The figure 11% divides the change by 100 instead of by the old CPI. Divide by the old index."
    ],
    [
     "The RBA inflation target, on average over time, is:",
@@ -3575,7 +3575,7 @@ const PRACTICE={
      "Whatever the unemployment rate is"
     ],
     1,
-    "The published target is 2–3 per cent on average over time. The likeliest wrong answer is “0%, with no price rises allowed”. The target allows low positive inflation."
+    "The RBA inflation target is 2–3% on average over time. It is not 0% in every quarter. The target allows low positive inflation, and it is an average, not a promise for every quarter."
    ],
    [
     "Frictional unemployment is:",
@@ -3586,7 +3586,7 @@ const PRACTICE={
      "Unemployment that stays at zero in every year"
     ],
     2,
-    "Frictional unemployment is the time spent searching or changing jobs. The likeliest wrong answer is “Job loss caused by a fall in spending”. That is cyclical unemployment."
+    "Frictional unemployment is short-term job search while people change jobs. Job loss caused by a fall in spending is cyclical unemployment."
    ],
    [
     "Cyclical unemployment rises when:",
@@ -3597,7 +3597,7 @@ const PRACTICE={
      "Spending falls and firms cut the number of jobs"
     ],
     3,
-    "A downturn reduces demand for labour. The likeliest wrong answer is “People change jobs in a strong economy”. That is closer to frictional unemployment."
+    "Cyclical unemployment rises when spending falls and firms cut jobs. People changing jobs in a strong economy is closer to frictional unemployment."
    ],
    [
     "The CPI can overstate the cost of living because:",
@@ -3608,7 +3608,7 @@ const PRACTICE={
      "Unemployment is counted as part of the CPI basket"
     ],
     0,
-    "A fixed basket misses substitution towards cheaper goods. The likeliest wrong answer is “The CPI ignores every price”. The CPI is built from prices. The problem is which prices, and fixed weights."
+    "The CPI can overstate the cost of living because people switch towards goods that have become cheaper, while the basket stays fixed. The CPI does use prices. The problem is the fixed weights."
    ]
   ],
   "short": [
@@ -3682,7 +3682,7 @@ const PRACTICE={
      "The total supply of labour in the economy"
     ],
     0,
-    "AD adds C, I, G and NX. The likeliest wrong answer is “The demand for one good, such as bread”. AD is spending in the whole economy."
+    "Aggregate demand is total planned spending on domestic output: C + I + G + NX. Demand for one good, such as bread, is a single market, not AD."
    ],
    [
     "A rise in the price level, with other spending plans unchanged:",
@@ -3693,7 +3693,7 @@ const PRACTICE={
      "Shifts the LRAS curve to the right"
     ],
     1,
-    "The price level is on the vertical axis, so a price change moves along AD. The likeliest wrong answer is “Shifts the AD curve to the left”. A shift needs a change in spending at a given price level."
+    "A rise in the price level, with spending plans unchanged, causes a movement along the AD curve. A shift needs a change in spending at a given price level."
    ],
    [
     "Which change shifts AD to the right?",
@@ -3704,7 +3704,7 @@ const PRACTICE={
      "A fall in government spending"
     ],
     2,
-    "More investment raises planned spending at each price level. The likeliest wrong answer is “A rise in the price level”. That is a movement along AD."
+    "A rise in investment spending shifts AD to the right, because planned spending is higher at each price level. A rise in the price level is a movement along AD, not a shift."
    ],
    [
     "Short-run aggregate supply slopes up because:",
@@ -3715,7 +3715,7 @@ const PRACTICE={
      "Some costs stay fixed for a while, but goods prices can rise"
     ],
     3,
-    "Sticky costs mean a higher price level raises output in the short run. The likeliest wrong answer is “Potential output rises whenever the price level rises”. Potential output is shown by vertical LRAS."
+    "Short-run aggregate supply slopes up because some costs, such as wages, stay fixed for a while, while goods prices can rise. Potential output does not rise just because the price level rises."
    ],
    [
     "Long-run aggregate supply is vertical because:",
@@ -3726,7 +3726,7 @@ const PRACTICE={
      "Unemployment is always zero once the long run arrives"
     ],
     0,
-    "In the long run, output returns to potential. The likeliest wrong answer is “Prices cannot change in the long run”. Prices can change. Output does not stay above potential just because prices rose."
+    "Long-run aggregate supply is vertical because potential output depends on resources and technology, not on the price level. Prices can still change in the long run."
    ],
    [
     "Actual output below potential output is:",
@@ -3737,7 +3737,7 @@ const PRACTICE={
      "Proof that AD has risen"
     ],
     1,
-    "Below potential means a negative gap. The likeliest wrong answer is “An inflationary gap”. An inflationary gap is output above potential."
+    "Actual output below potential output is a negative output gap. An inflationary gap is the opposite: output above potential."
    ],
    [
     "C = 400, I = 100, G = 50, X = 30 and M = 20. AD is:",
@@ -3748,7 +3748,7 @@ const PRACTICE={
      "580"
     ],
     2,
-    "NX = 30 − 20 = 10. AD = 400 + 100 + 50 + 10 = 560. The likeliest wrong answer is 600, which adds imports instead of subtracting them."
+    "Net exports are 30 − 20 = 10, so AD is 400 + 100 + 50 + 10 = 560. Adding imports gives 600. Imports are subtracted because that spending is not on domestic output."
    ],
    [
     "MPC = 0.5. The spending multiplier is:",
@@ -3759,7 +3759,7 @@ const PRACTICE={
      "2"
     ],
     3,
-    "1 ÷ (1 − 0.5) = 2. The likeliest wrong answer is 0.5, which stops at the MPC and never uses the formula. Subtract MPC from 1, then divide 1 by that result."
+    "If MPC is 0.5, the multiplier is 1 ÷ (1 − 0.5) = 2. Stopping at 0.5 never uses the formula. Subtract the MPC from 1, then divide 1 by that result."
    ],
    [
     "A rise in input costs, such as oil, shifts:",
@@ -3770,7 +3770,7 @@ const PRACTICE={
      "AD to the left and leaves SRAS unchanged"
     ],
     0,
-    "Higher costs make firms supply less at each price level. The likeliest wrong answer is “AD to the right”. An oil-cost rise is a supply shock, not a demand rise."
+    "A rise in input costs, such as oil, shifts SRAS to the left. That is a supply shock. AD shifts when spending changes, not when production costs rise."
    ],
    [
     "In the long run, after a rise in AD with no change in LRAS:",
@@ -3781,7 +3781,7 @@ const PRACTICE={
      "SRAS stays where it was and output stays high"
     ],
     1,
-    "Wages and other costs catch up, SRAS shifts left, and output returns to LRAS. The likeliest wrong answer is “Output stays permanently above potential”. LRAS pins long-run output."
+    "After a rise in AD with no change in LRAS, output returns to potential in the long run and the price level is higher. Output does not stay permanently above potential. LRAS pins long-run output."
    ]
   ],
   "short": [
@@ -3857,7 +3857,7 @@ const PRACTICE={
      "A firm's decision to hire workers"
     ],
     1,
-    "Fiscal policy is the budget. The likeliest wrong answer is “The RBA setting the cash rate”. That is monetary policy."
+    "Fiscal policy is government spending and taxation. The RBA setting the cash rate is monetary policy."
    ],
    [
     "A budget deficit means:",
@@ -3868,7 +3868,7 @@ const PRACTICE={
      "The cash rate has been set equal to zero"
     ],
     2,
-    "Spending above revenue is a deficit. The likeliest wrong answer is “Tax revenue is larger than spending”. That is a surplus."
+    "A budget deficit means government spending is larger than tax revenue. Tax revenue larger than spending is a surplus."
    ],
    [
     "In a recessionary gap, expansionary fiscal policy would:",
@@ -3879,7 +3879,7 @@ const PRACTICE={
      "Raise government spending or cut taxes"
     ],
     3,
-    "The aim is to lift AD. The likeliest wrong answer is “Cut government spending”. That would reduce AD further."
+    "In a recessionary gap, expansionary fiscal policy raises government spending or cuts taxes, so AD can rise. Cutting government spending would reduce AD further."
    ],
    [
     "Monetary policy in Australia is set by:",
@@ -3890,7 +3890,7 @@ const PRACTICE={
      "Local councils"
     ],
     0,
-    "The RBA sets the cash rate. The likeliest wrong answer is “The Australian Bureau of Statistics”. The ABS measures the economy. It does not set the cash rate."
+    "Monetary policy in Australia is set by the Reserve Bank of Australia. The ABS measures the economy. It does not set the cash rate."
    ],
    [
     "A rise in the cash rate tends to:",
@@ -3901,7 +3901,7 @@ const PRACTICE={
      "Cut the inflation target down to zero"
     ],
     1,
-    "Higher interest rates discourage some spending. The likeliest wrong answer is “Make borrowing cheaper”. A higher cash rate raises borrowing costs."
+    "A rise in the cash rate tends to make borrowing dearer and slow spending. Cheaper borrowing is the effect of a cash-rate cut, not a rise."
    ],
    [
     "Automatic stabilisers are:",
@@ -3912,18 +3912,18 @@ const PRACTICE={
      "A fixed exchange rate set by the government"
     ],
     2,
-    "Tax revenue falls and some payments rise when income falls. The likeliest wrong answer is “New laws passed only after a vote on each downturn”. Those are discretionary changes."
+    "Automatic stabilisers are budget items that widen a deficit in a downturn without a new vote. New laws passed after a vote are discretionary changes. The cash rate is monetary policy."
    ],
    [
-    "Spending = $120 billion and tax = $100 billion. The budget balance is:",
+    "Spending = $150 billion and tax = $135 billion. The budget balance is:",
     [
-     "A surplus of $20 billion",
-     "A surplus of $120 billion",
-     "A deficit of $100 billion",
-     "A deficit of $20 billion"
+     "A surplus of $15 billion",
+     "A surplus of $150 billion",
+     "A deficit of $135 billion",
+     "A deficit of $15 billion"
     ],
     3,
-    "$100 − $120 = −$20 billion, a deficit of $20 billion. The likeliest wrong answer is “A surplus of $20 billion”. A surplus needs revenue above spending."
+    "Spending of $150 billion and tax of $135 billion give a deficit of $15 billion. A surplus would need tax revenue above spending. Here spending is larger."
    ],
    [
     "The RBA inflation target is:",
@@ -3934,7 +3934,7 @@ const PRACTICE={
      "Equal to the unemployment rate"
     ],
     0,
-    "The published target is 2–3 per cent on average over time. The likeliest wrong answer is “0% in every quarter”. The target allows low positive inflation and is an average over time."
+    "The RBA inflation target is 2–3% on average over time. It is not 0% in every quarter, and it is not set equal to the unemployment rate."
    ],
    [
     "A cut in the cash rate is likely to:",
@@ -3945,7 +3945,7 @@ const PRACTICE={
      "Lower government spending by a new law"
     ],
     1,
-    "Cheaper borrowing supports C and I. The likeliest wrong answer is “Shift AD to the left”. That is the effect of a cash-rate rise."
+    "A cut in the cash rate is likely to raise spending and shift AD to the right. A shift of AD to the left is the usual effect of a cash-rate rise."
    ],
    [
     "If the economy is already above potential, a large rise in G is likely to:",
@@ -3956,7 +3956,7 @@ const PRACTICE={
      "Shift LRAS to the right immediately"
     ],
     2,
-    "Extra demand above potential pushes prices up. The likeliest wrong answer is “Create a recessionary gap”. A rise in G raises demand, which closes a recessionary gap rather than creating one."
+    "If the economy is already above potential, a large rise in G is likely to add to inflation pressure. It does not create a recessionary gap. Extra demand above potential pushes prices up."
    ]
   ],
   "short": [
@@ -4030,7 +4030,7 @@ const PRACTICE={
      "Must equal one US dollar"
     ],
     2,
-    "Appreciation means the AUD buys more foreign currency. The likeliest wrong answer is “Buys fewer units of foreign currency”. That is depreciation."
+    "If the AUD appreciates, one Australian dollar buys more units of foreign currency. Buying fewer units is depreciation."
    ],
    [
     "The rate is 0.62 USD per AUD. A$250 buys:",
@@ -4041,7 +4041,7 @@ const PRACTICE={
      "US$155"
     ],
     3,
-    "250 × 0.62 = 155. The likeliest wrong answer is US$403.23, which divides 250 by 0.62. Multiply to turn AUD into USD."
+    "At 0.62 USD per AUD, A$250 buys 250 × 0.62 = US$155. Dividing 250 by 0.62 gives US$403.23, which uses the wrong operation. Multiply to turn AUD into USD."
    ],
    [
     "A depreciation of the AUD tends to make Australian exports:",
@@ -4052,7 +4052,7 @@ const PRACTICE={
      "Dearer for foreign buyers"
     ],
     0,
-    "Foreign buyers need less of their own currency to buy the AUD price. The likeliest wrong answer is “Dearer for foreign buyers”. That is the usual effect of an appreciation."
+    "A depreciation of the AUD tends to make Australian exports cheaper for foreign buyers, because they need less of their own currency. Dearer exports are the usual effect of an appreciation."
    ],
    [
     "A depreciation of the AUD tends to make imports:",
@@ -4063,7 +4063,7 @@ const PRACTICE={
      "Counted as exports"
     ],
     1,
-    "More AUD are needed to buy the same foreign price. The likeliest wrong answer is “Cheaper in Australian dollars”. A stronger AUD makes imports cheaper."
+    "A depreciation of the AUD tends to make imports dearer in Australian dollars, because more AUD are needed for the same foreign price. Cheaper imports follow an appreciation."
    ],
    [
     "Demand for AUD rises when:",
@@ -4074,7 +4074,7 @@ const PRACTICE={
      "Imports rise and nothing else in the market changes"
     ],
     2,
-    "Buyers of Australian goods demand AUD. The likeliest wrong answer is “Australians buy more foreign shares and need foreign currency”. That raises supply of AUD, as Australians sell AUD to buy foreign currency."
+    "Demand for AUD rises when foreign buyers want more Australian goods and need AUD to pay for them. Australians buying foreign shares sell AUD, which adds to supply, not demand."
    ],
    [
     "The current account includes:",
@@ -4085,18 +4085,18 @@ const PRACTICE={
      "Trade in goods and services, plus income flows"
     ],
     3,
-    "The current account records trade and income with the rest of the world. The likeliest wrong answer is “Only the cash rate”. The cash rate is monetary policy, not a current-account item."
+    "The current account includes trade in goods and services, and income flows. The cash rate is monetary policy. The unemployment rate is a labour-market measure."
    ],
    [
-    "US$620 at 0.62 USD per AUD costs:",
+    "US$480 at 0.60 USD per AUD costs:",
     [
-     "A$1,000",
-     "A$620",
-     "A$62",
-     "A$384.40"
+     "A$800",
+     "A$480",
+     "A$60",
+     "A$288"
     ],
     0,
-    "620 ÷ 0.62 = 1,000. The likeliest wrong answer is A$384.40, which multiplies 620 by 0.62. Divide to turn USD into AUD."
+    "US$480 at 0.60 USD per AUD costs 480 ÷ 0.60 = A$800. Multiplying gives A$288, which uses the wrong operation. Divide to turn USD into AUD."
    ],
    [
     "If foreign interest rates rise relative to Australian rates, demand for AUD may fall because:",
@@ -4107,7 +4107,7 @@ const PRACTICE={
      "Imports become illegal until the foreign rate falls again"
     ],
     1,
-    "Funds can leave for a higher return, which sells AUD. The likeliest wrong answer is “Australian exports must stop”. Trade may change, but the direct investment channel is the interest gap."
+    "If foreign interest rates rise relative to Australian rates, some investors move funds towards the higher foreign return, so demand for AUD may fall. Australian exports do not have to stop."
    ],
    [
     "A current account deficit means:",
@@ -4118,7 +4118,7 @@ const PRACTICE={
      "The AUD cannot change"
     ],
     2,
-    "A deficit means current payments abroad are larger than current receipts. The likeliest wrong answer is “The budget is in surplus”. The budget balance is not the current account."
+    "A current account deficit means payments for imports and related current payments exceed the matching receipts. A budget surplus is a different balance. The budget is not the current account."
    ],
    [
     "Appreciation of the AUD can hurt:",
@@ -4129,7 +4129,7 @@ const PRACTICE={
      "Exporters who compete on foreign price"
     ],
     3,
-    "A stronger AUD makes exports dearer for foreign buyers. The likeliest wrong answer is “Importers who buy goods priced in foreign currency”. Importers usually gain when the AUD appreciates, because imports cost fewer AUD."
+    "Appreciation of the AUD can hurt exporters who compete on foreign price, because Australian goods become dearer for foreign buyers. Importers usually gain, because imports cost fewer Australian dollars."
    ]
   ],
   "short": [
