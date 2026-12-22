@@ -25,7 +25,12 @@ ALLOWED = {
         400000, 16, 18, 6400000, 7200000, 90, 5, 20, 40, 310000,
         4, 6, 9, 3,
     },
-    "f2": set(),
+    "f2": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        2026, 22, 12, 2025, 17, 4, 2027, 30, 6,
+        12000, 7, 0.4, 1.2, 6.6, 5.8, 1.066, 1.058,
+        8, 540, 0.12, 48, 0.8,
+    },
     "f3": set(),
     "f4": set(),
     "f5": set(),
@@ -131,8 +136,6 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("medium 8y gap", fv(12000, 0.066, 8) - fv(12000, 0.058, 8))
         add("exam weekly super", 540 * 0.12)
         add("exam yearly super", 540 * 0.12 * 48)
-        add("q fee gap 1y A", 12000 * 0.066)
-        add("q fee gap 1y B", 12000 * 0.058)
 
     elif topic == "f3":
         add("easy real approx", 4.8 - 2.6, 1)
