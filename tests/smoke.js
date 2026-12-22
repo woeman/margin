@@ -61,6 +61,9 @@ const { chromium } = require('playwright');
   await page.route(/^https:\/\/woeman\.github\.io\/mise\//, r => r.fulfill({ contentType: 'text/html', body: '<p>Mise</p>' }));
   await page.evaluate(() => { location.hash = 'sam-books-week'; });
   await page.waitForURL(MISE + '#sam-books-week', { timeout: 5000 }).catch(() => moved.push('#sam-books-week did not move to Mise'));
+  // The redirect leaves the stub page. Come back to Margin before the checks below.
+  await page.goto(url);
+  await page.waitForTimeout(500);
 
   // 5. The idle business: start it, run 400 days and check the books balance every day.
   await page.evaluate(() => { location.hash = 'home'; });
