@@ -15,7 +15,7 @@ TOPICS = ["e1", "e2", "e3", "e4", "e5", "e7a", "e7b", "e8", "e9", "e10", "e11"]
 # Inputs, dates, question numbers and official labels. Computed results are added below.
 ALLOWED = {
     "e1": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 22, 36, 40},
-    "e2": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 28, 30, 40, 90},
+    "e2": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 28, 30, 40, 48, 90},
     "e3": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 4, 5, 10, 12, 40, 50, 60, 76, 80, 100},
     "e4": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 35, 40, 50, 60, 70, 80, 100, 300, 380, 500, 800},
     "e5": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 25, 40, 50, 80, 110, 140, 200, 240, 280, 380},
@@ -80,6 +80,9 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q eq P", (40 - 8) / 8, 0)
         add("q eq trap", (40 - 8) / 4, 0)
         add("q shortage", 28 - 20, 0)
+        add("short eq P", (48 - 12) / 12, 0)
+        add("short eq gap", 48 - 12, 0)
+        add("short eq Q", 48 - 6 * 3, 0)
     elif topic == "e3":
         add("avg Q", (50 + 40) / 2, 0)
         add("pct Q", (40 - 50) / 45 * 100, 2)
@@ -332,6 +335,47 @@ def check_letters_and_explanations(all_items: list[tuple[str, dict]]) -> list[st
     return errs
 
 
+def situation_sets(text: str) -> list[tuple[str, set[float]]]:
+    body = text.split("## Worked examples", 1)[1].split("## Multiple-choice", 1)[0]
+    out = []
+    for chunk in re.split(r"\n### ", "\n" + body):
+        m = re.search(r"\*\*Situation:\*\*\s*(.+)", chunk)
+        if not m:
+            continue
+        level = chunk.strip().split("\n", 1)[0]
+        out.append((level, set(numbers_in(m.group(1)))))
+    return out
+
+
+def question_stems(text: str) -> list[tuple[str, set[float]]]:
+    items = []
+    body = text.split("## Multiple-choice questions", 1)[1].split("## Short-answer", 1)[0]
+    for block in re.split(r"\n(?=\d+\. )", body):
+        m = re.match(r"(\d+)\.\s+(.+)", block)
+        if m:
+            items.append((f"q{m.group(1)}", set(numbers_in(m.group(2)))))
+    if "## Short-answer questions" in text:
+        short = text.split("## Short-answer questions", 1)[1]
+        for i, m in enumerate(re.finditer(r"\*\*Q:\*\*\s*(.+)", short), 1):
+            items.append((f"short answer {i}", set(numbers_in(m.group(1)))))
+    return items
+
+
+def check_repeated_example_numbers(topic: str, text: str) -> list[str]:
+    """Flag a question whose numbers include every given figure from a worked example."""
+    errs = []
+    situations = situation_sets(text)
+    for name, qn in question_stems(text):
+        for level, sn in situations:
+            if len(sn) < 2:
+                continue
+            if sn <= qn:
+                errs.append(
+                    f"{topic} {name}: uses the same set of numbers as the {level} worked example ({', '.join(str(n) for n in sorted(sn))})"
+                )
+    return errs
+
+
 def check_structure(topic: str, text: str) -> list[str]:
     errs = []
     if text.count("### Easy") != 1 or text.count("### Medium") != 1 or text.count("### Exam") != 1:
@@ -365,6 +409,7 @@ def main() -> int:
             continue
         text = path.read_text(encoding="utf-8")
         errs = check_structure(topic, text)
+        errs.extend(check_repeated_example_numbers(topic, text))
         for item in parse_mcqs(text):
             all_items.append((topic, item))
         comps = computed_for(topic)

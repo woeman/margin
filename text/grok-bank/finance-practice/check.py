@@ -568,6 +568,49 @@ def check_letters_and_explanations(all_items: list[tuple[str, dict]]) -> list[st
     return errs
 
 
+def situation_sets(text: str) -> list[tuple[str, set[float]]]:
+    body = text.split("## Worked examples", 1)[1].split("## Multiple-choice", 1)[0]
+    out = []
+    for chunk in re.split(r"\n### ", "\n" + body):
+        m = re.search(r"\*\*Situation:\*\*\s*(.+)", chunk)
+        if not m:
+            continue
+        level = chunk.strip().split("\n", 1)[0]
+        out.append((level, set(numbers_in(m.group(1)))))
+    return out
+
+
+def question_stems(text: str) -> list[tuple[str, set[float]]]:
+    items = []
+    if "## Multiple-choice questions" not in text:
+        return items
+    body = text.split("## Multiple-choice questions", 1)[1].split("## Short-answer", 1)[0]
+    for block in re.split(r"\n(?=\d+\. )", body):
+        m = re.match(r"(\d+)\.\s+(.+)", block)
+        if m:
+            items.append((f"q{m.group(1)}", set(numbers_in(m.group(2)))))
+    if "## Short-answer questions" in text:
+        short = text.split("## Short-answer questions", 1)[1]
+        for i, m in enumerate(re.finditer(r"\*\*Q:\*\*\s*(.+)", short), 1):
+            items.append((f"short answer {i}", set(numbers_in(m.group(1)))))
+    return items
+
+
+def check_repeated_example_numbers(topic: str, text: str) -> list[str]:
+    """Flag a question whose numbers include every given figure from a worked example."""
+    errs = []
+    situations = situation_sets(text)
+    for name, qn in question_stems(text):
+        for level, sn in situations:
+            if len(sn) < 2:
+                continue
+            if sn <= qn:
+                errs.append(
+                    f"{topic} {name}: uses the same set of numbers as the {level} worked example ({', '.join(str(n) for n in sorted(sn))})"
+                )
+    return errs
+
+
 def check_structure(topic: str, text: str) -> list[str]:
     errs = []
     if text.count("### Easy") != 1 or text.count("### Medium") != 1 or text.count("### Exam") != 1:
@@ -605,6 +648,7 @@ def main() -> int:
         present.append(topic)
         text = path.read_text(encoding="utf-8")
         errs = check_structure(topic, text)
+        errs.extend(check_repeated_example_numbers(topic, text))
         for item in parse_mcqs(text):
             all_items.append((topic, item))
         comps = computed_for(topic)
