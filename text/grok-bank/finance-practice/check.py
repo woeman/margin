@@ -80,7 +80,13 @@ ALLOWED = {
         14, -6, 0.35, 0.40, 0.25, 70, 8, 30, 10, 0.8, 8000, 6.5, 0.065,
         0.70, 0.30, 52,
     },
-    "f9": set(),
+    "f9": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        2026, 1983, 0.7000, 0.70, 420, 350, 294, 0.7500, 0.75,
+        155.00, 155, 62000, 0.6960, 0.7040, 0.7200, 0.6800, 0.68,
+        0.6000, 900, 540, 480, 0.6250, 768, 142.00, 142, 208.82,
+        1901, 1.0000, 70, 1.43,
+    },
     "fcc": set(),
     "f10": set(),
     "f11": set(),
@@ -344,17 +350,22 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q dollar", 0.065 * 8000)
 
     elif topic == "f9":
-        add("easy aud needed", 350 / 0.65)
-        add("easy usd got", 500 * 0.65)
-        add("medium old", 350 / 0.70)
-        add("medium new", 350 / 0.65)
-        add("medium extra", 350 / 0.65 - 350 / 0.70)
-        add("exam cross", 0.65 * 148, 2)
-        add("exam jpy to aud", 74000 / (0.65 * 148))
-        add("exam flip", 1 / 0.65, 4)
-        add("exam spread", 0.6520 - 0.6480, 4)
-        add("q convert", 800 / 0.64)
-        add("q usd", 640 * 0.64)
+        add("easy aud needed", 420 / 0.70)
+        add("easy usd got", 350 * 0.70)
+        add("easy wrong mul", 420 * 0.70, 0)
+        add("medium old", 420 / 0.75)
+        add("medium new", 420 / 0.70)
+        add("medium extra", 420 / 0.70 - 420 / 0.75)
+        add("exam cross", 0.70 * 155, 2)
+        add("exam jpy to aud", 62000 / (0.70 * 155))
+        add("exam flip", 1 / 0.70, 4)
+        add("exam spread", 0.7040 - 0.6960, 4)
+        add("q aud for 900", 900 / 0.60)
+        add("q wrong mul", 900 * 0.60)
+        add("q usd from 480", 480 * 0.6250)
+        add("q wrong div", 480 / 0.6250)
+        add("q cross", 0.68 * 142, 2)
+        add("q cross wrong", 142 / 0.68, 2)
 
     elif topic == "fcc":
         add("easy daily", 1800 * 0.19 / 365, 2)
@@ -405,12 +416,12 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
 
 
 NUM_RE = re.compile(
-    r"(?<![A-Za-z0-9])\$?-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![A-Za-z0-9.$])\$?-?\d+(?:\.\d+)?"
+    r"(?<![A-Za-z0-9])(?:US|A)?\$?-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![A-Za-z0-9.$])(?:US|A)?\$?-?\d+(?:\.\d+)?"
 )
 
 
 def parse_number(tok: str) -> float:
-    t = tok.replace("$", "").replace(",", "")
+    t = tok.replace("US$", "").replace("A$", "").replace("$", "").replace(",", "")
     return float(t)
 
 
