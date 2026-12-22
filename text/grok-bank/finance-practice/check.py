@@ -67,7 +67,12 @@ ALLOWED = {
         0.045, 45, 6, 0.06, 1.06, 3, 1.05, 1.1025, 40, 960,
         980, 1025, 85, 35, 700, 3.5, 0.035, 24, 5.5, 45, 4.5, 950,
     },
-    "f7": set(),
+    "f7": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        1987, 1.80, 36, 32, 1.20, 38, 6, 7.20, 42, 2.10, 250, 1.40,
+        180, 1.25, 64, 56, 8, 28, 0.90, 31, 3.90, 48, 3.00, 200,
+        100, 5,
+    },
     "f8": set(),
     "f9": set(),
     "fcc": set(),
@@ -277,13 +282,24 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
 
     elif topic == "f7":
         add("easy dy", 1.80 / 36 * 100, 2)
+        add("medium gain", 38 - 32, 2)
+        add("medium total", (38 - 32) + 1.20, 2)
         add("medium hpr", (38 - 32 + 1.20) / 32 * 100, 2)
+        add("medium hpr no div", (38 - 32) / 32 * 100, 2)
         add("exam pe", 42 / 2.10, 2)
-        add("q div income", 250 * 1.40)
-        add("q pct fall", (27 - 30) / 30 * 100, 2)
-        add("q dy on cost trap", 1.80 / 30 * 100, 2)
-        add("q hpr no div", (38 - 32) / 32 * 100, 2)
-        add("q income check", 200 * 1.50)
+        add("exam income", 250 * 1.40)
+        add("q div income", 180 * 1.25)
+        add("q pct fall", (56 - 64) / 64 * 100, 2)
+        add("q fall dollars", 56 - 64, 0)
+        add("q wrong base", -8 / 56 * 100, 2)
+        add("q hpr", (31 - 28 + 0.90) / 28 * 100, 2)
+        add("q hpr no div", (31 - 28) / 28 * 100, 2)
+        add("q dollar gain", (31 - 28) + 0.90, 2)
+        add("q pe", 48 / 3.00, 2)
+        add("q pe invert", 3.00 / 48, 2)
+        add("q div only yield", 0.90 / 28 * 100, 2)
+        add("q shares plus dividend", 180 + 1.25)
+        add("q price plus eps", 48 + 3.00, 0)
 
     elif topic == "f8":
         add("easy er", expected_return([(0.25, 12), (0.45, 6), (0.30, -4)]), 2)
