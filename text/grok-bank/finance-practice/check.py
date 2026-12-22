@@ -61,7 +61,12 @@ ALLOWED = {
         9, 1.0225, 2.25,
         8.33,
     },
-    "f6": set(),
+    "f6": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        1000, 4, 0.04, 1.04, 1.169859, 2000, 5, 0.05, 55, 1050,
+        0.045, 45, 6, 0.06, 1.06, 3, 1.05, 1.1025, 40, 960,
+        980, 1025, 85, 35, 700, 3.5, 0.035, 24, 5.5, 45, 4.5, 950,
+    },
     "f7": set(),
     "f8": set(),
     "f9": set(),
@@ -244,6 +249,7 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q simple interest 1800", 1800 * 0.054 * 3)
 
     elif topic == "f6":
+        add("easy factor", 1.04 ** 4, 6)
         add("easy zcb", zcb(1000, 0.04, 4))
         add("easy zcb wrong", fv(1000, 0.04, 4))
         add("medium coupon", 1000 * 0.045)
@@ -260,6 +266,14 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("exam current yield", 55 / 1050 * 100, 2)
         add("q cy trap face", 55 / 1000 * 100, 1)
         add("q hpr", (1025 - 980 + 40) / 980 * 100, 2)
+        add("q zcb 2y", zcb(1000, 0.05, 2))
+        add("q zcb wrong", fv(1000, 0.05, 2))
+        add("q coupon 2000", 2000 * 0.035)
+        add("q cy 960", 40 / 960 * 100, 2)
+        add("q cy face trap", 40 / 1000 * 100, 2)
+        add("q coupon only hpr", 40 / 980 * 100, 2)
+        add("q capital gain", 1025 - 980, 0)
+        add("q gain only hpr", (1025 - 980) / 980 * 100, 2)
 
     elif topic == "f7":
         add("easy dy", 1.80 / 36 * 100, 2)
