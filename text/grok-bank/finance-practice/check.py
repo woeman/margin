@@ -31,7 +31,13 @@ ALLOWED = {
         12000, 7, 0.4, 1.2, 6.6, 5.8, 1.066, 1.058,
         8, 540, 0.12, 48, 0.8,
     },
-    "f3": set(),
+    "f3": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        2026, 22, 12,
+        4.8, 2.6, 1.048, 1.026, 1.021442495, 0.021442495,
+        1.8, 2.9, 1.018, 1.029, 1.047522, 0.047522,
+        5, 0, 0.25, 25, 0.01, 4.00, 4.25, 6.25, 10,
+    },
     "f4": set(),
     "f5": set(),
     "f6": set(),
@@ -139,11 +145,14 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
 
     elif topic == "f3":
         add("easy real approx", 4.8 - 2.6, 1)
+        add("medium ratio", 1.048 / 1.026, 9)
         add("medium real exact", fisher_exact(0.048, 0.026) * 100, 2)
         add("exam nom approx", 1.8 + 2.9, 1)
+        add("exam product", 1.018 * 1.029, 6)
         add("exam exact nom", ((1.018) * (1.029) - 1) * 100, 2)
         add("q real 5-3", 5 - 3, 0)
-        add("q exact check", fisher_exact(0.05, 0.03) * 100, 2)
+        add("q exact 5 and 3", fisher_exact(0.05, 0.03) * 100, 2)
+        add("q bp rise relative", (0.25 / 4.00) * 100, 2)
 
     elif topic == "f4":
         add("easy I", si(2200, 0.03, 4))
