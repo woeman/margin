@@ -15,7 +15,7 @@ TOPICS = ["e1", "e2", "e3", "e4", "e5", "e7a", "e7b", "e8", "e9", "e10", "e11"]
 # Inputs, dates, question numbers and official labels. Computed results are added below.
 ALLOWED = {
     "e1": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 22, 36, 40},
-    "e2": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 28, 30, 40, 48, 90},
+    "e2": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 28, 36, 40, 48},
     "e3": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 4, 5, 10, 12, 40, 50, 60, 76, 80, 100},
     "e4": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 35, 40, 50, 60, 70, 80, 100, 300, 380, 500, 800},
     "e5": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 25, 40, 50, 80, 110, 140, 200, 240, 280, 380},
@@ -62,20 +62,21 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("inside panels", 10, 0)
         add("half wheat", 10, 0)
     elif topic == "e2":
-        # 90 - 2P = 30 + 2P
-        add("eq P", (90 - 30) / 4, 0)
-        add("eq Q", 90 - 2 * 15, 0)
-        add("trap collected", 60, 0)
-        add("trap half", 10, 0)
-        add("old Qd at 15", 90 - 2 * 15, 0)
-        add("new Qs at 15", 20 + 2 * 15, 0)
-        add("shortage at 15", 60 - 50, 0)
-        add("shift intercept", 90 - 20, 0)
-        add("new P", (90 - 20) / 4, 2)
-        add("new Q", 90 - 2 * 17.5, 0)
-        add("Qd at 12", 90 - 2 * 12, 0)
-        add("Qs at 12", 30 + 2 * 12, 0)
-        add("shortage at 12", 66 - 54, 0)
+        # 36 - 4P = 12 + 4P
+        add("eq P", (36 - 12) / 8, 0)
+        add("eq Q", 36 - 4 * 3, 0)
+        add("gap", 36 - 12, 0)
+        add("slope sum", 4 + 4, 0)
+        add("old Qd at 3", 36 - 4 * 3, 0)
+        add("new Qs at 3", 4 + 4 * 3, 0)
+        add("shortage at 3", 24 - 16, 0)
+        add("shift size", 12 - 4, 0)
+        add("new intercept gap", 36 - 4, 0)
+        add("new P", (36 - 4) / 8, 0)
+        add("new Q", 36 - 4 * 4, 0)
+        add("Qd at 2", 36 - 4 * 2, 0)
+        add("Qs at 2", 12 + 4 * 2, 0)
+        add("shortage at 2", 28 - 20, 0)
         add("q intercept gap", 40 - 8, 0)
         add("q eq P", (40 - 8) / 8, 0)
         add("q eq trap", (40 - 8) / 4, 0)
