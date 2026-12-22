@@ -2233,5 +2233,1918 @@ const PRACTICE={
     "Employers generally pay super for eligible work in Australia. After leaving, and once the temporary visa has ceased, the student may claim a DASP. Tax is withheld, and the rate depends on visa type. If they do not claim it, the fund may later send unclaimed money to the ATO. Check the ATO DASP page before leaving."
    ]
   ]
+ },
+ "e1": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. Dollar amounts, hours and output figures are examples, not official statistics.",
+   "Methods used: opportunity cost of 1 X = amount of Y given up ÷ amount of X gained. A point on the PPF is efficient. A point inside wastes resources. A point outside cannot be reached yet. Comparative advantage means the lower opportunity cost."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "Noor has 6 free hours on Saturday. A café pays $22 an hour. She can work, or she can study. (Example wage.)",
+    "steps": [
+     "If she works all 6 hours, pay = 6 × $22 = $132.",
+     "If she studies, she gives up that pay.",
+     "Opportunity cost of the study time = $132 of wages she does not earn.",
+     "The café wage is the next best use of those hours, so it is the opportunity cost."
+    ],
+    "answer": "The opportunity cost of studying for 6 hours is $132.",
+    "means": "Opportunity cost is the next best option you give up, not every option added together."
+   },
+   {
+    "level": "Medium",
+    "situation": "A small region can use all its resources to make 40 tonnes of wheat or 20 solar panels. The PPF is a straight line. (Example figures.)",
+    "steps": [
+     "Moving from all wheat to all panels gives up 40 tonnes of wheat and gains 20 panels.",
+     "Opportunity cost of 1 panel = 40 ÷ 20 = 2 tonnes of wheat.",
+     "Opportunity cost of 1 tonne of wheat = 20 ÷ 40 = 0.5 of a panel.",
+     "A point that makes 20 tonnes of wheat and 10 panels sits on the line, so it is efficient.",
+     "A point that makes 10 tonnes and 10 panels uses only half the wheat and half the panels, so it is inside the PPF."
+    ],
+    "answer": "One panel costs 2 tonnes of wheat. One tonne of wheat costs 0.5 of a panel.",
+    "means": "On a straight PPF the opportunity cost stays the same as you move along the line."
+   },
+   {
+    "level": "Exam",
+    "situation": "In one day, Ana can make 10 shirts or 5 hats. Ben can make 6 shirts or 6 hats. (Example figures.)",
+    "steps": [
+     "Ana's opportunity cost of 1 hat = 10 ÷ 5 = 2 shirts.",
+     "Ben's opportunity cost of 1 hat = 6 ÷ 6 = 1 shirt.",
+     "Ana's opportunity cost of 1 shirt = 5 ÷ 10 = 0.5 of a hat.",
+     "Ben's opportunity cost of 1 shirt = 6 ÷ 6 = 1 hat.",
+     "Ben gives up fewer shirts to make a hat, so he has the comparative advantage in hats. Ana has the comparative advantage in shirts."
+    ],
+    "answer": "Ben should make hats and Ana should make shirts, then they can trade.",
+    "means": "Comparative advantage is about the lower opportunity cost, not about who can make more of everything."
+   }
+  ],
+  "mcq": [
+   [
+    "Scarcity means:",
+    [
+     "Resources are limited and wants are not",
+     "There is not enough money in the banks",
+     "Prices of most goods stay high all year",
+     "Only some people can find any paid work"
+    ],
+    0,
+    "Scarcity is limited resources facing unlimited wants, so people must choose. The likeliest wrong answer is “There is not enough money in the banks”. Scarcity is about real resources, not only about money."
+   ],
+   [
+    "Opportunity cost is:",
+    [
+     "The money price written on the good",
+     "The value of the next best option given up",
+     "The total of every option you gave up",
+     "Money already spent that you cannot get back"
+    ],
+    1,
+    "Opportunity cost is only the next best option. The likeliest wrong answer is “The total of every option you gave up”. Adding every option overstates the cost. Money already spent is a sunk cost."
+   ],
+   [
+    "A point inside the PPF shows:",
+    [
+     "Economic growth that moved the curve out",
+     "A point the economy cannot reach yet",
+     "Resources that are idle or wasted",
+     "The most efficient mix of the two goods"
+    ],
+    2,
+    "Inside the curve, the economy could make more of both goods. The likeliest wrong answer is “A point the economy cannot reach yet”. That describes a point outside the PPF."
+   ],
+   [
+    "Which change would shift a PPF outward?",
+    [
+     "A recession that leaves workers idle",
+     "Moving workers from farms into factories",
+     "A rise in the price of one of the goods",
+     "More workers, or better technology"
+    ],
+    3,
+    "More resources or better technology push the whole frontier out. The likeliest wrong answer is “Moving workers from farms into factories”. That is a move along the PPF, not a shift."
+   ],
+   [
+    "A PPF bows out because:",
+    [
+     "Opportunity cost rises as you make more of one good",
+     "Opportunity cost stays the same along the curve",
+     "The economy can reach points outside the curve",
+     "Prices rise whenever the economy produces more"
+    ],
+    0,
+    "Resources are not equally good at both goods, so each extra unit costs more. The likeliest wrong answer is “Opportunity cost stays the same along the curve”. That is true of a straight-line PPF, not a bowed-out one."
+   ],
+   [
+    "Absolute advantage means a country:",
+    [
+     "Gives up less of the other good to make it",
+     "Can make more of the good with its resources",
+     "Must trade before it can produce that good",
+     "Has a higher opportunity cost of that good"
+    ],
+    1,
+    "Absolute advantage is about being able to produce more. The likeliest wrong answer is “Gives up less of the other good to make it”. That is comparative advantage."
+   ],
+   [
+    "Comparative advantage means a producer:",
+    [
+     "Can make more of both goods than anyone else",
+     "Has the higher opportunity cost of that good",
+     "Gives up less to make that good than others do",
+     "Can only produce if other countries do not trade"
+    ],
+    2,
+    "Comparative advantage follows the lower opportunity cost. The likeliest wrong answer is “Can make more of both goods than anyone else”. A producer can be worse at both goods and still have a comparative advantage in one."
+   ],
+   [
+    "Noor studies for 4 hours. The café pays $22 an hour. The opportunity cost of the study time is:",
+    [
+     "$22",
+     "$44",
+     "$66",
+     "$88"
+    ],
+    3,
+    "4 × $22 = $88 of wages given up. The likeliest wrong answer is $22, which uses only one hour. Multiply by all the hours she does not work."
+   ],
+   [
+    "A region gives up 40 tonnes of wheat to gain 20 panels. The opportunity cost of 1 panel is:",
+    [
+     "2 tonnes of wheat",
+     "0.5 of a tonne of wheat",
+     "20 tonnes of wheat",
+     "40 tonnes of wheat"
+    ],
+    0,
+    "40 ÷ 20 = 2 tonnes of wheat per panel. The likeliest wrong answer is 0.5 of a tonne of wheat, which flips the division. Divide what you give up by what you gain."
+   ],
+   [
+    "On a PPF, moving from one efficient point to another means:",
+    [
+     "The whole curve shifts out because of growth",
+     "You gain one good and give up some of the other",
+     "The economy can now reach points outside the curve",
+     "Idle resources are put to work for the first time"
+    ],
+    1,
+    "A move along the PPF is a trade-off between the two goods. The likeliest wrong answer is “Idle resources are put to work for the first time”. Putting idle resources to work moves the economy from inside the curve onto the curve."
+   ]
+  ],
+  "short": [
+   [
+    "What is opportunity cost? Give a short Australian-style example.",
+    "Opportunity cost is the value of the next best option you give up. If you skip a paid shift to study, the opportunity cost includes the wages you do not earn. It is not the total of every option you could have chosen."
+   ],
+   [
+    "What do points on, inside and outside a PPF mean?",
+    "A point on the PPF uses resources fully, so it is efficient. A point inside means some resources are idle or wasted. A point outside cannot be reached with the resources and technology the economy has now."
+   ],
+   [
+    "Why can two countries both gain from trade even if one can make more of both goods?",
+    "Trade follows comparative advantage, which is the lower opportunity cost. Each country makes the good it gives up less to produce, then they trade. Both can end up with more than if each tried to make everything alone."
+   ]
+  ]
+ },
+ "e2": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. Prices and quantities are examples, not live market prices.",
+   "Methods used: set Qd = Qs to find equilibrium, then put the price back in to find quantity. A change in the good's own price is a movement along a curve. Anything else shifts the curve. Shortage means Qd > Qs. Surplus means Qs > Qd."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "A local market for bread rolls has Qd = 90 − 2P and Qs = 30 + 2P. Q is rolls and P is dollars. (Example equations.)",
+    "steps": [
+     "Set quantity demanded equal to quantity supplied: 90 − 2P = 30 + 2P.",
+     "60 = 4P, so P = $15.",
+     "Put P = 15 into demand: Q = 90 − 2 × 15 = 60 rolls.",
+     "Check supply: Q = 30 + 2 × 15 = 60 rolls. The two sides match."
+    ],
+    "answer": "The equilibrium price is $15 and the equilibrium quantity is 60 rolls.",
+    "means": "Equilibrium is the price where the amount buyers want equals the amount sellers offer."
+   },
+   {
+    "level": "Medium",
+    "situation": "The same bread-roll market now has a flour shortage. Supply becomes Qs = 20 + 2P. Demand stays Qd = 90 − 2P. (Example equations.)",
+    "steps": [
+     "Supply has shifted left. At every price, sellers offer 10 fewer rolls.",
+     "At the old price of $15, Qd is still 60, but Qs = 20 + 2 × 15 = 50.",
+     "Shortage at $15 = 60 − 50 = 10 rolls.",
+     "New equilibrium: 90 − 2P = 20 + 2P, so 70 = 4P and P = $17.50.",
+     "New quantity: Q = 90 − 2 × 17.50 = 55 rolls."
+    ],
+    "answer": "The new equilibrium is $17.50 and 55 rolls. Price rises and quantity falls.",
+    "means": "A left shift of supply raises the price and lowers the quantity. Buyers move along the demand curve. Demand itself does not shift."
+   },
+   {
+    "level": "Exam",
+    "situation": "In the original market, the price is held at $12. Qd = 90 − 2P and Qs = 30 + 2P. (Example equations.)",
+    "steps": [
+     "At $12, quantity demanded = 90 − 2 × 12 = 66 rolls.",
+     "At $12, quantity supplied = 30 + 2 × 12 = 54 rolls.",
+     "Quantity demanded is larger than quantity supplied.",
+     "Shortage = 66 − 54 = 12 rolls.",
+     "$12 is below the equilibrium price of $15, so buyers want more than sellers offer."
+    ],
+    "answer": "At $12 there is a shortage of 12 rolls.",
+    "means": "A price below equilibrium creates a shortage. A price above equilibrium creates a surplus."
+   }
+  ],
+  "mcq": [
+   [
+    "The law of demand says that, other things equal:",
+    [
+     "A higher price leads to a higher quantity demanded",
+     "A higher price leads to a lower quantity demanded",
+     "Price and quantity demanded move the same way",
+     "Demand rises whenever the price of tea rises"
+    ],
+    1,
+    "When the price rises, buyers want less. The likeliest wrong answer is “A higher price leads to a higher quantity demanded”. That reverses the law of demand."
+   ],
+   [
+    "A change in the good's own price causes:",
+    [
+     "The demand curve to shift to the right",
+     "The supply curve to shift to the left",
+     "A movement along the demand curve",
+     "Both curves to shift at the same time"
+    ],
+    2,
+    "The good's own price moves you along the curve. The likeliest wrong answer is “The demand curve to shift to the right”. A shift needs a change other than the good's own price."
+   ],
+   [
+    "Equilibrium is the price where:",
+    [
+     "Quantity demanded is larger than quantity supplied",
+     "Quantity supplied is larger than quantity demanded",
+     "Every seller makes the same profit",
+     "Quantity demanded equals quantity supplied"
+    ],
+    3,
+    "The curves cross where the two quantities match. The likeliest wrong answer is “Quantity demanded is larger than quantity supplied”. That is a shortage, not equilibrium."
+   ],
+   [
+    "If the price is above equilibrium, the market has:",
+    [
+     "A surplus, because sellers offer more than buyers want",
+     "A shortage, because buyers want more than sellers offer",
+     "No change, because price cannot fall",
+     "A shift of demand to the right"
+    ],
+    0,
+    "At a high price, quantity supplied is larger than quantity demanded. The likeliest wrong answer is “A shortage, because buyers want more than sellers offer”. A shortage happens when the price is below equilibrium."
+   ],
+   [
+    "Tea and coffee are substitutes. The price of coffee rises. Demand for tea:",
+    [
+     "Shifts left, because tea drinkers switch to coffee",
+     "Shifts right, because some coffee drinkers switch to tea",
+     "Does not change, because only coffee's price changed",
+     "Moves along the tea demand curve and does not shift"
+    ],
+    1,
+    "Dearer coffee makes tea more attractive, so tea demand shifts right. The likeliest wrong answer is “Does not change, because only coffee's price changed”. The price of a substitute shifts demand for the other good."
+   ],
+   [
+    "Milk is an input for flat whites. The price of milk falls. Supply of flat whites:",
+    [
+     "Shifts left, so the price of flat whites rises",
+     "Does not change, because cafés set the price themselves",
+     "Shifts right, because cafés can make them more cheaply",
+     "Moves along the supply curve and does not shift"
+    ],
+    2,
+    "Lower input costs shift supply right. The likeliest wrong answer is “Moves along the supply curve only”. A movement along supply needs a change in the flat white's own price."
+   ],
+   [
+    "Instant noodles are an inferior good for many students. Incomes rise. Demand for instant noodles:",
+    [
+     "Shifts right, because students can buy more of everything",
+     "Moves along the demand curve to a higher price",
+     "Stays the same, because tastes have not changed",
+     "Shifts left, because students buy fewer instant noodles"
+    ],
+    3,
+    "For an inferior good, higher income shifts demand left. The likeliest wrong answer is “Shifts right, because students can buy more of everything”. That is what happens for a normal good."
+   ],
+   [
+    "Qd = 90 − 2P and Qs = 30 + 2P. The equilibrium price is:",
+    [
+     "$15",
+     "$10",
+     "$20",
+     "$30"
+    ],
+    0,
+    "90 − 2P = 30 + 2P, so 60 = 4P and P = $15. The likeliest wrong answer is $30, which sets 2P = 60 and forgets to collect both price terms. Move both price terms to one side first."
+   ],
+   [
+    "At a price of $12, Qd = 66 and Qs = 54. The market has:",
+    [
+     "A surplus of 12 units",
+     "A shortage of 12 units",
+     "Equilibrium, because both quantities are positive",
+     "A surplus of 66 units"
+    ],
+    1,
+    "Shortage = 66 − 54 = 12. The likeliest wrong answer is “A surplus of 12 units”. A surplus would mean quantity supplied is larger, not smaller."
+   ],
+   [
+    "Demand and supply both shift right. What must happen?",
+    [
+     "The price must rise",
+     "The price must fall",
+     "The quantity must rise",
+     "The quantity must fall"
+    ],
+    2,
+    "Both shifts raise equilibrium quantity. The likeliest wrong answer is “The price must rise”. Price can rise or fall, depending on which shift is larger."
+   ]
+  ],
+  "short": [
+   [
+    "What is the difference between a movement along a demand curve and a shift of the demand curve?",
+    "A movement along the curve happens when the good's own price changes. A shift happens when something else changes, such as income, tastes, or the price of a substitute or complement. Only a shift changes demand at every price."
+   ],
+   [
+    "A cyclone damages banana farms in Queensland. What happens to price and quantity if demand stays the same?",
+    "Supply shifts left. At the old price there is a shortage, so the price rises. The new equilibrium has a higher price and a lower quantity."
+   ],
+   [
+    "How do you find equilibrium from Qd = 90 − 2P and Qs = 30 + 2P?",
+    "Set the two equations equal: 90 − 2P = 30 + 2P. Then 60 = 4P, so P = 15. Put P = 15 back into either equation. Quantity is 60. Check that demand and supply give the same quantity."
+   ]
+  ]
+ },
+ "e3": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. Prices and quantities are examples. Look up real petrol prices from the ACCC if you need a live figure.",
+   "Methods used: midpoint % change = change ÷ average of start and end. PED = % change in quantity demanded ÷ % change in price. Drop the minus sign when you judge elastic or inelastic. Total revenue = price × quantity. Income elasticity keeps its sign. Cross-price elasticity keeps its sign."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "A campus café sells flat whites. The price rises from $4.00 to $5.00. Daily sales fall from 50 to 40. (Example figures.)",
+    "steps": [
+     "Average quantity = (50 + 40) ÷ 2 = 45. % change in quantity = (40 − 50) ÷ 45 × 100 = −22.22%.",
+     "Average price = (4.00 + 5.00) ÷ 2 = 4.50. % change in price = (5.00 − 4.00) ÷ 4.50 × 100 = 22.22%.",
+     "PED = 22.22 ÷ 22.22 = 1.00, ignoring the minus sign.",
+     "PED is exactly 1, so demand is unit elastic.",
+     "Revenue before = $4.00 × 50 = $200. Revenue after = $5.00 × 40 = $200. Revenue does not change."
+    ],
+    "answer": "PED is 1.00. Demand is unit elastic, and total revenue stays $200.",
+    "means": "With unit elastic demand, a price rise and the quantity fall cancel out in total revenue."
+   },
+   {
+    "level": "Medium",
+    "situation": "A bakery sells pies. The price rises from $5.00 to $6.00. Daily sales fall from 80 to 76. Use the midpoint method. (Example figures.)",
+    "steps": [
+     "Average quantity = (80 + 76) ÷ 2 = 78. % change in quantity = (76 − 80) ÷ 78 × 100 = −5.13%.",
+     "Average price = (5.00 + 6.00) ÷ 2 = 5.50. % change in price = 1.00 ÷ 5.50 × 100 = 18.18%.",
+     "PED = 5.13 ÷ 18.18 = 0.28, ignoring the minus sign.",
+     "0.28 is less than 1, so demand is inelastic.",
+     "Revenue before = $5.00 × 80 = $400. Revenue after = $6.00 × 76 = $456. Revenue rises by $56."
+    ],
+    "answer": "PED is about 0.28. Demand is inelastic, and total revenue rises from $400 to $456.",
+    "means": "When demand is inelastic, price and total revenue move in the same direction."
+   },
+   {
+    "level": "Exam",
+    "situation": "In a town, average income rises by 5%. People buy 8% more café meals and 4% fewer packets of instant noodles. (Example figures.)",
+    "steps": [
+     "Income elasticity of café meals = 8% ÷ 5% = 1.6.",
+     "The sign is positive, so café meals are a normal good.",
+     "1.6 is greater than 1, so demand for café meals is income elastic.",
+     "Income elasticity of instant noodles = −4% ÷ 5% = −0.8.",
+     "The sign is negative, so instant noodles are an inferior good."
+    ],
+    "answer": "Café meals have income elasticity 1.6. Instant noodles have income elasticity −0.8.",
+    "means": "Keep the sign for income elasticity. A plus means a normal good. A minus means an inferior good."
+   }
+  ],
+  "mcq": [
+   [
+    "PED equals:",
+    [
+     "The slope of the demand curve on a graph",
+     "The change in price divided by the change in quantity",
+     "The % change in quantity ÷ the % change in price",
+     "The % change in income divided by the % change in price"
+    ],
+    2,
+    "PED uses percentage changes, not the slope. The likeliest wrong answer is “The slope of the demand curve”. Slope stays the same on a straight line, but elasticity can change along that line."
+   ],
+   [
+    "Demand is elastic when PED, ignoring the sign, is:",
+    [
+     "Less than 1",
+     "Exactly 0",
+     "Equal to the slope",
+     "Greater than 1"
+    ],
+    3,
+    "Elastic means quantity responds by a larger percentage than price. The likeliest wrong answer is “Less than 1”. Less than 1 is inelastic."
+   ],
+   [
+    "Demand is inelastic and the firm raises its price. Total revenue:",
+    [
+     "Rises, because quantity falls by a smaller percentage",
+     "Falls, because some buyers leave the market after the rise",
+     "Stays the same, because the two effects cancel out",
+     "Falls to zero, because demand is inelastic here"
+    ],
+    0,
+    "With inelastic demand, price and revenue move together. The likeliest wrong answer is “Falls, because some buyers leave the market”. Some buyers leave, but not enough to cut revenue."
+   ],
+   [
+    "Which good is likely to have the most elastic demand?",
+    [
+     "Petrol for a daily commute this week",
+     "One named brand of cola on a shop shelf",
+     "A medicine a patient must take each day",
+     "Household electricity used for lights"
+    ],
+    1,
+    "A single brand has many close substitutes. The likeliest wrong answer is “Petrol for a daily commute this week”. In the short run petrol has few substitutes, so demand is inelastic."
+   ],
+   [
+    "The cross-price elasticity between printers and ink is negative. They are:",
+    [
+     "Substitutes, because the sign is not zero",
+     "Inferior goods, because people buy less ink",
+     "Complements, because they are used together",
+     "Unrelated goods, because printers are durable"
+    ],
+    2,
+    "A negative cross-price elasticity means complements. The likeliest wrong answer is “Substitutes, because the sign is not zero”. Substitutes have a positive cross-price elasticity."
+   ],
+   [
+    "Income rises 8% and demand for a good rises 6%. Income elasticity is:",
+    [
+     "1.33",
+     "1.00",
+     "−0.75",
+     "0.75"
+    ],
+    3,
+    "6 ÷ 8 = 0.75. The likeliest wrong answer is 1.33, which divides 8 by 6. Put the quantity change over the income change."
+   ],
+   [
+    "The midpoint method is useful because it:",
+    [
+     "Gives the same PED whether the price rises or falls",
+     "Always makes demand look elastic after any price change",
+     "Removes the need to use percentage changes at all",
+     "Measures the slope of the demand curve, not elasticity"
+    ],
+    0,
+    "The average base makes the two directions match. The likeliest wrong answer is “Always makes demand look elastic”. The method does not change whether demand is elastic."
+   ],
+   [
+    "Price rises from $4 to $5 and quantity falls from 50 to 40. Midpoint PED is:",
+    [
+     "0.80",
+     "1.00",
+     "1.25",
+     "2.00"
+    ],
+    1,
+    "%ΔQ = 10 ÷ 45 = 22.22%. %ΔP = 1 ÷ 4.50 = 22.22%. PED = 1.00. The likeliest wrong answer is 0.80, which uses the starting quantity and price as the base: 20% ÷ 25%. Use the average of start and end."
+   ],
+   [
+    "Price elasticity of supply is higher when firms:",
+    [
+     "Have only a few days to change output",
+     "Cannot hire workers or buy machines",
+     "Have more time to adjust how much they make",
+     "Sell a good that buyers see as a necessity today"
+    ],
+    2,
+    "More time lets firms change output, so supply is more elastic. The likeliest wrong answer is “Have only a few days to change output”. Little time makes supply less elastic."
+   ],
+   [
+    "Demand is elastic and the firm cuts its price. Total revenue:",
+    [
+     "Falls, because the firm receives less on each unit",
+     "Stays the same, as it would if demand were unit elastic",
+     "Falls to zero, because elastic demand is unstable",
+     "Rises, because quantity rises by a larger percentage"
+    ],
+    3,
+    "With elastic demand, a price cut raises revenue. The likeliest wrong answer is “Falls, because the firm receives less on each unit”. The extra sales more than make up for the lower price."
+   ]
+  ],
+  "short": [
+   [
+    "How do you calculate PED with the midpoint method?",
+    "Find the percentage change in quantity using the average of the start and end quantities. Find the percentage change in price using the average of the start and end prices. Divide the quantity percentage by the price percentage. Ignore the minus sign when you say elastic or inelastic."
+   ],
+   [
+    "A firm faces inelastic demand. Should it raise the price if it wants higher total revenue?",
+    "Yes, if demand stays inelastic. Quantity falls by a smaller percentage than the price rises, so price times quantity goes up. If demand is elastic, a price rise cuts total revenue."
+   ],
+   [
+    "Why is demand for one brand of chips more elastic than demand for chips in general?",
+    "One brand has many close substitutes, so buyers can switch. Chips in general have fewer substitutes. The more narrowly the good is defined, the more elastic demand tends to be."
+   ]
+  ]
+ },
+ "e4": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. Prices and quantities are examples, not official prices.",
+   "Methods used: consumer surplus is the triangle under demand and above the price. Producer surplus is the triangle above supply and below the price. A price ceiling below equilibrium causes a shortage. A price floor above equilibrium causes a surplus. Tax revenue = tax × quantity sold after the tax. Deadweight loss = ½ × tax × fall in quantity."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "In a market for concert tickets, the demand curve is a straight line. At the market price of $40, buyers take 60 tickets. The highest anyone would pay is $70. (Example figures.)",
+    "steps": [
+     "Consumer surplus is the triangle under demand and above the price.",
+     "Height of the triangle = $70 − $40 = $30.",
+     "Base of the triangle = 60 tickets.",
+     "Area = ½ × base × height = ½ × 60 × $30 = $900."
+    ],
+    "answer": "Consumer surplus is $900.",
+    "means": "Consumer surplus is the extra value buyers get above the price they pay."
+   },
+   {
+    "level": "Medium",
+    "situation": "A city sets a rent ceiling of $300 a week on studio flats. At $300, students want 800 flats and landlords offer 500. The market rent without the ceiling would be $380. (Example figures.)",
+    "steps": [
+     "A price ceiling is a legal maximum price.",
+     "$300 is below the market rent of $380, so the ceiling binds.",
+     "At $300, quantity demanded is 800 and quantity supplied is 500.",
+     "Shortage = 800 − 500 = 300 flats.",
+     "Some students who want a flat at $300 cannot find one."
+    ],
+    "answer": "The ceiling causes a shortage of 300 flats.",
+    "means": "A ceiling set below equilibrium holds the price down and creates a shortage."
+   },
+   {
+    "level": "Exam",
+    "situation": "A $6 tax per unit is placed on a good. The quantity sold falls from 100 units to 70 units. (Example figures.)",
+    "steps": [
+     "Tax revenue = tax × quantity sold after the tax = $6 × 70 = $420.",
+     "The fall in quantity = 100 − 70 = 30 units.",
+     "Deadweight loss is the triangle of lost trades: ½ × tax × fall in quantity.",
+     "Deadweight loss = ½ × $6 × 30 = $90.",
+     "The $420 goes to government. The $90 is value that is lost to buyers and sellers and not gained by anyone."
+    ],
+    "answer": "Tax revenue is $420. Deadweight loss is $90.",
+    "means": "A tax raises revenue and also causes a deadweight loss, because some trades that would have happened no longer happen."
+   }
+  ],
+  "mcq": [
+   [
+    "Consumer surplus is:",
+    [
+     "The full price that the buyer actually pays",
+     "Total revenue collected by all the sellers",
+     "The extra cost of making one more unit",
+     "What a buyer would pay, minus the price paid"
+    ],
+    3,
+    "Consumer surplus is value above the price. The likeliest wrong answer is “The full price that the buyer actually pays”. That is the payment, not the surplus."
+   ],
+   [
+    "Producer surplus is:",
+    [
+     "The price minus the seller's cost of that unit",
+     "The highest price that buyers are willing to pay",
+     "Tax revenue collected by the government",
+     "The highest price charged in the whole market"
+    ],
+    0,
+    "Producer surplus sits below the price and above supply. The likeliest wrong answer is “The highest price that buyers are willing to pay”. That relates to consumer surplus."
+   ],
+   [
+    "A price ceiling binds only if it is set:",
+    [
+     "Above the equilibrium price",
+     "Below the equilibrium price",
+     "Equal to the highest price any buyer would pay",
+     "At the point where supply is perfectly elastic"
+    ],
+    1,
+    "A maximum price only changes the market if it is below equilibrium. The likeliest wrong answer is “Above the equilibrium price”. A ceiling above equilibrium does not bind."
+   ],
+   [
+    "A price floor set above equilibrium causes:",
+    [
+     "A shortage, because buyers want more than sellers offer",
+     "No change, because sellers ignore any legal price",
+     "A surplus, because sellers offer more than buyers take",
+     "A shift of the demand curve to the left"
+    ],
+    2,
+    "A high floor raises quantity supplied and cuts quantity demanded. The likeliest wrong answer is “A shortage, because buyers want more”. A shortage comes from a binding price ceiling."
+   ],
+   [
+    "A per-unit tax on sellers usually makes:",
+    [
+     "Buyers pay the whole tax, with no change for sellers",
+     "Sellers keep the same price and sell the same quantity",
+     "The demand curve shift left by the full tax amount",
+     "Buyers pay more and sellers receive less per unit"
+    ],
+    3,
+    "The tax drives a wedge between the two prices. The likeliest wrong answer is “Buyers pay the whole tax, with no change for sellers”. Who bears more depends on elasticity, not on who hands over the tax."
+   ],
+   [
+    "The side of the market that is less elastic:",
+    [
+     "Bears more of the tax burden",
+     "Bears none of the tax, because it cannot adjust",
+     "Always pays the whole tax",
+     "Gains surplus from the tax"
+    ],
+    0,
+    "The less elastic side has fewer ways to walk away, so it bears more of the burden. The likeliest wrong answer is “Bears none of the tax, because it cannot adjust”. Being unable to adjust is why that side bears more, not less."
+   ],
+   [
+    "A $4 tax cuts quantity sold from 80 to 60. Deadweight loss is:",
+    [
+     "$240",
+     "$40",
+     "$80",
+     "$320"
+    ],
+    1,
+    "DWL = ½ × $4 × 20 = $40. The likeliest wrong answer is $240, which is tax revenue: $4 × 60. Deadweight loss is the triangle, not the tax revenue."
+   ],
+   [
+    "A binding rent ceiling can cause:",
+    [
+     "A surplus of flats that stay empty for months",
+     "A rise in the legal rent above the market rent",
+     "Queues, because quantity demanded is above supply",
+     "Landlords offering more flats than they did before"
+    ],
+    2,
+    "A binding ceiling creates a shortage, so some people queue. The likeliest wrong answer is “A surplus of flats that stay empty for months”. A surplus comes from a binding price floor."
+   ],
+   [
+    "At the competitive equilibrium, total surplus is:",
+    [
+     "Zero, because buyers and sellers cancel out",
+     "Equal to the tax revenue government collects",
+     "Smaller than at any other quantity traded",
+     "At its largest, if there is no market failure"
+    ],
+    3,
+    "Trades continue until willingness to pay equals cost. The likeliest wrong answer is “Zero, because buyers and sellers cancel out”. Both sides gain surplus."
+   ],
+   [
+    "A minimum wage set above the equilibrium wage is an example of:",
+    [
+     "A price floor, which can cause a surplus of labour",
+     "A price ceiling, which can cause a shortage of labour",
+     "A tax equal to the wage gap",
+     "A shift of labour demand to the right"
+    ],
+    0,
+    "A minimum wage is a legal minimum price of labour. The likeliest wrong answer is “A price ceiling, which can cause a shortage of labour”. A ceiling is a maximum price, not a minimum."
+   ]
+  ],
+  "short": [
+   [
+    "What is the difference between a price ceiling and a price floor?",
+    "A price ceiling is a legal maximum price. If it is set below equilibrium it binds and causes a shortage. A price floor is a legal minimum price. If it is set above equilibrium it binds and causes a surplus."
+   ],
+   [
+    "A tax of $8 cuts quantity from 50 to 35. Find tax revenue and deadweight loss.",
+    "Tax revenue = $8 × 35 = $280. The fall in quantity is 15. Deadweight loss = ½ × $8 × 15 = $60. Tax revenue is collected. Deadweight loss is value from trades that no longer happen."
+   ],
+   [
+    "Why does the less elastic side of a market bear more of a tax?",
+    "The less elastic side changes its quantity less when the price changes. It has fewer ways to avoid the tax. So buyers or sellers on that side end up bearing more of the wedge between the price buyers pay and the price sellers receive."
+   ]
+  ]
+ },
+ "e5": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. Costs and prices are examples, not a real firm's accounts.",
+   "Methods used: profit = total revenue − total cost. A firm maximises profit where marginal revenue equals marginal cost. In perfect competition, price equals marginal revenue, so the firm sets price equal to marginal cost. In monopoly, marginal revenue is below price, and the firm charges the price on the demand curve at the profit-maximising quantity."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "A food truck sells 40 meals a day at $12 each. Total cost for the day is $380. (Example figures.)",
+    "steps": [
+     "Total revenue = price × quantity = $12 × 40 = $480.",
+     "Profit = total revenue − total cost = $480 − $380 = $100.",
+     "The truck makes a profit, because revenue is larger than cost."
+    ],
+    "answer": "Profit is $100 for the day.",
+    "means": "Profit is what is left after all costs, not the cash that comes in."
+   },
+   {
+    "level": "Medium",
+    "situation": "A competitive wheat farm can sell each tonne for $240. The marginal cost of the next tonnes is $200, then $240, then $280. (Example figures.)",
+    "steps": [
+     "In perfect competition, price equals marginal revenue. Here MR = $240.",
+     "The farm should produce a tonne if MR is at least as large as MC.",
+     "The first extra tonne has MC $200, which is below $240, so it adds profit.",
+     "The next tonne has MC $240, which equals MR. The farm is willing to produce it.",
+     "The tonne after that has MC $280, which is above $240, so it would cut profit."
+    ],
+    "answer": "The farm produces up to the tonne where MC equals $240.",
+    "means": "A competitive firm produces where price equals marginal cost, if it stays in the market."
+   },
+   {
+    "level": "Exam",
+    "situation": "A monopoly water filter faces P = 50 − Q and has MC = 10. For this demand, MR = 50 − 2Q. Fixed cost is $80. (Example figures.)",
+    "steps": [
+     "Set MR = MC: 50 − 2Q = 10, so 40 = 2Q and Q = 20.",
+     "Price comes from the demand curve: P = 50 − 20 = $30.",
+     "Total revenue = $30 × 20 = $600.",
+     "Variable cost = $10 × 20 = $200. Total cost = $200 + $80 = $280.",
+     "Profit = $600 − $280 = $320.",
+     "A competitive market with the same MC would set P = MC = $10, so Q = 50 − 10 = 40. The monopoly sells less and charges more."
+    ],
+    "answer": "The monopoly sells 20 filters at $30 and makes a profit of $320.",
+    "means": "A monopoly produces where MR = MC, then charges the price buyers will pay for that quantity. Price is above marginal cost."
+   }
+  ],
+  "mcq": [
+   [
+    "Accounting profit subtracts:",
+    [
+     "Wages, rent and other paid costs from revenue",
+     "Only the owner's unpaid time and effort",
+     "Only the fixed costs of the firm",
+     "Nothing, because profit is the same as revenue"
+    ],
+    0,
+    "Accounting profit uses costs paid to others. The likeliest wrong answer is “Only the fixed costs of the firm”. Variable costs such as wages are also subtracted."
+   ],
+   [
+    "Economic profit also subtracts:",
+    [
+     "Only the tax paid to the government",
+     "The owner's next-best use of time and money",
+     "All revenue, which leaves a negative number",
+     "Nothing extra, so it equals accounting profit"
+    ],
+    1,
+    "Economic profit counts implicit costs as well. The likeliest wrong answer is “Nothing extra, so it equals accounting profit”. They differ by opportunity cost."
+   ],
+   [
+    "A firm maximises profit at the quantity where:",
+    [
+     "Total revenue equals zero for the firm",
+     "Price equals average fixed cost of output",
+     "Marginal revenue equals marginal cost",
+     "Marginal cost is at its highest point"
+    ],
+    2,
+    "The last unit should add as much revenue as cost. The likeliest wrong answer is “Price equals average fixed cost”. The rule uses marginal revenue and marginal cost."
+   ],
+   [
+    "In perfect competition, a firm faces:",
+    [
+     "A downward-sloping demand curve that it controls",
+     "Marginal revenue that sits below the market price",
+     "No buyers at all unless it advertises widely",
+     "A price it must take as given, so price equals MR"
+    ],
+    3,
+    "A competitive firm is too small to set the price. The likeliest wrong answer is “A downward-sloping demand curve that it controls”. That describes a firm with market power."
+   ],
+   [
+    "A monopoly's marginal revenue is below price because:",
+    [
+     "To sell one more unit, it must cut the price on all units",
+     "Fixed costs rise with every extra unit sold",
+     "The monopoly can sell extra units without changing price",
+     "Marginal cost is always zero for a monopoly"
+    ],
+    0,
+    "The price cut on earlier units pulls MR below price. The likeliest wrong answer is “The monopoly can sell extra units without changing price”. That is the competitive case."
+   ],
+   [
+    "Compared with a competitive market with the same costs, a monopoly usually:",
+    [
+     "Sells a larger quantity at a lower price",
+     "Sells a smaller quantity at a higher price",
+     "Makes zero economic profit in every year",
+     "Sets its price equal to marginal cost"
+    ],
+    1,
+    "The monopoly restricts output and raises price. The likeliest wrong answer is “Sells a larger quantity at a lower price”. That reverses the comparison."
+   ],
+   [
+    "A food truck sells 40 meals at $12. Total cost is $380. Profit is:",
+    [
+     "$380",
+     "$480",
+     "$100",
+     "$12"
+    ],
+    2,
+    "Revenue = $12 × 40 = $480. Profit = $480 − $380 = $100. The likeliest wrong answer is $480, which is revenue before costs. Subtract total cost."
+   ],
+   [
+    "For a monopoly, P = 50 − Q and MC = 10. MR = 50 − 2Q. Profit-maximising quantity is:",
+    [
+     "10",
+     "50",
+     "40",
+     "20"
+    ],
+    3,
+    "50 − 2Q = 10, so Q = 20. The likeliest wrong answer is 40, which sets price equal to MC. A monopoly sets MR equal to MC, then reads the price from demand."
+   ],
+   [
+    "An oligopoly is a market with:",
+    [
+     "A few sellers who watch each other's prices",
+     "Many sellers of an identical product",
+     "One seller and no close substitutes at all",
+     "No private sellers, because the good is public"
+    ],
+    0,
+    "A few firms means each one watches the others. The likeliest wrong answer is “One seller and no close substitutes”. That is monopoly."
+   ],
+   [
+    "If a competitive firm shuts down in the short run, it still pays:",
+    [
+     "No costs at all, fixed or variable",
+     "Fixed costs, which stay even if output is zero",
+     "Only marginal cost on units it no longer makes",
+     "Only variable costs such as ingredients"
+    ],
+    1,
+    "Fixed costs are owed even if the firm produces nothing. The likeliest wrong answer is “Only variable costs”. Variable costs stop when output stops."
+   ]
+  ],
+  "short": [
+   [
+    "Why does a competitive firm set price equal to marginal cost?",
+    "The firm takes the market price as given, so price is its marginal revenue. It raises profit by producing extra units while price is above marginal cost. It stops when price equals marginal cost."
+   ],
+   [
+    "Why does a monopoly charge a price above marginal cost?",
+    "The monopoly faces a downward-sloping demand curve, so marginal revenue is below price. It chooses quantity where MR = MC. The price buyers pay at that quantity is higher than marginal cost."
+   ],
+   [
+    "A stall sells 25 drinks at $6. Total cost is $110. What is profit?",
+    "Total revenue = $6 × 25 = $150. Profit = $150 − $110 = $40. Profit is revenue minus cost, not revenue alone."
+   ]
+  ]
+ },
+ "e7a": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. This topic is taught in week 7, before the macro weeks. Costs are examples, not measured Australian pollution costs.",
+   "Methods used: social cost = private cost + external cost. A negative externality means the market quantity is too high. A Pigouvian tax aims to add the external cost to the private cost. A public good is non-rival and non-excludable, so free riding is a problem. Coase: if transaction costs are low and rights are clear, parties can bargain."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "A laundry's private cost of one load is $8. The load also causes $3 of damage to neighbours from noise and steam. (Example figures.)",
+    "steps": [
+     "Private cost is the cost the laundry pays: $8.",
+     "External cost is the cost on neighbours: $3.",
+     "Social cost = private cost + external cost = $8 + $3 = $11."
+    ],
+    "answer": "The social cost of one load is $11.",
+    "means": "Social cost counts harm that the laundry does not pay for."
+   },
+   {
+    "level": "Medium",
+    "situation": "A factory's private cost of one unit is $20. Each unit causes $6 of pollution harm. The market price is $20, so the factory ignores the $6. (Example figures.)",
+    "steps": [
+     "Social cost = $20 + $6 = $26.",
+     "The market price of $20 covers private cost only.",
+     "Buyers see $20, but society pays $26.",
+     "The market produces too many units, because the price is below social cost.",
+     "A tax of $6 per unit would make the factory face the full social cost of $26."
+    ],
+    "answer": "Social cost is $26. A Pigouvian tax of $6 per unit would match the external cost.",
+    "means": "When price equals private cost but social cost is higher, the market quantity is too high."
+   },
+   {
+    "level": "Exam",
+    "situation": "Neighbour A runs a noisy workshop. Neighbour B would pay $40 to stop the noise. A would need $25 to switch to quieter machines. Bargaining costs are close to zero, and the law is clear about who has the right. (Example figures.)",
+    "steps": [
+     "Stopping the noise creates a gain: B values quiet at $40, and A can switch for $25.",
+     "The net gain from a deal is $40 − $25 = $15.",
+     "If A has the right to make noise, B can pay A any amount between $25 and $40. Both can be better off.",
+     "If B has the right to quiet, A must stay quiet or pay B. The noise still stops if $25 is less than $40.",
+     "With clear rights and very low bargaining costs, the parties can reach the efficient outcome."
+    ],
+    "answer": "They can bargain to stop the noise, because the $40 benefit is larger than the $25 cost.",
+    "means": "The Coase idea is that clear rights and low transaction costs can let people fix an externality by agreement."
+   }
+  ],
+  "mcq": [
+   [
+    "A negative externality is:",
+    [
+     "A cost that only the buyer of the good pays",
+     "A cost that falls on someone outside the deal",
+     "A benefit that the seller charges the buyer for",
+     "A tax that the government always collects"
+    ],
+    1,
+    "The harm is outside the trade. The likeliest wrong answer is “A cost that only the buyer of the good pays”. Private cost is paid by the buyer or seller, not by an outsider."
+   ],
+   [
+    "Social cost equals:",
+    [
+     "External cost only",
+     "Private cost minus external cost",
+     "Private cost plus external cost",
+     "The tax rate times quantity"
+    ],
+    2,
+    "Add the outside harm to the private cost. The likeliest wrong answer is “Private cost minus external cost”. Social cost is larger than private cost when the externality is negative."
+   ],
+   [
+    "With a negative production externality, the unregulated market usually produces:",
+    [
+     "Nothing, because social cost is infinite",
+     "Too little, because sellers are afraid of the harm",
+     "The efficient quantity, because buyers pay the price",
+     "Too much, because price ignores the external cost"
+    ],
+    3,
+    "The market sees only private cost, so output is too high. The likeliest wrong answer is “Too little, because sellers are afraid of the harm”. Sellers who ignore the harm produce more, not less."
+   ],
+   [
+    "A Pigouvian tax on pollution is meant to:",
+    [
+     "Make the polluter face the external cost",
+     "Ban the polluting good completely",
+     "Shift the demand curve to the right",
+     "Raise consumer surplus for the polluter"
+    ],
+    0,
+    "The tax adds the missing cost. The likeliest wrong answer is “Ban the good completely”. The aim is to correct the quantity, not always to stop production."
+   ],
+   [
+    "A public good is:",
+    [
+     "Rival and excludable",
+     "Non-rival and non-excludable",
+     "Rival and non-excludable",
+     "Sold only by private firms"
+    ],
+    1,
+    "One person's use does not reduce another's, and non-payers cannot easily be kept out. The likeliest wrong answer is “Rival and excludable”. That describes a private good."
+   ],
+   [
+    "Free riding is a problem for public goods because:",
+    [
+     "Everyone is forced to pay by the market",
+     "The good is rival, so people fight over units",
+     "People can benefit without paying",
+     "Firms can charge each user easily"
+    ],
+    2,
+    "Non-excludability lets people enjoy the good without paying. The likeliest wrong answer is “Everyone is forced to pay by the market”. The market struggles to make people pay."
+   ],
+   [
+    "Private cost is $8 and external cost is $3. Social cost is:",
+    [
+     "$5",
+     "$8",
+     "$3",
+     "$11"
+    ],
+    3,
+    "$8 + $3 = $11. The likeliest wrong answer is $5, which subtracts $3 from $8. Social cost adds the external cost."
+   ],
+   [
+    "A positive externality, such as a neighbour's vaccination, means the market tends to produce:",
+    [
+     "Too little of the good",
+     "Too much of the good",
+     "Exactly the social optimum",
+     "A public good in every case"
+    ],
+    0,
+    "Buyers ignore the benefit to others, so too few units are bought. The likeliest wrong answer is “Too much of the good”. That is the negative-externality result."
+   ],
+   [
+    "The Coase idea works best when:",
+    [
+     "Rights are unclear and bargaining is costly",
+     "Rights are clear and transaction costs are low",
+     "There are millions of strangers and no courts",
+     "Government sets a tax equal to zero"
+    ],
+    1,
+    "Bargaining needs clear rights and cheap agreement. The likeliest wrong answer is “Rights are unclear and bargaining is costly”. Those conditions make a private deal fail."
+   ],
+   [
+    "Street lighting is often treated as a public good because:",
+    [
+     "Each extra user uses up some of the light on the street",
+     "A firm can easily charge each walker a fee for the light",
+     "Use does not use up the light, and walkers are hard to keep out",
+     "Only one household benefits from the street light"
+    ],
+    2,
+    "Street lighting is close to non-rival and non-excludable. The likeliest wrong answer is “Each extra user uses up the light”. That would make it rival."
+   ]
+  ],
+  "short": [
+   [
+    "A factory's private cost is $15 a unit and the external cost is $4. What is social cost, and what tax would a Pigouvian tax aim for?",
+    "Social cost = $15 + $4 = $19. A Pigouvian tax aims for $4 a unit, equal to the external cost. Then the factory faces the full social cost."
+   ],
+   [
+    "Why does a negative externality lead to too much production?",
+    "The price reflects private cost, not social cost. Buyers and sellers ignore the harm to others. So trades happen that would not happen if the full social cost were paid."
+   ],
+   [
+    "Why might the market under-provide a public good?",
+    "A public good is non-excludable, so people can benefit without paying. This is free riding. Private firms may then not collect enough to supply the good, even if the social benefit is high."
+   ]
+  ]
+ },
+ "e7b": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. GDP figures here are examples, not ABS releases. For the latest Australian GDP, look up the ABS national accounts.",
+   "Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GDP uses constant prices. Growth rate = (new − old) ÷ old × 100. The business cycle has expansion, peak, contraction and trough."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "In a small economy, C = $800, I = $200, G = $300, X = $150 and M = $120. Figures are in millions of dollars. (Example figures.)",
+    "steps": [
+     "Net exports = X − M = $150 − $120 = $30.",
+     "GDP = C + I + G + (X − M).",
+     "GDP = $800 + $200 + $300 + $30 = $1,330."
+    ],
+    "answer": "GDP is $1,330 million.",
+    "means": "GDP adds spending on final goods and services. Imports are subtracted because they were not produced in this economy."
+   },
+   {
+    "level": "Medium",
+    "situation": "A baker sells bread to households for $50. The flour in that bread cost the baker $20. Only the bread is sold to households. (Example figures.)",
+    "steps": [
+     "GDP counts final goods, not intermediate goods, so the flour is not added a second time.",
+     "If someone added flour $20 and bread $50, the total would be $70.",
+     "That double counts the flour, which is already inside the $50 bread.",
+     "The value added by the baker is $50 − $20 = $30.",
+     "Value added along the chain: flour producer $20 + baker $30 = $50, the final price."
+    ],
+    "answer": "GDP counts $50 for the bread, not $70.",
+    "means": "Counting only final goods, or adding value added at each step, avoids double counting."
+   },
+   {
+    "level": "Exam",
+    "situation": "Real GDP rises from $1,000 billion to $1,040 billion in one year. Nominal GDP rises from $1,000 billion to $1,080 billion. (Example figures.)",
+    "steps": [
+     "Real growth uses real GDP: ($1,040 − $1,000) ÷ $1,000 × 100 = 4%.",
+     "Nominal GDP rose by ($1,080 − $1,000) ÷ $1,000 × 100 = 8%.",
+     "The extra 4 percentage points in the nominal figure come from higher prices, not from more output.",
+     "Real GDP is the better measure of whether the economy produced more.",
+     "This year is an expansion if real output is rising."
+    ],
+    "answer": "Real GDP grew by 4%. Nominal GDP grew by 8%.",
+    "means": "Nominal growth mixes output and prices. Real growth removes the price change."
+   }
+  ],
+  "mcq": [
+   [
+    "GDP measures:",
+    [
+     "The happiness of every household in the country",
+     "Only the goods and services government buys",
+     "The market value of final goods made in a period",
+     "The total value of shares listed on the ASX"
+    ],
+    2,
+    "GDP is output valued at market prices. The likeliest wrong answer is “The happiness of every household in the country”. GDP does not measure wellbeing directly."
+   ],
+   [
+    "In GDP = C + I + G + (X − M), the letter I stands for:",
+    [
+     "Household income earned from wages",
+     "Imports of goods from other countries",
+     "Interest paid on loans to households",
+     "Spending on new machines and buildings"
+    ],
+    3,
+    "Investment is spending on capital and inventories. The likeliest wrong answer is “Imports of goods”. Imports are in M, and they are subtracted."
+   ],
+   [
+    "A used car sold by one household to another is left out of this year's GDP because:",
+    [
+     "The car was counted as new, and this sale is not new output",
+     "Households are not allowed to buy used cars",
+     "Used goods are always illegal for households to sell",
+     "The sale only raises government spending, not GDP"
+    ],
+    0,
+    "GDP counts current production. The likeliest wrong answer is “Households are not allowed to buy used cars”. A new car sale is counted. A resale of an old car is not new production."
+   ],
+   [
+    "Nominal GDP can rise even if real GDP does not, because:",
+    [
+     "Prices fell and output stayed the same",
+     "Prices rose, so the same output is worth more dollars",
+     "Imports were subtracted twice from the total",
+     "The population must have fallen in that year"
+    ],
+    1,
+    "Nominal GDP uses current prices. The likeliest wrong answer is “Prices fell and output stayed the same”. Falling prices would lower nominal GDP if output stayed the same."
+   ],
+   [
+    "Real GDP rises from 200 to 210. The growth rate is:",
+    [
+     "10%",
+     "210%",
+     "5%",
+     "4.8%"
+    ],
+    2,
+    "(210 − 200) ÷ 200 × 100 = 5%. The likeliest wrong answer is 10%, which uses the change of 10 as if it were already a percentage. Divide by the starting value."
+   ],
+   [
+    "A peak in the business cycle is:",
+    [
+     "The lowest point of real GDP in the cycle",
+     "A year when prices are fixed by law",
+     "The start of every expansion in output",
+     "The high point before real output turns down"
+    ],
+    3,
+    "After the peak, the economy enters a contraction. The likeliest wrong answer is “The lowest point of real GDP”. The low point is the trough."
+   ],
+   [
+    "C = 500, I = 100, G = 80, X = 40 and M = 20. GDP is:",
+    [
+     "700",
+     "680",
+     "740",
+     "640"
+    ],
+    0,
+    "Net exports = 40 − 20 = 20. GDP = 500 + 100 + 80 + 20 = 700. The likeliest wrong answer is 740, which adds imports instead of subtracting them. Subtract M."
+   ],
+   [
+    "GDP per person is useful when you compare countries because it:",
+    [
+     "Ignores how many people live in the country",
+     "Divides GDP by population, so size is adjusted",
+     "Measures only government spending per year",
+     "Uses nominal GDP and never uses real GDP"
+    ],
+    1,
+    "Per person adjusts for population size. The likeliest wrong answer is “Ignores how many people live in the country”. Total GDP does that. Per person does not."
+   ],
+   [
+    "An intermediate good is left out of GDP when we count final goods because:",
+    [
+     "Intermediate goods have no value",
+     "Only imports can be intermediate",
+     "Its value is already inside the final good",
+     "Government does not buy intermediate goods"
+    ],
+    2,
+    "Adding both would double count. The likeliest wrong answer is “Intermediate goods have no value”. They have value, but it is included in the final price."
+   ],
+   [
+    "A contraction is a period when:",
+    [
+     "Real GDP reaches its highest point",
+     "Prices are required to stay constant",
+     "Exports must equal imports",
+     "Real GDP is falling"
+    ],
+    3,
+    "A contraction is the falling part of the cycle. The likeliest wrong answer is “Real GDP reaches its highest point”. That is the peak."
+   ]
+  ],
+  "short": [
+   [
+    "Why are imports subtracted in GDP = C + I + G + (X − M)?",
+    "C, I, G and X include spending on goods that may have been produced overseas. Imports were not produced in this country, so they are subtracted. What remains is spending on domestic production."
+   ],
+   [
+    "Nominal GDP is $1,100 and real GDP is $1,000, both in billions. What does the gap show?",
+    "Nominal GDP uses current prices and real GDP uses constant prices. The gap shows that prices are higher than in the base year. Real GDP is the better guide to how much was produced."
+   ],
+   [
+    "Real GDP falls for two quarters in a row. Where is the economy in the business cycle?",
+    "Falling real GDP is a contraction. If the fall starts from a high point, the economy has passed a peak. The low point at the end of the fall is the trough."
+   ]
+  ]
+ },
+ "e8": {
+  "checked": "22 December 2026",
+  "notes": [
+   "Sample practice for WUCB160. Labour-force numbers here are examples. For the latest unemployment rate and CPI, look up the ABS.",
+   "Methods used: labour force = employed + unemployed. A person is unemployed only if they are not employed and are actively looking for work. Unemployment rate = unemployed ÷ labour force × 100. Participation rate = labour force ÷ working-age population × 100. Inflation rate = (new CPI − old CPI) ÷ old CPI × 100."
+  ],
+  "rules": [
+   "The Reserve Bank of Australia's inflation target is 2–3 per cent, on average, over time. Source: https://www.rba.gov.au/monetary-policy/inflation-target.html"
+  ],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "In a town, 9,000 people are employed and 1,000 are unemployed. The working-age population is 15,000. (Example figures.)",
+    "steps": [
+     "Labour force = employed + unemployed = 9,000 + 1,000 = 10,000.",
+     "Unemployment rate = 1,000 ÷ 10,000 × 100 = 10%.",
+     "Participation rate = 10,000 ÷ 15,000 × 100 = 66.7%."
+    ],
+    "answer": "The unemployment rate is 10%. The participation rate is 66.7%.",
+    "means": "Unemployment is a share of the labour force, not of the whole population."
+   },
+   {
+    "level": "Medium",
+    "situation": "Sam lost a job last month and has applied for three jobs this week. Jo has stopped looking because no local jobs seem available. Kim works 8 hours a week and wants more hours. Use the course rules. (Example cases.)",
+    "steps": [
+     "Sam is not employed and is actively looking, so Sam is unemployed.",
+     "Jo is not employed and is not looking, so Jo is not in the labour force.",
+     "Jo is not counted as unemployed.",
+     "Kim has a job, even a short one, so Kim is employed.",
+     "Kim is not counted as unemployed, although Kim is underemployed."
+    ],
+    "answer": "Sam is unemployed. Jo is not in the labour force. Kim is employed.",
+    "means": "Looking for work is required to be counted as unemployed. A person with any job is employed."
+   },
+   {
+    "level": "Exam",
+    "situation": "The CPI rises from 125.0 to 130.0 over one year. (Example index numbers.)",
+    "steps": [
+     "The change in the index = 130.0 − 125.0 = 5.0.",
+     "Inflation rate = 5.0 ÷ 125.0 × 100 = 4.0%.",
+     "The base is the old CPI, 125.0, not 100.",
+     "A 4.0% rise is above the RBA target band of 2–3%. The target is an average over time, not a promise for every single year.",
+     "This inflation rate does not by itself say whether people are employed."
+    ],
+    "answer": "The inflation rate is 4.0%.",
+    "means": "Inflation is the percentage rise in the price index. Divide by the old index, not by 100 and not by the new index."
+   }
+  ],
+  "mcq": [
+   [
+    "The labour force is:",
+    [
+     "Everyone living in the country",
+     "Only people with full-time jobs",
+     "People who are not looking for work",
+     "Employed people plus unemployed people"
+    ],
+    3,
+    "The labour force is people employed or actively looking. The likeliest wrong answer is “Everyone in the country”. Children and people not looking are outside the labour force."
+   ],
+   [
+    "A person who has no job and is not looking for work is:",
+    [
+     "Not in the labour force",
+     "Unemployed",
+     "Employed",
+     "Counted in the unemployment rate as employed"
+    ],
+    0,
+    "Unemployed status requires active search. The likeliest wrong answer is “Unemployed”. Without search, the person is outside the labour force."
+   ],
+   [
+    "Unemployment rate equals:",
+    [
+     "Unemployed ÷ population × 100",
+     "Unemployed ÷ labour force × 100",
+     "Labour force ÷ unemployed × 100",
+     "Employed ÷ population × 100"
+    ],
+    1,
+    "The base is the labour force. The likeliest wrong answer is “Unemployed ÷ population × 100”. That uses too large a base and understates the rate."
+   ],
+   [
+    "Employed = 9,000 and unemployed = 1,000. The unemployment rate is:",
+    [
+     "11.1%",
+     "9%",
+     "10%",
+     "1%"
+    ],
+    2,
+    "Labour force = 10,000. Rate = 1,000 ÷ 10,000 × 100 = 10%. The likeliest wrong answer is 11.1%, which divides 1,000 by 9,000. Divide by employed plus unemployed."
+   ],
+   [
+    "The participation rate equals:",
+    [
+     "Unemployed people ÷ the labour force",
+     "Employed people ÷ unemployed people",
+     "Labour force ÷ employed people only",
+     "Labour force ÷ working-age population"
+    ],
+    3,
+    "Participation asks what share of working-age people are in the labour force. The likeliest wrong answer is “Unemployed ÷ labour force”. That is the unemployment rate."
+   ],
+   [
+    "CPI inflation from 110 to 121 is:",
+    [
+     "10%",
+     "11%",
+     "9.1%",
+     "21%"
+    ],
+    0,
+    "(121 − 110) ÷ 110 × 100 = 10%. The likeliest wrong answer is 11%, which divides the change by 100. Divide by the old CPI."
+   ],
+   [
+    "The RBA inflation target, on average over time, is:",
+    [
+     "0%, with no price rises allowed",
+     "2–3%",
+     "5–6%",
+     "Whatever the unemployment rate is"
+    ],
+    1,
+    "The published target is 2–3 per cent on average over time. The likeliest wrong answer is “0%, with no price rises allowed”. The target allows low positive inflation."
+   ],
+   [
+    "Frictional unemployment is:",
+    [
+     "Job loss caused by a fall in spending",
+     "Job loss because a whole industry has closed for good",
+     "Short-term job search while people change jobs",
+     "Unemployment that stays at zero in every year"
+    ],
+    2,
+    "Frictional unemployment is the time spent searching or changing jobs. The likeliest wrong answer is “Job loss caused by a fall in spending”. That is cyclical unemployment."
+   ],
+   [
+    "Cyclical unemployment rises when:",
+    [
+     "People change jobs while the economy is strong",
+     "The CPI basket is rebased by the ABS",
+     "The participation rate is measured again",
+     "Spending falls and firms cut the number of jobs"
+    ],
+    3,
+    "A downturn reduces demand for labour. The likeliest wrong answer is “People change jobs in a strong economy”. That is closer to frictional unemployment."
+   ],
+   [
+    "The CPI can overstate the cost of living because:",
+    [
+     "People switch towards goods that have become cheaper",
+     "The CPI ignores every price change in the basket",
+     "Wages are added into the CPI as if they were prices",
+     "Unemployment is counted as part of the CPI basket"
+    ],
+    0,
+    "A fixed basket misses substitution towards cheaper goods. The likeliest wrong answer is “The CPI ignores every price”. The CPI is built from prices. The problem is which prices, and fixed weights."
+   ]
+  ],
+  "short": [
+   [
+    "Why is a person who has stopped looking for work not counted as unemployed?",
+    "The unemployment count requires active search. A person who is not employed and not looking is outside the labour force. They are not in the unemployed group, so they do not raise the unemployment rate."
+   ],
+   [
+    "Employed = 4,500, unemployed = 500, working-age population = 8,000. Find the unemployment rate and the participation rate.",
+    "Labour force = 4,500 + 500 = 5,000. Unemployment rate = 500 ÷ 5,000 × 100 = 10%. Participation rate = 5,000 ÷ 8,000 × 100 = 62.5%."
+   ],
+   [
+    "The CPI rises from 140 to 147. What is the inflation rate?",
+    "Change = 7. Inflation = 7 ÷ 140 × 100 = 5%. Divide by the old CPI of 140, not by 100 and not by 147."
+   ]
+  ]
+ },
+ "e9": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. AD and output figures are examples, not ABS national accounts.",
+   "Methods used: AD = C + I + G + NX, with NX = X − M. A rise in the price level moves the economy along AD. A change in spending shifts AD. SRAS slopes up. LRAS is vertical at potential output. A negative output gap means actual output is below potential. Multiplier = 1 ÷ (1 − MPC)."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "C = $900, I = $300, G = $250, X = $200 and M = $180. Figures are in billions of dollars. (Example figures.)",
+    "steps": [
+     "Net exports NX = X − M = $200 − $180 = $20.",
+     "AD = C + I + G + NX.",
+     "AD = $900 + $300 + $250 + $20 = $1,470."
+    ],
+    "answer": "Aggregate demand is $1,470 billion.",
+    "means": "AD is planned spending on domestic output. Imports are subtracted because that spending is not on domestic goods."
+   },
+   {
+    "level": "Medium",
+    "situation": "Potential output is $2,500 billion. Actual output is $2,350 billion. (Example figures.)",
+    "steps": [
+     "Output gap = actual − potential = $2,350 − $2,500 = −$150 billion.",
+     "Gap as a percentage of potential = −150 ÷ 2,500 × 100 = −6%.",
+     "The gap is negative, so the economy is below potential.",
+     "Unemployment is likely to be above its natural rate.",
+     "This is a recessionary gap, not an inflationary gap."
+    ],
+    "answer": "The output gap is −$150 billion, or −6% of potential output.",
+    "means": "A negative output gap means the economy is producing less than it can in the long run."
+   },
+   {
+    "level": "Exam",
+    "situation": "Households spend 50 cents of each extra dollar, so MPC = 0.5. Government spending rises by $12 billion. Ignore taxes and imports for this course calculation. (Example figures.)",
+    "steps": [
+     "Multiplier = 1 ÷ (1 − MPC) = 1 ÷ (1 − 0.5) = 1 ÷ 0.5 = 2.",
+     "The first round adds $12 billion of spending.",
+     "Households then spend 0.5 × $12 billion = $6 billion.",
+     "The next round spends 0.5 × $6 billion = $3 billion, and so on.",
+     "Total rise in AD = $12 billion × 2 = $24 billion."
+    ],
+    "answer": "The multiplier is 2. AD rises by $24 billion.",
+    "means": "One dollar of extra spending leads to more than one dollar of extra demand, because each round of income is partly spent again."
+   }
+  ],
+  "mcq": [
+   [
+    "Aggregate demand is:",
+    [
+     "Total planned spending on domestic output",
+     "The demand for one good, such as bread",
+     "Only spending by the government",
+     "The total supply of labour in the economy"
+    ],
+    0,
+    "AD adds C, I, G and NX. The likeliest wrong answer is “The demand for one good, such as bread”. AD is spending in the whole economy."
+   ],
+   [
+    "A rise in the price level, with other spending plans unchanged:",
+    [
+     "Shifts the AD curve to the right",
+     "Causes a movement along the AD curve",
+     "Shifts the AD curve to the left",
+     "Shifts the LRAS curve to the right"
+    ],
+    1,
+    "The price level is on the vertical axis, so a price change moves along AD. The likeliest wrong answer is “Shifts the AD curve to the left”. A shift needs a change in spending at a given price level."
+   ],
+   [
+    "Which change shifts AD to the right?",
+    [
+     "A fall in household spending",
+     "A rise in the price level",
+     "A rise in investment spending",
+     "A fall in government spending"
+    ],
+    2,
+    "More investment raises planned spending at each price level. The likeliest wrong answer is “A rise in the price level”. That is a movement along AD."
+   ],
+   [
+    "Short-run aggregate supply slopes up because:",
+    [
+     "The price level is fixed by law in the short run",
+     "Potential output rises whenever the price level rises",
+     "Demand always equals supply, but only in the long run",
+     "Some costs stay fixed for a while, but goods prices can rise"
+    ],
+    3,
+    "Sticky costs mean a higher price level raises output in the short run. The likeliest wrong answer is “Potential output rises whenever the price level rises”. Potential output is shown by vertical LRAS."
+   ],
+   [
+    "Long-run aggregate supply is vertical because:",
+    [
+     "Potential output depends on resources, not the price level",
+     "Prices cannot change at all once the long run arrives",
+     "The AD curve becomes vertical once the long run arrives",
+     "Unemployment is always zero once the long run arrives"
+    ],
+    0,
+    "In the long run, output returns to potential. The likeliest wrong answer is “Prices cannot change in the long run”. Prices can change. Output does not stay above potential just because prices rose."
+   ],
+   [
+    "Actual output below potential output is:",
+    [
+     "An inflationary gap",
+     "A negative output gap",
+     "A shift of LRAS to the left",
+     "Proof that AD has risen"
+    ],
+    1,
+    "Below potential means a negative gap. The likeliest wrong answer is “An inflationary gap”. An inflationary gap is output above potential."
+   ],
+   [
+    "C = 400, I = 100, G = 50, X = 30 and M = 20. AD is:",
+    [
+     "600",
+     "550",
+     "560",
+     "580"
+    ],
+    2,
+    "NX = 30 − 20 = 10. AD = 400 + 100 + 50 + 10 = 560. The likeliest wrong answer is 600, which adds imports instead of subtracting them."
+   ],
+   [
+    "MPC = 0.5. The spending multiplier is:",
+    [
+     "4",
+     "0.5",
+     "1.5",
+     "2"
+    ],
+    3,
+    "1 ÷ (1 − 0.5) = 2. The likeliest wrong answer is 0.5, which stops at the MPC and never uses the formula. Subtract MPC from 1, then divide 1 by that result."
+   ],
+   [
+    "A rise in input costs, such as oil, shifts:",
+    [
+     "SRAS to the left",
+     "AD to the right",
+     "LRAS to the right",
+     "AD to the left and leaves SRAS unchanged"
+    ],
+    0,
+    "Higher costs make firms supply less at each price level. The likeliest wrong answer is “AD to the right”. An oil-cost rise is a supply shock, not a demand rise."
+   ],
+   [
+    "In the long run, after a rise in AD with no change in LRAS:",
+    [
+     "Output stays permanently above potential",
+     "Output returns to potential at a higher price level",
+     "The price level must fall back to the start",
+     "SRAS stays where it was and output stays high"
+    ],
+    1,
+    "Wages and other costs catch up, SRAS shifts left, and output returns to LRAS. The likeliest wrong answer is “Output stays permanently above potential”. LRAS pins long-run output."
+   ]
+  ],
+  "short": [
+   [
+    "What is the difference between a movement along AD and a shift of AD?",
+    "A movement along AD happens when the price level changes and spending plans at each price level stay the same. A shift of AD happens when C, I, G or NX changes at a given price level."
+   ],
+   [
+    "Potential output is $1,250 billion and actual output is $1,175 billion. Find the output gap in dollars and as a percentage.",
+    "Gap = $1,175 − $1,250 = −$75 billion. As a percentage of potential: −75 ÷ 1,250 × 100 = −6%. The economy is below potential."
+   ],
+   [
+    "MPC = 0.5. What is the multiplier, and what happens to AD if spending rises by $6 billion?",
+    "Multiplier = 1 ÷ (1 − 0.5) = 2. AD rises by $6 billion × 2 = $12 billion, if the simple course multiplier applies."
+   ]
+  ]
+ },
+ "e10": {
+  "checked": "22 December 2026",
+  "notes": [
+   "Sample practice for WUCB160. Do not treat any cash rate in these questions as the current rate. For the current cash rate, look up the Reserve Bank of Australia.",
+   "Methods used: fiscal policy is government spending and tax. A budget deficit means spending is larger than tax revenue. Expansionary fiscal policy raises spending or cuts tax. The RBA sets the cash rate. A lower cash rate tends to raise spending. A higher cash rate tends to lower spending and inflation pressure."
+  ],
+  "rules": [
+   "The Reserve Bank of Australia's inflation target is 2–3 per cent, on average, over time. Source: https://www.rba.gov.au/monetary-policy/inflation-target.html"
+  ],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "In one year, government spending is $120 billion and tax revenue is $100 billion. (Example figures.)",
+    "steps": [
+     "Budget balance = tax revenue − spending = $100 − $120 = −$20 billion.",
+     "A negative balance is a deficit.",
+     "The deficit is $20 billion."
+    ],
+    "answer": "The budget deficit is $20 billion.",
+    "means": "A deficit means the government spends more than it collects in tax in that year."
+   },
+   {
+    "level": "Medium",
+    "situation": "The economy is in a recessionary gap. The government raises spending by $8 billion and does not raise tax. (Example figures.)",
+    "steps": [
+     "Higher government spending is expansionary fiscal policy.",
+     "G is part of AD, so AD shifts to the right.",
+     "The aim is to raise output towards potential and to lower cyclical unemployment.",
+     "The budget moves towards a larger deficit, or a smaller surplus, by $8 billion before any later tax effects.",
+     "If the economy is already at potential, the same rise in G is more likely to raise the price level than to raise long-run output."
+    ],
+    "answer": "The $8 billion rise in G is expansionary fiscal policy. AD shifts right.",
+    "means": "Fiscal policy can support demand in a downturn. It is not free of effects on the budget and on prices."
+   },
+   {
+    "level": "Exam",
+    "situation": "Inflation is above the RBA target band for a sustained period. The RBA raises the cash rate. (The size of the rise is not needed here.)",
+    "steps": [
+     "A higher cash rate is contractionary monetary policy.",
+     "Other interest rates in the economy tend to rise.",
+     "Borrowing becomes more expensive, so some household spending and some investment fall.",
+     "AD shifts to the left, or grows more slowly.",
+     "The aim is to reduce inflation pressure, moving inflation back towards the 2–3% target over time."
+    ],
+    "answer": "A higher cash rate is meant to slow spending and reduce inflation pressure.",
+    "means": "Monetary policy works through interest rates and spending, not by the RBA setting shop prices directly."
+   }
+  ],
+  "mcq": [
+   [
+    "Fiscal policy is:",
+    [
+     "The RBA setting the cash rate",
+     "Government spending and taxation",
+     "A change in the exchange rate only",
+     "A firm's decision to hire workers"
+    ],
+    1,
+    "Fiscal policy is the budget. The likeliest wrong answer is “The RBA setting the cash rate”. That is monetary policy."
+   ],
+   [
+    "A budget deficit means:",
+    [
+     "Tax revenue is larger than government spending",
+     "Exports of goods are equal to imports",
+     "Government spending is larger than tax revenue",
+     "The cash rate has been set equal to zero"
+    ],
+    2,
+    "Spending above revenue is a deficit. The likeliest wrong answer is “Tax revenue is larger than spending”. That is a surplus."
+   ],
+   [
+    "In a recessionary gap, expansionary fiscal policy would:",
+    [
+     "Cut government spending on goods",
+     "Raise income taxes by a large amount",
+     "Ask the RBA to raise the cash rate",
+     "Raise government spending or cut taxes"
+    ],
+    3,
+    "The aim is to lift AD. The likeliest wrong answer is “Cut government spending”. That would reduce AD further."
+   ],
+   [
+    "Monetary policy in Australia is set by:",
+    [
+     "The Reserve Bank of Australia",
+     "Each state treasury",
+     "The Australian Bureau of Statistics",
+     "Local councils"
+    ],
+    0,
+    "The RBA sets the cash rate. The likeliest wrong answer is “The Australian Bureau of Statistics”. The ABS measures the economy. It does not set the cash rate."
+   ],
+   [
+    "A rise in the cash rate tends to:",
+    [
+     "Make borrowing cheaper for households",
+     "Make borrowing dearer and slow spending",
+     "Raise aggregate demand straight away",
+     "Cut the inflation target down to zero"
+    ],
+    1,
+    "Higher interest rates discourage some spending. The likeliest wrong answer is “Make borrowing cheaper”. A higher cash rate raises borrowing costs."
+   ],
+   [
+    "Automatic stabilisers are:",
+    [
+     "New laws passed only after a vote on each downturn",
+     "Changes in the cash rate made by the RBA",
+     "Budget items that widen a deficit with no new vote",
+     "A fixed exchange rate set by the government"
+    ],
+    2,
+    "Tax revenue falls and some payments rise when income falls. The likeliest wrong answer is “New laws passed only after a vote on each downturn”. Those are discretionary changes."
+   ],
+   [
+    "Spending = $120 billion and tax = $100 billion. The budget balance is:",
+    [
+     "A surplus of $20 billion",
+     "A surplus of $120 billion",
+     "A deficit of $100 billion",
+     "A deficit of $20 billion"
+    ],
+    3,
+    "$100 − $120 = −$20 billion, a deficit of $20 billion. The likeliest wrong answer is “A surplus of $20 billion”. A surplus needs revenue above spending."
+   ],
+   [
+    "The RBA inflation target is:",
+    [
+     "2–3% on average over time",
+     "0% in every quarter",
+     "8–10% on average",
+     "Equal to the unemployment rate"
+    ],
+    0,
+    "The published target is 2–3 per cent on average over time. The likeliest wrong answer is “0% in every quarter”. The target allows low positive inflation and is an average over time."
+   ],
+   [
+    "A cut in the cash rate is likely to:",
+    [
+     "Shift aggregate demand to the left",
+     "Raise spending and shift AD to the right",
+     "Shift long-run supply to the left at once",
+     "Lower government spending by a new law"
+    ],
+    1,
+    "Cheaper borrowing supports C and I. The likeliest wrong answer is “Shift AD to the left”. That is the effect of a cash-rate rise."
+   ],
+   [
+    "If the economy is already above potential, a large rise in G is likely to:",
+    [
+     "Lower the price level for sure",
+     "Create a recessionary gap",
+     "Add to inflation pressure",
+     "Shift LRAS to the right immediately"
+    ],
+    2,
+    "Extra demand above potential pushes prices up. The likeliest wrong answer is “Create a recessionary gap”. A rise in G raises demand, which closes a recessionary gap rather than creating one."
+   ]
+  ],
+  "short": [
+   [
+    "What is the difference between fiscal policy and monetary policy?",
+    "Fiscal policy is government spending and tax. Monetary policy is the RBA's cash rate and its effect on other interest rates. Both can shift aggregate demand."
+   ],
+   [
+    "Government spending is $90 billion and tax revenue is $96 billion. What is the budget balance?",
+    "Balance = $96 − $90 = $6 billion. Revenue is larger than spending, so this is a surplus of $6 billion."
+   ],
+   [
+    "Why might the RBA raise the cash rate when inflation is too high?",
+    "A higher cash rate tends to raise other interest rates. Borrowing and spending slow, so AD grows more slowly. The aim is to bring inflation back towards the 2–3% target over time."
+   ]
+  ]
+ },
+ "e11": {
+  "checked": "",
+  "notes": [
+   "Sample practice for WUCB160. Exchange rates here are examples, not today's market rate. For the current AUD, look up the Reserve Bank of Australia.",
+   "Methods used: if the AUD buys more foreign currency, the AUD has appreciated. If it buys less, the AUD has depreciated. Convert AUD to foreign currency by multiplying by the foreign price of one AUD. Convert foreign currency to AUD by dividing by that rate. A current account includes trade in goods and services, plus income flows."
+  ],
+  "rules": [],
+  "examples": [
+   {
+    "level": "Easy",
+    "situation": "The exchange rate is 0.62 US dollars for 1 Australian dollar. A shop in Sydney pays A$1,500 for imported goods. (Example rate.)",
+    "steps": [
+     "One Australian dollar buys 0.62 US dollars.",
+     "US dollar cost = 1,500 × 0.62 = 930.",
+     "The importer needs US$930."
+    ],
+    "answer": "A$1,500 buys US$930 at this rate.",
+    "means": "Multiply by the US dollars per Australian dollar to turn AUD into USD."
+   },
+   {
+    "level": "Medium",
+    "situation": "The rate moves from 0.75 USD per AUD to 0.68 USD per AUD. (Example rates.)",
+    "steps": [
+     "At the old rate, 1 AUD bought 0.75 USD.",
+     "At the new rate, 1 AUD buys 0.68 USD.",
+     "The AUD now buys fewer US dollars, so the AUD has depreciated.",
+     "Imported goods priced in USD become more expensive in AUD.",
+     "Australian goods can become cheaper for foreign buyers, which can help exporters."
+    ],
+    "answer": "The AUD has depreciated from 0.75 to 0.68.",
+    "means": "A depreciation raises the AUD price of imports and can lower the foreign price of Australian exports."
+   },
+   {
+    "level": "Exam",
+    "situation": "A student in Australia must pay a US$620 fee. The rate is 0.62 USD per AUD. (Example figures.)",
+    "steps": [
+     "The fee is in US dollars, so divide to find the AUD cost.",
+     "AUD cost = 620 ÷ 0.62 = 1,000.",
+     "The student needs A$1,000.",
+     "Check: A$1,000 × 0.62 = US$620.",
+     "If the AUD depreciated, the same US$620 fee would cost more Australian dollars."
+    ],
+    "answer": "The fee costs A$1,000 at this rate.",
+    "means": "Divide by the USD per AUD rate to turn a US dollar amount into Australian dollars."
+   }
+  ],
+  "mcq": [
+   [
+    "If the AUD appreciates, one Australian dollar:",
+    [
+     "Buys fewer units of foreign currency",
+     "Is fixed by the CPI",
+     "Buys more units of foreign currency",
+     "Must equal one US dollar"
+    ],
+    2,
+    "Appreciation means the AUD buys more foreign currency. The likeliest wrong answer is “Buys fewer units of foreign currency”. That is depreciation."
+   ],
+   [
+    "The rate is 0.62 USD per AUD. A$250 buys:",
+    [
+     "US$250",
+     "US$403.23",
+     "US$62",
+     "US$155"
+    ],
+    3,
+    "250 × 0.62 = 155. The likeliest wrong answer is US$403.23, which divides 250 by 0.62. Multiply to turn AUD into USD."
+   ],
+   [
+    "A depreciation of the AUD tends to make Australian exports:",
+    [
+     "Cheaper for foreign buyers",
+     "Unchanged in every foreign currency",
+     "Illegal to sell",
+     "Dearer for foreign buyers"
+    ],
+    0,
+    "Foreign buyers need less of their own currency to buy the AUD price. The likeliest wrong answer is “Dearer for foreign buyers”. That is the usual effect of an appreciation."
+   ],
+   [
+    "A depreciation of the AUD tends to make imports:",
+    [
+     "Cheaper in Australian dollars",
+     "Dearer in Australian dollars",
+     "Free of any price change",
+     "Counted as exports"
+    ],
+    1,
+    "More AUD are needed to buy the same foreign price. The likeliest wrong answer is “Cheaper in Australian dollars”. A stronger AUD makes imports cheaper."
+   ],
+   [
+    "Demand for AUD rises when:",
+    [
+     "Australians buy more foreign shares and need foreign currency",
+     "The ABS publishes a new CPI release that month",
+     "Foreign buyers want more Australian goods and need AUD",
+     "Imports rise and nothing else in the market changes"
+    ],
+    2,
+    "Buyers of Australian goods demand AUD. The likeliest wrong answer is “Australians buy more foreign shares and need foreign currency”. That raises supply of AUD, as Australians sell AUD to buy foreign currency."
+   ],
+   [
+    "The current account includes:",
+    [
+     "Only the cash rate set by the RBA",
+     "Only government spending on goods",
+     "Only the unemployment rate from the ABS",
+     "Trade in goods and services, plus income flows"
+    ],
+    3,
+    "The current account records trade and income with the rest of the world. The likeliest wrong answer is “Only the cash rate”. The cash rate is monetary policy, not a current-account item."
+   ],
+   [
+    "US$620 at 0.62 USD per AUD costs:",
+    [
+     "A$1,000",
+     "A$620",
+     "A$62",
+     "A$384.40"
+    ],
+    0,
+    "620 ÷ 0.62 = 1,000. The likeliest wrong answer is A$384.40, which multiplies 620 by 0.62. Divide to turn USD into AUD."
+   ],
+   [
+    "If foreign interest rates rise relative to Australian rates, demand for AUD may fall because:",
+    [
+     "Australian exports must stop until the two rates match again",
+     "Some investors move funds towards the higher foreign return",
+     "The CPI is required by law to fall as soon as rates change",
+     "Imports become illegal until the foreign rate falls again"
+    ],
+    1,
+    "Funds can leave for a higher return, which sells AUD. The likeliest wrong answer is “Australian exports must stop”. Trade may change, but the direct investment channel is the interest gap."
+   ],
+   [
+    "A current account deficit means:",
+    [
+     "Exports of goods and services are larger than imports, with income flows ignored or included as the course defines",
+     "The budget is in surplus",
+     "Payments for imports, and related current payments, exceed the matching receipts",
+     "The AUD cannot change"
+    ],
+    2,
+    "A deficit means current payments abroad are larger than current receipts. The likeliest wrong answer is “The budget is in surplus”. The budget balance is not the current account."
+   ],
+   [
+    "Appreciation of the AUD can hurt:",
+    [
+     "Importers who buy goods priced in foreign currency",
+     "Australians travelling overseas",
+     "Students paying an overseas fee in foreign currency",
+     "Exporters who compete on foreign price"
+    ],
+    3,
+    "A stronger AUD makes exports dearer for foreign buyers. The likeliest wrong answer is “Importers who buy goods priced in foreign currency”. Importers usually gain when the AUD appreciates, because imports cost fewer AUD."
+   ]
+  ],
+  "short": [
+   [
+    "The rate moves from 0.78 USD per AUD to 0.71 USD per AUD. Has the AUD appreciated or depreciated?",
+    "One AUD now buys fewer US dollars, so the AUD has depreciated. Imports priced in USD become dearer in AUD. Australian exports can become cheaper for US buyers."
+   ],
+   [
+    "Convert A$500 into US dollars at 0.62 USD per AUD, and convert US$310 into AUD at the same rate.",
+    "A$500 × 0.62 = US$310. US$310 ÷ 0.62 = A$500. Multiply to go from AUD to USD. Divide to go from USD to AUD."
+   ],
+   [
+    "Why does a rise in demand for Australian exports tend to raise the AUD?",
+    "Foreign buyers need Australian dollars to pay for the exports. Higher demand for AUD in the foreign exchange market pushes the price of the AUD up, so the AUD appreciates."
+   ]
+  ]
  }
 };
