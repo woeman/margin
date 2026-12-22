@@ -57,7 +57,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) A benefit that the seller charges the buyer for
    d) A tax that the government always collects
    **Correct:** b
-   **Explanation:** The harm is outside the trade. The likeliest wrong answer is “A cost that only the buyer of the good pays”. Private cost is paid by the buyer or seller, not by an outsider.
+   **Explanation:** A negative externality is a cost that falls on someone outside the transaction. A cost paid only by the buyer is a private cost. The outside harm is the part the market price leaves out.
 
 2. Social cost equals:
    a) External cost only
@@ -65,7 +65,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) Private cost plus external cost
    d) The tax rate times quantity
    **Correct:** c
-   **Explanation:** Add the outside harm to the private cost. The likeliest wrong answer is “Private cost minus external cost”. Social cost is larger than private cost when the externality is negative.
+   **Explanation:** Social cost equals private cost plus external cost. Subtracting the external cost makes social cost too small. When the externality is negative, social cost is larger than private cost.
 
 3. With a negative production externality, the unregulated market usually produces:
    a) Nothing, because social cost is infinite
@@ -73,7 +73,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) The efficient quantity, because buyers pay the price
    d) Too much, because price ignores the external cost
    **Correct:** d
-   **Explanation:** The market sees only private cost, so output is too high. The likeliest wrong answer is “Too little, because sellers are afraid of the harm”. Sellers who ignore the harm produce more, not less.
+   **Explanation:** With a negative production externality, the unregulated market usually produces too much, because the price ignores the external cost. Sellers who ignore the harm produce more, not less.
 
 4. A Pigouvian tax on pollution is meant to:
    a) Make the polluter face the external cost
@@ -81,7 +81,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) Shift the demand curve to the right
    d) Raise consumer surplus for the polluter
    **Correct:** a
-   **Explanation:** The tax adds the missing cost. The likeliest wrong answer is “Ban the good completely”. The aim is to correct the quantity, not always to stop production.
+   **Explanation:** A Pigouvian tax is meant to make the polluter face the external cost. The aim is to correct the quantity. A complete ban is not required for that correction.
 
 5. A public good is:
    a) Rival and excludable
@@ -89,7 +89,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) Rival and non-excludable
    d) Sold only by private firms
    **Correct:** b
-   **Explanation:** One person's use does not reduce another's, and non-payers cannot easily be kept out. The likeliest wrong answer is “Rival and excludable”. That describes a private good.
+   **Explanation:** A public good is non-rival and non-excludable. Rival and excludable describes a private good. A public good is not defined by being sold only by private firms.
 
 6. Free riding is a problem for public goods because:
    a) Everyone is forced to pay by the market
@@ -97,7 +97,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) People can benefit without paying
    d) Firms can charge each user easily
    **Correct:** c
-   **Explanation:** Non-excludability lets people enjoy the good without paying. The likeliest wrong answer is “Everyone is forced to pay by the market”. The market struggles to make people pay.
+   **Explanation:** Free riding is a problem because people can benefit from a public good without paying. The market does not force everyone to pay. Non-excludability is what makes payment hard to enforce.
 
 7. Private cost is $14 and external cost is $5. Social cost is:
    a) $9
@@ -105,7 +105,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) $5
    d) $19
    **Correct:** d
-   **Explanation:** $14 + $5 = $19. Subtracting $5 from $14 gives $9, but social cost adds the external cost. Private cost alone leaves out the harm to others.
+   **Explanation:** Social cost is $14 + $5 = $19. Subtracting gives $9, but the external cost is added, not taken away. Private cost alone leaves out the harm to others.
 
 8. A positive externality, such as a neighbour's vaccination, means the market tends to produce:
    a) Too little of the good
@@ -113,7 +113,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) Exactly the social optimum
    d) A public good in every case
    **Correct:** a
-   **Explanation:** Buyers ignore the benefit to others, so too few units are bought. The likeliest wrong answer is “Too much of the good”. That is the negative-externality result.
+   **Explanation:** A positive externality means the market tends to produce too little, because buyers ignore the benefit to others. Too much production is the negative-externality result.
 
 9. The Coase idea works best when:
    a) Rights are unclear and bargaining is costly
@@ -121,7 +121,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) There are millions of strangers and no courts
    d) Government sets a tax equal to zero
    **Correct:** b
-   **Explanation:** Bargaining needs clear rights and cheap agreement. The likeliest wrong answer is “Rights are unclear and bargaining is costly”. Those conditions make a private deal fail.
+   **Explanation:** The Coase idea works best when rights are clear and transaction costs are low. Unclear rights and costly bargaining make a private deal unlikely.
 
 10. Street lighting is often treated as a public good because:
    a) Each extra user uses up some of the light on the street
@@ -129,7 +129,7 @@ Methods used: social cost = private cost + external cost. A negative externality
    c) Use does not use up the light, and walkers are hard to keep out
    d) Only one household benefits from the street light
     **Correct:** c
-    **Explanation:** Street lighting is close to non-rival and non-excludable. The likeliest wrong answer is “Each extra user uses up the light”. That would make it rival.
+    **Explanation:** Street lighting is treated as a public good because one person's use does not use up the light, and walkers are hard to keep out. If each extra user used up the light, the good would be rival.
 
 ## Short-answer questions
 

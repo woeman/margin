@@ -57,7 +57,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) The market value of final goods made in a period
    d) The total value of shares listed on the ASX
    **Correct:** c
-   **Explanation:** GDP is output valued at market prices. The likeliest wrong answer is “The happiness of every household in the country”. GDP does not measure wellbeing directly.
+   **Explanation:** GDP is the market value of final goods and services produced in a country in a period. It does not measure happiness. Wellbeing is a wider idea than market output.
 
 2. In GDP = C + I + G + (X − M), the letter I stands for:
    a) Household income earned from wages
@@ -65,7 +65,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) Interest paid on loans to households
    d) Spending on new machines and buildings
    **Correct:** d
-   **Explanation:** Investment is spending on capital and inventories. The likeliest wrong answer is “Imports of goods”. Imports are in M, and they are subtracted.
+   **Explanation:** In the spending formula, I stands for investment, such as new machines and buildings. Imports are M, and they are subtracted. Household income is not what I means here.
 
 3. A used car sold by one household to another is left out of this year's GDP because:
    a) The car was counted as new, and this sale is not new output
@@ -73,7 +73,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) Used goods are always illegal for households to sell
    d) The sale only raises government spending, not GDP
    **Correct:** a
-   **Explanation:** GDP counts current production. The likeliest wrong answer is “Households are not allowed to buy used cars”. A new car sale is counted. A resale of an old car is not new production.
+   **Explanation:** A used car sold between households is left out of this year's GDP because the car was already counted when it was new. Households can buy used cars. The resale is just not new production.
 
 4. Nominal GDP can rise even if real GDP does not, because:
    a) Prices fell and output stayed the same
@@ -81,7 +81,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) Imports were subtracted twice from the total
    d) The population must have fallen in that year
    **Correct:** b
-   **Explanation:** Nominal GDP uses current prices. The likeliest wrong answer is “Prices fell and output stayed the same”. Falling prices would lower nominal GDP if output stayed the same.
+   **Explanation:** Nominal GDP can rise while real GDP does not, because higher prices raise the dollar value of the same output. If prices fell and output stayed the same, nominal GDP would fall.
 
 5. Real GDP rises from 200 to 210. The growth rate is:
    a) 10%
@@ -89,7 +89,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) 5%
    d) 4.8%
    **Correct:** c
-   **Explanation:** (210 − 200) ÷ 200 × 100 = 5%. The likeliest wrong answer is 10%, which uses the change of 10 as if it were already a percentage. Divide by the starting value.
+   **Explanation:** Real GDP rising from 200 to 210 is a growth rate of 10 ÷ 200 × 100 = 5%. The figure 10% treats the change of 10 as if it were already a percentage. Divide by the starting value.
 
 6. A peak in the business cycle is:
    a) The lowest point of real GDP in the cycle
@@ -97,7 +97,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) The start of every expansion in output
    d) The high point before real output turns down
    **Correct:** d
-   **Explanation:** After the peak, the economy enters a contraction. The likeliest wrong answer is “The lowest point of real GDP”. The low point is the trough.
+   **Explanation:** A peak is the high point before real output turns down. The lowest point is the trough. After the peak, the economy enters a contraction.
 
 7. C = 500, I = 100, G = 80, X = 40 and M = 20. GDP is:
    a) 700
@@ -105,7 +105,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) 740
    d) 640
    **Correct:** a
-   **Explanation:** Net exports = 40 − 20 = 20. GDP = 500 + 100 + 80 + 20 = 700. The likeliest wrong answer is 740, which adds imports instead of subtracting them. Subtract M.
+   **Explanation:** Net exports are 40 − 20 = 20, so GDP is 500 + 100 + 80 + 20 = 700. Adding imports gives 740. Imports must be subtracted, because they were not produced in this economy.
 
 8. GDP per person is useful when you compare countries because it:
    a) Ignores how many people live in the country
@@ -113,7 +113,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) Measures only government spending per year
    d) Uses nominal GDP and never uses real GDP
    **Correct:** b
-   **Explanation:** Per person adjusts for population size. The likeliest wrong answer is “Ignores how many people live in the country”. Total GDP does that. Per person does not.
+   **Explanation:** GDP per person divides GDP by population, so a large country is not treated as richer just because it is large. Total GDP ignores population size. The per-person figure does not.
 
 9. An intermediate good is left out of GDP when we count final goods because:
    a) Intermediate goods have no value
@@ -121,7 +121,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
    c) Its value is already inside the final good
    d) Government does not buy intermediate goods
    **Correct:** c
-   **Explanation:** Adding both would double count. The likeliest wrong answer is “Intermediate goods have no value”. They have value, but it is included in the final price.
+   **Explanation:** An intermediate good is left out when GDP counts final goods, because its value is already inside the final good. Intermediate goods do have value. Counting both would double count.
 
 10. A contraction is a period when:
     a) Real GDP reaches its highest point
@@ -129,7 +129,7 @@ Methods used: GDP = C + I + G + (X − M). A final good is counted once. Real GD
     c) Exports must equal imports
     d) Real GDP is falling
     **Correct:** d
-    **Explanation:** A contraction is the falling part of the cycle. The likeliest wrong answer is “Real GDP reaches its highest point”. That is the peak.
+    **Explanation:** A contraction is a period when real GDP is falling. The highest point of real GDP is the peak, which comes before the contraction.
 
 ## Short-answer questions
 
