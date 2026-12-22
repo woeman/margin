@@ -73,7 +73,13 @@ ALLOWED = {
         180, 1.25, 64, 56, 8, 28, 0.90, 31, 3.90, 48, 3.00, 200,
         100, 5,
     },
-    "f8": set(),
+    "f8": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        12, 6, 4, 0.25, 0.45, 0.30, 3, 55, 11, 45, 0.55, 0.45,
+        3.5, 9.5, 1.4, 9, 5, 1, 0.2, 0.6, 16, 1.6,
+        14, -6, 0.35, 0.40, 0.25, 70, 8, 30, 10, 0.8, 8000, 6.5, 0.065,
+        0.70, 0.30, 52,
+    },
     "f9": set(),
     "fcc": set(),
     "f10": set(),
@@ -302,15 +308,40 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q price plus eps", 48 + 3.00, 0)
 
     elif topic == "f8":
+        add("easy w1", 0.25 * 12, 2)
+        add("easy w2", 0.45 * 6, 2)
+        add("easy w3", 0.30 * (-4), 2)
         add("easy er", expected_return([(0.25, 12), (0.45, 6), (0.30, -4)]), 2)
         add("easy simple avg trap", (12 + 6 - 4) / 3, 2)
+        add("medium w shares", 0.55 * 11, 2)
+        add("medium w bonds", 0.45 * 4, 2)
         add("medium port", 0.55 * 11 + 0.45 * 4, 2)
-        add("medium simple avg trap", (11 + 4) / 2, 1)
+        add("medium simple avg trap", (11 + 4) / 2, 2)
+        add("exam premium", 9.5 - 3.5, 2)
+        add("exam beta times", 1.4 * 6.00, 2)
         add("exam capm", 3.5 + 1.4 * (9.5 - 3.5), 2)
         add("exam wrong capm", 3.5 + 1.4 * 9.5, 2)
+        add("exam sd w1", 0.2 * 9, 2)
+        add("exam sd w2", 0.6 * 5, 2)
+        add("exam sd w3", 0.2 * 1, 2)
         add("exam sd er", expected_return([(0.2, 9), (0.6, 5), (0.2, 1)]), 2)
+        add("exam var part", 0.2 * 16, 2)
+        add("exam var", 6.40, 2)
         add("exam sd", stdev([(0.2, 9), (0.6, 5), (0.2, 1)]), 2)
-        add("q dollar", 0.068 * 5000, 0)
+        add("q er", expected_return([(0.35, 14), (0.40, 5), (0.25, -6)]), 2)
+        add("q er w1", 0.35 * 14, 2)
+        add("q er w2", 0.40 * 5, 2)
+        add("q er w3", 0.25 * (-6), 2)
+        add("q simple avg", (14 + 5 - 6) / 3, 2)
+        add("q port", 0.70 * 8 + 0.30 * 3, 2)
+        add("q port w1", 0.70 * 8, 2)
+        add("q port w2", 0.30 * 3, 2)
+        add("q simple port", (8 + 3) / 2, 2)
+        add("q capm", 4 + 0.8 * (10 - 4), 2)
+        add("q capm wrong", 4 + 0.8 * 10, 2)
+        add("q premium", 10 - 4, 0)
+        add("q beta piece", 0.8 * 6, 2)
+        add("q dollar", 0.065 * 8000)
 
     elif topic == "f9":
         add("easy aud needed", 350 / 0.65)
