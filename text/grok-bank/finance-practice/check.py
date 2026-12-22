@@ -1,0 +1,420 @@
+#!/usr/bin/env python3
+"""Recompute every figure in the finance-practice bank and fail if any is wrong.
+
+Usage: python3 text/grok-bank/finance-practice/check.py
+"""
+from __future__ import annotations
+
+import math
+import re
+import sys
+from pathlib import Path
+
+DIR = Path(__file__).resolve().parent
+TOPICS = [
+    "f1", "f2", "f3", "f4", "f5", "f6", "f7", "f8", "f9", "fcc", "f10", "f11",
+]
+MCQ_COUNT = {t: (15 if t in ("f4", "f5") else 10) for t in TOPICS}
+
+# Figures that are inputs, dates, rule caps or labels rather than computed results.
+# Every other number in a file must be recomputed below.
+ALLOWED = {
+    "f1": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        2026, 22, 12, 250000, 18000, 3.5, 6.2, 0.035, 0.062,
+        400000, 16, 18, 6400000, 7200000, 90, 5, 20, 40, 310000,
+        4, 6, 9, 3,
+    },
+    "f2": set(),
+    "f3": set(),
+    "f4": set(),
+    "f5": set(),
+    "f6": set(),
+    "f7": set(),
+    "f8": set(),
+    "f9": set(),
+    "fcc": set(),
+    "f10": set(),
+    "f11": set(),
+}
+
+
+def money(x: float) -> float:
+    return round(x + 1e-12, 2)
+
+
+def pct(x: float, d: int = 2) -> float:
+    return round(x + 1e-12, d)
+
+
+def si(p, r, t):
+    return p * r * t
+
+
+def fv(pv, r, n):
+    return pv * (1 + r) ** n
+
+
+def pv_of(fv_, r, n):
+    return fv_ / (1 + r) ** n
+
+
+def fv_m(pv, r, m, years):
+    return pv * (1 + r / m) ** (m * years)
+
+
+def ear(apr, m):
+    return (1 + apr / m) ** m - 1
+
+
+def solve_i(fv_, pv_, n):
+    return (fv_ / pv_) ** (1 / n) - 1
+
+
+def solve_n(fv_, pv_, i):
+    return math.log(fv_ / pv_) / math.log(1 + i)
+
+
+def zcb(face, y, n):
+    return face / (1 + y) ** n
+
+
+def bond_price(face, coupon_rate, y, n):
+    c = face * coupon_rate
+    return sum(c / (1 + y) ** t for t in range(1, n + 1)) + face / (1 + y) ** n
+
+
+def loan_pmt(principal, annual, months):
+    r = annual / 12
+    return principal * r / (1 - (1 + r) ** (-months))
+
+
+def fisher_exact(nom, inf):
+    return (1 + nom) / (1 + inf) - 1
+
+
+def expected_return(pairs):
+    return sum(p * r for p, r in pairs)
+
+
+def stdev(pairs):
+    er = expected_return(pairs)
+    var = sum(p * (r - er) ** 2 for p, r in pairs)
+    return math.sqrt(var)
+
+
+def computed_for(topic: str) -> list[tuple[str, float]]:
+    """Return (label, value) pairs that must appear in the topic file."""
+    c: list[tuple[str, float]] = []
+
+    def add(label, value, d=2):
+        c.append((label, round(value + 1e-12, d) if d is not None else value))
+
+    if topic == "f1":
+        add("easy interest paid", 18000 * 0.035)
+        add("easy interest charged", 18000 * 0.062)
+        add("easy spread $", 18000 * 0.062 - 18000 * 0.035)
+        add("easy spread pp", 6.2 - 3.5, 1)
+        add("medium IPO proceeds", 400000 * 16, 0)
+        add("medium later trade value", 400000 * 18, 0)
+        add("exam FCS unprotected", 310000 - 250000, 0)
+        add("exam FCS protected", 250000, 0)
+
+    elif topic == "f2":
+        add("easy net A", 7 - 0.4, 1)
+        add("easy net B", 7 - 1.2, 1)
+        add("easy year1 A", 12000 * 1.066)
+        add("easy year1 B", 12000 * 1.058)
+        add("easy year1 gap", 12000 * 1.066 - 12000 * 1.058)
+        add("medium 8y A", fv(12000, 0.066, 8))
+        add("medium 8y B", fv(12000, 0.058, 8))
+        add("medium 8y gap", fv(12000, 0.066, 8) - fv(12000, 0.058, 8))
+        add("exam weekly super", 540 * 0.12)
+        add("exam yearly super", 540 * 0.12 * 48)
+        add("q fee gap 1y A", 12000 * 0.066)
+        add("q fee gap 1y B", 12000 * 0.058)
+
+    elif topic == "f3":
+        add("easy real approx", 4.8 - 2.6, 1)
+        add("medium real exact", fisher_exact(0.048, 0.026) * 100, 2)
+        add("exam nom approx", 1.8 + 2.9, 1)
+        add("exam exact nom", ((1.018) * (1.029) - 1) * 100, 2)
+        add("q real 5-3", 5 - 3, 0)
+        add("q exact check", fisher_exact(0.05, 0.03) * 100, 2)
+
+    elif topic == "f4":
+        add("easy I", si(2200, 0.03, 4))
+        add("easy FV", 2200 + si(2200, 0.03, 4))
+        add("medium FV compound", fv(1800, 0.035, 6))
+        add("medium FV simple", 1800 + si(1800, 0.035, 6))
+        add("medium gap", fv(1800, 0.035, 6) - (1800 + si(1800, 0.035, 6)))
+        add("exam PV", pv_of(6000, 0.04, 3))
+        add("exam 72", 72 / 8, 0)
+        add("exam 1.08^9", 1.08 ** 9, 4)
+        # quiz
+        add("q si 900", si(900, 0.05, 2))
+        add("q fv simple 900", 900 + si(900, 0.05, 2))
+        add("q compound trap", 900 * 1.05 ** 2)
+        add("q fv 1400", fv(1400, 0.04, 5))
+        add("q simple 1400", 1400 * (1 + 0.04 * 5))
+        add("q pv 4500", pv_of(4500, 0.06, 2))
+        add("q pv wrong mul", 4500 * 1.06 ** 2)
+        add("q 72/9", 72 / 9, 0)
+        add("q 1.09^8", 1.09 ** 8, 4)
+        add("q one year repay", 2500 * 1.045)
+        add("q si 4y 3%", si(2200, 0.03, 4))
+
+    elif topic == "f5":
+        add("easy EAR", ear(0.048, 12) * 100, 2)
+        add("medium FV m", fv_m(2500, 0.06, 12, 3))
+        add("medium FV annual", fv(2500, 0.06, 3))
+        add("exam i", solve_i(9000, 6000, 6) * 100, 2)
+        add("exam n", solve_n(7500, 4000, 0.05), 2)
+        add("q EAR 7.2 q", ear(0.072, 4) * 100, 2)
+        add("q FV semi", fv_m(4000, 0.05, 2, 2))
+        add("q Bank B EAR", ear(0.051, 12) * 100, 2)
+        add("q daily EAR", ear(0.195, 365) * 100, 2)
+        add("q EAR 9% q", ear(0.09, 4) * 100, 2)
+        add("q FV 5.4 semi", fv_m(1800, 0.054, 2, 3))
+        add("q wrong no m", fv(1800, 0.054, 3))
+        add("q i 5000-6500", solve_i(6500, 5000, 4) * 100, 2)
+        add("q n 3000-4500", solve_n(4500, 3000, 0.036), 2)
+        add("q wrong n", (7500 - 4000) / 4000 / 0.05, 1)
+
+    elif topic == "f6":
+        add("easy zcb", zcb(1000, 0.04, 4))
+        add("easy zcb wrong", fv(1000, 0.04, 4))
+        add("medium coupon", 1000 * 0.045)
+        add("medium y1", 45 / 1.06)
+        add("medium y2", 45 / 1.06 ** 2)
+        add("medium y3", 45 / 1.06 ** 3)
+        add("medium face pv", 1000 / 1.06 ** 3)
+        add("medium price", bond_price(1000, 0.045, 0.06, 3))
+        add("exam coupon", 2000 * 0.05)
+        for t in range(1, 5):
+            add(f"exam pv c{t}", 100 / 1.04 ** t)
+        add("exam face pv", 2000 / 1.04 ** 4)
+        add("exam price", bond_price(2000, 0.05, 0.04, 4))
+        add("exam current yield", 55 / 1050 * 100, 2)
+        add("q cy trap face", 55 / 1000 * 100, 1)
+        add("q hpr", (1025 - 980 + 40) / 980 * 100, 2)
+
+    elif topic == "f7":
+        add("easy dy", 1.80 / 36 * 100, 2)
+        add("medium hpr", (38 - 32 + 1.20) / 32 * 100, 2)
+        add("exam pe", 42 / 2.10, 2)
+        add("q div income", 250 * 1.40)
+        add("q pct fall", (27 - 30) / 30 * 100, 2)
+        add("q dy on cost trap", 1.80 / 30 * 100, 2)
+        add("q hpr no div", (38 - 32) / 32 * 100, 2)
+        add("q income check", 200 * 1.50)
+
+    elif topic == "f8":
+        add("easy er", expected_return([(0.25, 12), (0.45, 6), (0.30, -4)]), 2)
+        add("easy simple avg trap", (12 + 6 - 4) / 3, 2)
+        add("medium port", 0.55 * 11 + 0.45 * 4, 2)
+        add("medium simple avg trap", (11 + 4) / 2, 1)
+        add("exam capm", 3.5 + 1.4 * (9.5 - 3.5), 2)
+        add("exam wrong capm", 3.5 + 1.4 * 9.5, 2)
+        add("exam sd er", expected_return([(0.2, 9), (0.6, 5), (0.2, 1)]), 2)
+        add("exam sd", stdev([(0.2, 9), (0.6, 5), (0.2, 1)]), 2)
+        add("q dollar", 0.068 * 5000, 0)
+
+    elif topic == "f9":
+        add("easy aud needed", 350 / 0.65)
+        add("easy usd got", 500 * 0.65)
+        add("medium old", 350 / 0.70)
+        add("medium new", 350 / 0.65)
+        add("medium extra", 350 / 0.65 - 350 / 0.70)
+        add("exam cross", 0.65 * 148, 2)
+        add("exam jpy to aud", 74000 / (0.65 * 148))
+        add("exam flip", 1 / 0.65, 4)
+        add("exam spread", 0.6520 - 0.6480, 4)
+        add("q convert", 800 / 0.64)
+        add("q usd", 640 * 0.64)
+
+    elif topic == "fcc":
+        add("easy daily", 1800 * 0.19 / 365, 2)
+        add("easy 28d", 1800 * 0.19 / 365 * 28, 2)
+        p = loan_pmt(8000, 0.11, 24)
+        add("medium pmt", p)
+        add("medium total", p * 24)
+        add("medium cost", p * 24 - 8000)
+        add("exam est", 0.20 * 900)
+        add("exam monthly fee", 0.04 * 900)
+        add("exam fees 8m", 0.04 * 900 * 8)
+        add("exam total", 900 + 0.20 * 900 + 0.04 * 900 * 8)
+        add("q daily 14d", 1200 * 0.18 / 365 * 14, 2)
+        p2 = loan_pmt(4500, 0.09, 36)
+        add("q pmt", p2)
+        add("q total", p2 * 36)
+        add("q cost", p2 * 36 - 4500)
+        add("q payday 1500", 0.20 * 1500 + 0.04 * 1500 * 5 + 1500)
+        add("q payday fees", 0.20 * 1500 + 0.04 * 1500 * 5)
+        add("q bnpl", 240 / 4)
+        add("q min 2pct", 0.02 * 2500)
+
+    elif topic == "f10":
+        add("easy unprotected", 310000 - 250000, 0)
+        add("medium extra capital cost", 0.10 * 200_000_000, 0)
+        add("exam penalty vs add-on stay", 200_000_000, 0)
+        #  keep conceptual numbers from verified rules
+        add("fcs cap", 250000, 0)
+
+    elif topic == "f11":
+        add("easy weekly sg", 720 * 0.12)
+        add("easy yearly sg", 720 * 0.12 * 48)
+        add("medium tax", 720 * 0.12 * 48 * 0.15)
+        add("medium after tax", 720 * 0.12 * 48 * 0.85)
+        add("exam fv 10y", fv(3500, 0.065, 10))
+        add("exam fee A 15y", fv(10000, 0.07, 15))
+        add("exam fee B 15y", fv(10000, 0.055, 15))
+        add("exam fee gap", fv(10000, 0.07, 15) - fv(10000, 0.055, 15))
+        add("q sg 540", 540 * 0.12)
+        add("q contrib 40k", 40000 * 0.12)
+        add("q tax 40k", 40000 * 0.12 * 0.15)
+        add("q net 40k", 40000 * 0.12 * 0.85)
+        add("q annuity fv", 2550 * ((1.06 ** 20 - 1) / 0.06))
+        add("q year1 fee A", 10000 * 1.07)
+        add("q year1 fee B", 10000 * 1.055)
+
+    return c
+
+
+NUM_RE = re.compile(
+    r"(?<![A-Za-z0-9])\$?-?\d{1,3}(?:,\d{3})+(?:\.\d+)?|(?<![A-Za-z0-9.$])\$?-?\d+(?:\.\d+)?"
+)
+
+
+def parse_number(tok: str) -> float:
+    t = tok.replace("$", "").replace(",", "")
+    return float(t)
+
+
+def numbers_in(text: str) -> list[float]:
+    cleaned = re.sub(r"https?://\S+", " ", text)
+    cleaned = re.sub(r"\bF\d+\b", " ", cleaned)
+    out = []
+    for m in NUM_RE.finditer(cleaned):
+        try:
+            out.append(parse_number(m.group(0)))
+        except ValueError:
+            continue
+    return out
+
+
+def close_enough(a: float, b: float) -> bool:
+    if abs(a - b) < 0.011:
+        return True
+    # allow 2 d.p. money and 2 d.p. percents
+    if abs(round(a, 2) - round(b, 2)) < 0.001:
+        return True
+    if abs(round(a, 4) - round(b, 4)) < 0.00005:
+        return True
+    if abs(a - b) / max(abs(b), 1e-9) < 1e-6:
+        return True
+    return False
+
+
+def in_set(n: float, pool: set[float]) -> bool:
+    for p in pool:
+        if close_enough(n, p) or close_enough(n, -p):
+            return True
+        # percentages stored as 6.2 vs 0.062 not mixed; also 3.5
+        if close_enough(n, round(p, 1)) or close_enough(n, round(p, 0)):
+            return True
+    return False
+
+
+def word_count(s: str) -> int:
+    return len(re.findall(r"[A-Za-z0-9$%./'-]+", s))
+
+
+def check_structure(topic: str, text: str) -> list[str]:
+    errs = []
+    if text.count("### Easy") != 1 or text.count("### Medium") != 1 or text.count("### Exam") != 1:
+        errs.append(f"{topic}: need Easy, Medium and Exam worked examples")
+    mcq = len(re.findall(r"^\d+\. ", text, re.M))
+    # questions appear in MCQ and short answer; count Correct lines instead
+    n_correct = len(re.findall(r"\*\*Correct:\*\*", text))
+    want = MCQ_COUNT[topic]
+    if n_correct != want:
+        errs.append(f"{topic}: expected {want} multiple-choice questions, found {n_correct}")
+    answers = re.findall(r"\*\*Model answer:\*\*\s*(.+)", text)
+    if len(answers) != 3:
+        errs.append(f"{topic}: expected 3 model answers, found {len(answers)}")
+    for i, a in enumerate(answers, 1):
+        wc = word_count(a)
+        if wc > 80:
+            errs.append(f"{topic}: model answer {i} has {wc} words (max 80)")
+    if "NPV" in text or "net present value" in text.lower():
+        errs.append(f"{topic}: NPV is not assessable and must not appear")
+    return errs
+
+
+def main() -> int:
+    print("Finance practice checker")
+    print("Recomputes every calculated figure in the worked examples, quizzes and model answers.")
+    print()
+    failed = 0
+    present = []
+    for topic in TOPICS:
+        path = DIR / f"{topic}.md"
+        if not path.exists():
+            print(f"{topic}: not written yet")
+            continue
+        present.append(topic)
+        text = path.read_text(encoding="utf-8")
+        errs = check_structure(topic, text)
+        comps = computed_for(topic)
+        computed_vals = {v for _, v in comps}
+        allowed = set(ALLOWED.get(topic) or set())
+        # question / step numbers
+        allowed.update(range(0, 16))
+        pool = allowed | computed_vals
+
+        print(f"=== {topic} ===")
+        for label, value in comps:
+            # value must appear in the file
+            found = False
+            for n in numbers_in(text):
+                if close_enough(n, value):
+                    found = True
+                    break
+            status = "OK" if found else "MISSING"
+            if not found:
+                errs.append(f"{topic}: computed {label} = {value} not found in file")
+                failed += 1
+            print(f"  {status:7} {label}: {value}")
+
+        # every number in the calculation-bearing sections must be allowed or computed
+        # skip the sources block
+        body = text
+        for n in numbers_in(body):
+            if not in_set(n, pool):
+                # dates like 10, 6, 2025 handled partly; flag unknown
+                errs.append(f"{topic}: number {n} is not an input, rule or recomputed result")
+
+        if errs:
+            failed += len(errs)
+            for e in errs:
+                print("  FAIL", e)
+        else:
+            print(f"  PASS {topic}: structure and figures check out")
+        print()
+
+    missing_topics = [t for t in TOPICS if t not in present]
+    if missing_topics:
+        print("Topics not yet written:", ", ".join(missing_topics))
+    if failed:
+        print(f"RESULT: FAIL ({failed} problem(s))")
+        return 1
+    if missing_topics:
+        print("RESULT: incomplete (some topic files missing)")
+        return 1
+    print("RESULT: PASS — every recomputed figure matches the files")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
