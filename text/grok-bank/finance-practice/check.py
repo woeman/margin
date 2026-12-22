@@ -44,6 +44,7 @@ ALLOWED = {
         1.035, 1.229255, 378, 6000, 1.04, 1.124864, 8, 72,
         900, 0.05, 1400, 0.04, 5, 1.216653, 4500, 0.06, 1.06, 1.1236,
         9, 2500, 4.5, 1.045, 112.50, 0.35, 35, 100, 66, 1.08,
+        4800, 3000, 0.05, 1.05, 1.215506, 3840, 120, 360, 3360,
     },
     "f5": {
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
@@ -59,7 +60,7 @@ ALLOWED = {
         5000, 6500, 1.3, 0.25, 7.50, 30, 4,
         3000, 4500, 3.6, 1.036, 0.036, 13.89, 50,
         9, 1.0225, 2.25,
-        8.33,
+        8.33, 6, 0.06, 1.015, 1.5, 2000, 2800, 1.4, 0.2, 8, 6.96, 40, 24,
     },
     "f6": {
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
@@ -82,7 +83,7 @@ ALLOWED = {
     },
     "f9": {
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-        2026, 1983, 0.7000, 0.70, 420, 350, 294, 0.7500, 0.75,
+        2026, 1983, 1966, 1993, 1901, 0.7000, 0.70, 420, 350, 294, 0.7500, 0.75,
         155.00, 155, 62000, 0.6960, 0.7040, 0.7200, 0.6800, 0.68,
         0.6000, 900, 540, 480, 0.6250, 768, 142.00, 142, 208.82,
         1901, 1.0000, 70, 1.43,
@@ -226,6 +227,13 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("exam factor", 1.04 ** 3, 6)
         add("exam 72", 72 / 8, 0)
         add("exam 1.08^9", 1.08 ** 9, 4)
+        add("q pv 4800", pv_of(4800, 0.05, 4))
+        add("q factor 4800", 1.05 ** 4, 6)
+        add("q pv wrong mul 4800", fv(4800, 0.05, 4))
+        add("q simple discount 4800", 4800 - 4800 * 0.05 * 4)
+        add("q si 3000", si(3000, 0.04, 3))
+        add("q one year 3000", 3000 * 0.04)
+        add("q fv 3000", 3000 + si(3000, 0.04, 3))
         add("q si 900", si(900, 0.05, 2))
         add("q fv simple 900", 900 + si(900, 0.05, 2))
         add("q compound trap", fv(900, 0.05, 2))
@@ -240,13 +248,10 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q 1.09^8", 1.09 ** 8, 4)
         add("q one year repay", 2500 * 1.045)
         add("q one year interest", 2500 * 0.045)
-        add("q si 4y 3%", si(2200, 0.03, 4))
-        add("q one year only trap", 2200 * 0.03)
         add("q forgot t", 900 * 0.05)
         add("q interest only 1400", 1400 * 0.04 * 5)
         add("q simple discount trap", 4500 - 4500 * 0.06 * 2)
         add("q wrong repay", 2500 + 45)
-        add("q 4 percent trap", 2200 * 0.04)
 
     elif topic == "f5":
         add("easy periodic", 0.048 / 12, 3)
@@ -279,7 +284,10 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q simple i trap", (6500 - 5000) / 5000 / 4 * 100, 2)
         add("q n 3000-4500", solve_n(4500, 3000, 0.036), 2)
         add("q simple n trap", (4500 - 3000) / 3000 / 0.036, 2)
-        add("q simple 8.33", (9000 - 6000) / 6000 / 6 * 100, 2)
+        add("q EAR 6 q", ear(0.06, 4) * 100, 2)
+        add("q EAR 6 factor", 1.015 ** 4, 6)
+        add("q i 2000-2800", solve_i(2800, 2000, 5) * 100, 2)
+        add("q simple 8", (2800 - 2000) / 2000 / 5 * 100, 2)
         add("q simple interest 1800", 1800 * 0.054 * 3)
 
     elif topic == "f6":
@@ -486,6 +494,80 @@ def word_count(s: str) -> int:
     return len(re.findall(r"[A-Za-z0-9$%./'-]+", s))
 
 
+LETTER_NAME = re.compile(
+    r"(?i)(?:likeliest wrong answer is|correct(?: answer)? is|answer is|option|choice|letter)\s+[abcd]\b"
+    r"|\b[abcd]\)"
+)
+
+
+def parse_mcqs(text: str) -> list[dict]:
+    if "## Multiple-choice questions" not in text:
+        return []
+    body = text.split("## Multiple-choice questions", 1)[1]
+    if "## Short-answer" in body:
+        body = body.split("## Short-answer", 1)[0]
+    items = []
+    for block in re.split(r"\n(?=\d+\. )", body):
+        m = re.match(r"(\d+)\. ", block)
+        if not m:
+            continue
+        opts = {k: v.strip() for k, v in re.findall(r"^\s*([a-d])\) (.+)$", block, re.M)}
+        corr_m = re.search(r"\*\*Correct:\*\*\s*([a-d])", block)
+        expl_m = re.search(r"\*\*Explanation:\*\*\s*(.+)", block)
+        items.append({
+            "n": int(m.group(1)),
+            "opts": opts,
+            "correct": corr_m.group(1) if corr_m else "",
+            "expl": expl_m.group(1) if expl_m else "",
+        })
+    return items
+
+
+def check_letters_and_explanations(all_items: list[tuple[str, dict]]) -> list[str]:
+    errs = []
+    counts = {k: 0 for k in "abcd"}
+    by_topic: dict[str, list[str]] = {}
+    longest = 0
+    for topic, item in all_items:
+        corr = item["correct"]
+        opts = item["opts"]
+        if corr not in opts or len(opts) != 4:
+            errs.append(f"{topic} q{item['n']}: need options a-d and a correct letter")
+            continue
+        counts[corr] += 1
+        by_topic.setdefault(topic, []).append(corr)
+        if LETTER_NAME.search(item["expl"]):
+            errs.append(f"{topic} q{item['n']}: explanation names an answer letter")
+        lens = {k: len(v) for k, v in opts.items()}
+        mx = max(lens.values())
+        if lens[corr] == mx and sum(v == mx for v in lens.values()) == 1:
+            longest += 1
+        others = max(lens[k] for k in lens if k != corr)
+        if lens[corr] - others > 12:
+            errs.append(
+                f"{topic} q{item['n']}: correct option is {lens[corr] - others} characters longer than the next option"
+            )
+    total = sum(counts.values()) or 1
+    for k, n in counts.items():
+        share = n / total
+        if share < 0.20 or share > 0.30:
+            errs.append(f"letter {k} is {n}/{total} ({share:.0%}); each letter must be 20% to 30%")
+    if longest / total > 0.30:
+        errs.append(f"correct option is uniquely longest in {longest}/{total} questions (max 30%)")
+    for topic, seq in by_topic.items():
+        limit = 4 if len(seq) == 10 else 5
+        for k in "abcd":
+            if seq.count(k) > limit:
+                errs.append(f"{topic}: letter {k} is correct {seq.count(k)} times (max {limit} in {len(seq)})")
+        run = 1
+        for i in range(1, len(seq)):
+            run = run + 1 if seq[i] == seq[i - 1] else 1
+            if run > 2:
+                errs.append(f"{topic}: correct letter {seq[i]} appears more than twice in a row")
+                break
+    return errs
+
+
 def check_structure(topic: str, text: str) -> list[str]:
     errs = []
     if text.count("### Easy") != 1 or text.count("### Medium") != 1 or text.count("### Exam") != 1:
@@ -514,6 +596,7 @@ def main() -> int:
     print()
     failed = 0
     present = []
+    all_items: list[tuple[str, dict]] = []
     for topic in TOPICS:
         path = DIR / f"{topic}.md"
         if not path.exists():
@@ -522,6 +605,8 @@ def main() -> int:
         present.append(topic)
         text = path.read_text(encoding="utf-8")
         errs = check_structure(topic, text)
+        for item in parse_mcqs(text):
+            all_items.append((topic, item))
         comps = computed_for(topic)
         computed_vals = {v for _, v in comps}
         allowed = set(ALLOWED.get(topic) or set())
@@ -557,6 +642,20 @@ def main() -> int:
                 print("  FAIL", e)
         else:
             print(f"  PASS {topic}: structure and figures check out")
+        print()
+
+    letter_errs = check_letters_and_explanations(all_items) if all_items else []
+    if letter_errs:
+        failed += len(letter_errs)
+        print("=== letters and explanations ===")
+        for e in letter_errs:
+            print("  FAIL", e)
+        print()
+    elif all_items:
+        counts = {k: 0 for k in "abcd"}
+        for _, item in all_items:
+            counts[item["correct"]] += 1
+        print("Answer letters:", ", ".join(f"{k} {counts[k]}" for k in "abcd"))
         print()
 
     missing_topics = [t for t in TOPICS if t not in present]
