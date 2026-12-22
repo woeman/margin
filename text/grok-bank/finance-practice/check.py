@@ -87,7 +87,14 @@ ALLOWED = {
         0.6000, 900, 540, 480, 0.6250, 768, 142.00, 142, 208.82,
         1901, 1.0000, 70, 1.43,
     },
-    "fcc": set(),
+    "fcc": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        2026, 22, 12, 17, 9, 30, 11, 2025, 10, 6,
+        2000, 16, 20, 4,
+        1600, 0.22, 365, 21, 7500, 0.10, 0.008333, 1.008333, 0.04, 0.20,
+        1100, 7, 900, 0.21, 15, 189, 15.75, 3600, 0.08, 0.006667,
+        1.006667, 24, 150, 288, 700, 140, 112, 3200, 0.025,
+    },
     "f10": set(),
     "f11": set(),
 }
@@ -368,25 +375,27 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q cross wrong", 142 / 0.68, 2)
 
     elif topic == "fcc":
-        add("easy daily", 1800 * 0.19 / 365, 2)
-        add("easy 28d", 1800 * 0.19 / 365 * 28, 2)
-        p = loan_pmt(8000, 0.11, 24)
+        add("easy daily", 1600 * 0.22 / 365, 2)
+        add("easy 21d", 1600 * 0.22 / 365 * 21, 2)
+        add("medium r", 0.10 / 12, 6)
+        p = loan_pmt(7500, 0.10, 30)
         add("medium pmt", p)
-        add("medium total", p * 24)
-        add("medium cost", p * 24 - 8000)
-        add("exam est", 0.20 * 900)
-        add("exam monthly fee", 0.04 * 900)
-        add("exam fees 8m", 0.04 * 900 * 8)
-        add("exam total", 900 + 0.20 * 900 + 0.04 * 900 * 8)
-        add("q daily 14d", 1200 * 0.18 / 365 * 14, 2)
-        p2 = loan_pmt(4500, 0.09, 36)
+        add("medium total", p * 30)
+        add("medium cost", p * 30 - 7500)
+        add("exam est", 0.20 * 1100)
+        add("exam monthly fee", 0.04 * 1100)
+        add("exam fees 7m", 0.04 * 1100 * 7)
+        add("exam total fees", 0.20 * 1100 + 0.04 * 1100 * 7)
+        add("exam total", 1100 + 0.20 * 1100 + 0.04 * 1100 * 7)
+        add("q daily 15d", 900 * 0.21 / 365 * 15, 2)
+        add("q year interest trap", 900 * 0.21)
+        p2 = loan_pmt(3600, 0.08, 24)
+        add("q r", 0.08 / 12, 6)
         add("q pmt", p2)
-        add("q total", p2 * 36)
-        add("q cost", p2 * 36 - 4500)
-        add("q payday 1500", 0.20 * 1500 + 0.04 * 1500 * 5 + 1500)
-        add("q payday fees", 0.20 * 1500 + 0.04 * 1500 * 5)
-        add("q bnpl", 240 / 4)
-        add("q min 2pct", 0.02 * 2500)
+        add("q no interest trap", 3600 / 24)
+        add("q payday total", 700 + 0.20 * 700 + 0.04 * 700 * 4)
+        add("q payday est", 0.20 * 700)
+        add("q payday monthly fees", 0.04 * 700 * 4)
 
     elif topic == "f10":
         add("easy unprotected", 310000 - 250000, 0)
