@@ -38,7 +38,13 @@ ALLOWED = {
         1.8, 2.9, 1.018, 1.029, 1.047522, 0.047522,
         5, 0, 0.25, 25, 0.01, 4.00, 4.25, 6.25, 10,
     },
-    "f4": set(),
+    "f4": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15,
+        2026, 2200, 0.03, 4, 1.12, 1800, 0.035, 3.5, 6,
+        1.035, 1.229255, 378, 6000, 1.04, 1.124864, 8, 72,
+        900, 0.05, 1400, 0.04, 5, 1.216653, 4500, 0.06, 1.06, 1.1236,
+        9, 2500, 4.5, 1.045, 112.50, 0.35, 35, 100, 66, 1.08,
+    },
     "f5": set(),
     "f6": set(),
     "f7": set(),
@@ -157,24 +163,36 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
     elif topic == "f4":
         add("easy I", si(2200, 0.03, 4))
         add("easy FV", 2200 + si(2200, 0.03, 4))
+        add("medium simple I", si(1800, 0.035, 6))
         add("medium FV compound", fv(1800, 0.035, 6))
         add("medium FV simple", 1800 + si(1800, 0.035, 6))
         add("medium gap", fv(1800, 0.035, 6) - (1800 + si(1800, 0.035, 6)))
+        add("medium factor", 1.035 ** 6, 6)
         add("exam PV", pv_of(6000, 0.04, 3))
+        add("exam factor", 1.04 ** 3, 6)
         add("exam 72", 72 / 8, 0)
         add("exam 1.08^9", 1.08 ** 9, 4)
-        # quiz
         add("q si 900", si(900, 0.05, 2))
         add("q fv simple 900", 900 + si(900, 0.05, 2))
-        add("q compound trap", 900 * 1.05 ** 2)
+        add("q compound trap", fv(900, 0.05, 2))
+        add("q compound interest trap", fv(900, 0.05, 2) - 900)
         add("q fv 1400", fv(1400, 0.04, 5))
+        add("q factor 1400", 1.04 ** 5, 6)
         add("q simple 1400", 1400 * (1 + 0.04 * 5))
         add("q pv 4500", pv_of(4500, 0.06, 2))
-        add("q pv wrong mul", 4500 * 1.06 ** 2)
+        add("q factor 4500", 1.06 ** 2, 4)
+        add("q pv wrong mul", fv(4500, 0.06, 2))
         add("q 72/9", 72 / 9, 0)
         add("q 1.09^8", 1.09 ** 8, 4)
         add("q one year repay", 2500 * 1.045)
+        add("q one year interest", 2500 * 0.045)
         add("q si 4y 3%", si(2200, 0.03, 4))
+        add("q one year only trap", 2200 * 0.03)
+        add("q forgot t", 900 * 0.05)
+        add("q interest only 1400", 1400 * 0.04 * 5)
+        add("q simple discount trap", 4500 - 4500 * 0.06 * 2)
+        add("q wrong repay", 2500 + 45)
+        add("q 4 percent trap", 2200 * 0.04)
 
     elif topic == "f5":
         add("easy EAR", ear(0.048, 12) * 100, 2)
