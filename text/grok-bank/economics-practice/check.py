@@ -14,23 +14,23 @@ TOPICS = ["e1", "e2", "e3", "e4", "e5", "e7a", "e7b", "e8", "e9", "e10", "e11"]
 
 # Inputs, dates, question numbers and official labels. Computed results are added below.
 ALLOWED = {
-    "e1": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 22, 40},
-    "e2": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 30, 90},
-    "e3": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 4, 5, 40, 50, 76, 80, 100},
+    "e1": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 22, 36, 40},
+    "e2": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 28, 30, 40, 90},
+    "e3": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 4, 5, 10, 12, 40, 50, 60, 76, 80, 100},
     "e4": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 35, 40, 50, 60, 70, 80, 100, 300, 380, 500, 800},
-    "e5": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 25, 40, 50, 80, 110, 200, 240, 280, 380},
-    "e7a": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 15, 20, 25, 40},
+    "e5": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 25, 40, 50, 80, 110, 140, 200, 240, 280, 380},
+    "e7a": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 14, 15, 20, 25, 40},
     "e7b": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 20, 40, 50, 80, 100, 120, 150, 200, 210, 300, 500, 800, 1000, 1040, 1080, 1100},
     "e8": {
         0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 21, 22, 100, 110, 121, 125, 130, 140, 147,
-        500, 1000, 2026, 4500, 8000, 9000, 15000,
+        500, 800, 1000, 2026, 4500, 7200, 8000, 9000, 15000,
     },
     "e9": {
         1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 20, 30, 50, 100, 180, 200, 250, 300, 400,
         900, 1175, 1250, 2350, 2500,
     },
-    "e10": {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 22, 90, 96, 100, 120, 2026},
-    "e11": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0.62, 0.68, 0.71, 0.75, 0.78, 62, 250, 500, 620, 1500},
+    "e10": {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 22, 90, 96, 100, 120, 135, 150, 2026},
+    "e11": {1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 0.60, 0.62, 0.68, 0.71, 0.75, 0.78, 60, 62, 250, 480, 500, 620, 1500},
 }
 
 
@@ -50,6 +50,8 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("trap one hour", 22, 0)
         add("trap two hours", 2 * 22, 0)
         add("trap three hours", 3 * 22, 0)
+        add("q panel oc", 36 / 12, 0)
+        add("q panel flip", 12 / 36, 2)
         add("panel oc", 40 / 20, 0)
         add("wheat oc", 20 / 40, 1)
         add("ana hat", 10 / 5, 0)
@@ -74,6 +76,10 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("Qd at 12", 90 - 2 * 12, 0)
         add("Qs at 12", 30 + 2 * 12, 0)
         add("shortage at 12", 66 - 54, 0)
+        add("q intercept gap", 40 - 8, 0)
+        add("q eq P", (40 - 8) / 8, 0)
+        add("q eq trap", (40 - 8) / 4, 0)
+        add("q shortage", 28 - 20, 0)
     elif topic == "e3":
         add("avg Q", (50 + 40) / 2, 0)
         add("pct Q", (40 - 50) / 45 * 100, 2)
@@ -82,12 +88,8 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("PED", 22.22 / 22.22, 2)
         add("rev before", 4 * 50, 0)
         add("rev after", 5 * 40, 0)
-        add("start pct Q", 10 / 50 * 100, 0)
-        add("start pct P", 1 / 4 * 100, 0)
-        add("start PED", 20 / 25, 2)
-        add("end pct Q", 10 / 40 * 100, 0)
-        add("end pct P", 1 / 5 * 100, 0)
-        add("end PED", 25 / 20, 2)
+        add("q start pct Q", 10 / 60 * 100, 2)
+        add("q start pct P", 2 / 10 * 100, 0)
         add("avg Q pies", (80 + 76) / 2, 0)
         add("pct Q pies", (76 - 80) / 78 * 100, 2)
         add("avg P pies", (5 + 6) / 2, 2)
@@ -100,6 +102,13 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("income noodles", -4 / 5, 1)
         add("q income", 6 / 8, 2)
         add("q income flip", 8 / 6, 2)
+        add("q avg Q", (60 + 50) / 2, 0)
+        add("q pct", 10 / 55 * 100, 2)
+        add("q avg P", (10 + 12) / 2, 0)
+        add("q pct P", 2 / 11 * 100, 2)
+        add("q PED", (10 / 55) / (2 / 11), 2)
+        add("q start PED", (10 / 60) / (2 / 10), 2)
+        add("q end PED", (10 / 50) / (2 / 12), 2)
     elif topic == "e4":
         add("cs height", 70 - 40, 0)
         add("cs", 0.5 * 60 * 30, 0)
@@ -126,6 +135,10 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("comp Q", 50 - 10, 0)
         add("stall rev", 6 * 25, 0)
         add("stall profit", 150 - 110, 0)
+        add("q stall rev", 8 * 25, 0)
+        add("q stall profit", 200 - 140, 0)
+        add("q mono Q", (40 - 8) / 2, 0)
+        add("q mono trap", 40 - 8, 0)
     elif topic == "e7a":
         add("social easy", 8 + 3, 0)
         add("trap subtract", 8 - 3, 0)
@@ -134,6 +147,8 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("bargain gain", 40 - 25, 0)
         add("short social", 15 + 4, 0)
         add("short tax", 4, 0)
+        add("q social", 14 + 5, 0)
+        add("q social trap", 14 - 5, 0)
     elif topic == "e7b":
         add("nx", 150 - 120, 0)
         add("gdp", 800 + 200 + 300 + 30, 0)
@@ -155,7 +170,9 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("pr", 10000 / 15000 * 100, 1)
         add("cpi change", 130 - 125, 1)
         add("inflation", 5 / 125 * 100, 1)
-        add("q ur trap employed", 1000 / 9000 * 100, 1)
+        add("q lf", 7200 + 800, 0)
+        add("q ur", 800 / 8000 * 100, 0)
+        add("q ur trap employed", 800 / 7200 * 100, 1)
         add("cpi q change", 121 - 110, 0)
         add("cpi q infl", 11 / 110 * 100, 0)
         add("cpi trap 100", 11, 0)
@@ -187,12 +204,14 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
     elif topic == "e10":
         add("deficit", 120 - 100, 0)
         add("surplus", 96 - 90, 0)
+        add("q deficit", 150 - 135, 0)
     elif topic == "e11":
         add("usd cost", 1500 * 0.62, 0)
         add("fee aud", 620 / 0.62, 0)
         add("q usd", 250 * 0.62, 0)
         add("q usd trap", 250 / 0.62, 2)
-        add("q aud trap", 620 * 0.62, 2)
+        add("q fee aud", 480 / 0.60, 0)
+        add("q fee trap", 480 * 0.60, 0)
         add("short usd", 500 * 0.62, 0)
         add("short aud", 310 / 0.62, 0)
     return c

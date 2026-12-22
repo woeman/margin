@@ -99,13 +99,13 @@ Methods used: social cost = private cost + external cost. A negative externality
    **Correct:** c
    **Explanation:** Non-excludability lets people enjoy the good without paying. The likeliest wrong answer is “Everyone is forced to pay by the market”. The market struggles to make people pay.
 
-7. Private cost is $8 and external cost is $3. Social cost is:
-   a) $5
-   b) $8
-   c) $3
-   d) $11
+7. Private cost is $14 and external cost is $5. Social cost is:
+   a) $9
+   b) $14
+   c) $5
+   d) $19
    **Correct:** d
-   **Explanation:** $8 + $3 = $11. The likeliest wrong answer is $5, which subtracts $3 from $8. Social cost adds the external cost.
+   **Explanation:** $14 + $5 = $19. Subtracting $5 from $14 gives $9, but social cost adds the external cost. Private cost alone leaves out the harm to others.
 
 8. A positive externality, such as a neighbour's vaccination, means the market tends to produce:
    a) Too little of the good
