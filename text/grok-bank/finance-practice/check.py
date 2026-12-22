@@ -100,7 +100,13 @@ ALLOWED = {
         2026, 22, 12, 1998, 250000,
         280000, 180000, 120000, 300000, 150000000, 15000000, 10, 0.10, 400000, 200,
     },
-    "f11": set(),
+    "f11": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        2026, 22, 12, 2025, 2027, 30, 6, 17, 4, 15, 1, 10, 7, 1964, 1960,
+        21, 35, 65,
+        680, 0.12, 46, 0.15, 0.85, 4200, 1.06, 8, 10000, 6.8, 5.2, 1.068, 1.052,
+        5000, 0.35, 500, 36000, 1.6, 55, 18, 60, 70,
+    },
 }
 
 
@@ -411,21 +417,22 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q uncovered 400k", 400000 - 250000, 0)
 
     elif topic == "f11":
-        add("easy weekly sg", 720 * 0.12)
-        add("easy yearly sg", 720 * 0.12 * 48)
-        add("medium tax", 720 * 0.12 * 48 * 0.15)
-        add("medium after tax", 720 * 0.12 * 48 * 0.85)
-        add("exam fv 10y", fv(3500, 0.065, 10))
-        add("exam fee A 15y", fv(10000, 0.07, 15))
-        add("exam fee B 15y", fv(10000, 0.055, 15))
-        add("exam fee gap", fv(10000, 0.07, 15) - fv(10000, 0.055, 15))
-        add("q sg 540", 540 * 0.12)
-        add("q contrib 40k", 40000 * 0.12)
-        add("q tax 40k", 40000 * 0.12 * 0.15)
-        add("q net 40k", 40000 * 0.12 * 0.85)
-        add("q annuity fv", 2550 * ((1.06 ** 20 - 1) / 0.06))
-        add("q year1 fee A", 10000 * 1.07)
-        add("q year1 fee B", 10000 * 1.055)
+        add("easy weekly sg", 680 * 0.12)
+        add("easy yearly sg", 680 * 0.12 * 46)
+        add("medium tax", 680 * 0.12 * 46 * 0.15)
+        add("medium after tax", 680 * 0.12 * 46 * 0.85)
+        add("exam fv 8y", fv(4200, 0.06, 8))
+        add("exam fund A", fv(10000, 0.068, 12))
+        add("exam fund B", fv(10000, 0.052, 12))
+        add("exam fee gap", fv(10000, 0.068, 12) - fv(10000, 0.052, 12))
+        add("exam dasp tax", 5000 * 0.35)
+        add("exam dasp paid", 5000 - 5000 * 0.35)
+        add("q sg 500", 500 * 0.12)
+        add("q contrib 36k", 36000 * 0.12)
+        add("q tax 4320", 4320 * 0.15)
+        add("q net 4320", 4320 * 0.85)
+        add("q fee gap pp", 6.8 - 5.2, 1)
+        add("q wrong 10pct sg", 500 * 0.10)
 
     return c
 
