@@ -95,7 +95,11 @@ ALLOWED = {
         1100, 7, 900, 0.21, 15, 189, 15.75, 3600, 0.08, 0.006667,
         1.006667, 24, 150, 288, 700, 140, 112, 3200, 0.025,
     },
-    "f10": set(),
+    "f10": {
+        1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+        2026, 22, 12, 1998, 250000,
+        280000, 180000, 120000, 300000, 150000000, 15000000, 10, 0.10, 400000, 200,
+    },
     "f11": set(),
 }
 
@@ -398,11 +402,13 @@ def computed_for(topic: str) -> list[tuple[str, float]]:
         add("q payday monthly fees", 0.04 * 700 * 4)
 
     elif topic == "f10":
-        add("easy unprotected", 310000 - 250000, 0)
-        add("medium extra capital cost", 0.10 * 200_000_000, 0)
-        add("exam penalty vs add-on stay", 200_000_000, 0)
-        #  keep conceptual numbers from verified rules
-        add("fcs cap", 250000, 0)
+        add("easy unprotected", 280000 - 250000, 0)
+        add("easy protected", 250000, 0)
+        add("medium combined", 180000 + 120000, 0)
+        add("medium unprotected", 300000 - 250000, 0)
+        add("exam capital cost", 0.10 * 150_000_000, 0)
+        add("exam buffer stays", 150_000_000, 0)
+        add("q uncovered 400k", 400000 - 250000, 0)
 
     elif topic == "f11":
         add("easy weekly sg", 720 * 0.12)
